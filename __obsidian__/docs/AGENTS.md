@@ -2,17 +2,18 @@
 
 Personal blog built with **Quartz v5**, deployed to **Cloudflare Workers**.
 
-- **Site generator**: Quartz v5, but this repo went rogue with no goal to support upstream mergeability.
+> **Checkout note:** This document also describes the previous site setup. The current checkout is a Quartz 5.3.1 baseline, and some site-specific files and features mentioned below are not present yet. Check the actual files before relying on these details; deployment and external service settings have not been verified here.
+
+- **Site generator**: Quartz v5; preserve compatibility with upstream and prefer supported extension points for site-specific changes.
 - **Content**: Obsidian plugin syncs vault with repo's `content/`. Lives in: `content/`.
-- **Config surface**: YAML plugin + layout config, bridged into the build. Lives in: `quartz.config.yaml`, `quartz.ts`.
-- **Rendering**: Preact components, rendered to string at build time (no hydration). Shared page structure lives in `quartz/components/`; complete local features live in `quartz/features/`. The existing loader connects and places features.
+- **Config surface**: YAML plugin + layout configuration loaded by `quartz.ts`. The checkout currently has `quartz.config.default.yaml`; a site-specific `quartz.config.yaml` is not present.
+- **Rendering**: Preact components, rendered to string at build time (no hydration). Shared page structure lives in `quartz/components/`; the Quartz loader connects configured plugins and layout components.
 - **Content pipeline**: unified → remark (mdast) → rehype (hast) → JSX. Lives in: `quartz/processors/`.
-- **Styling / bundling**: plain CSS files, composed at build time, minified with Lightning CSS. Lives in: `quartz/styles/`.
-- **Theme**: local three-mode system (light, dark, dark-low); a stored reader choice takes precedence over the OS preference, which only seeds the initial mode. Theme behavior lives in `quartz/features/theme/`, shared Head initializes it early, and palette values remain in `quartz/styles/theme.css`.
+- **Styling / bundling**: SCSS sources live in `quartz/styles/`; the build also uses Lightning CSS.
+- **Theme**: the default Quartz configuration defines light and dark palettes. The previous site's local three-mode theme is not present in this checkout; the intended site theme still needs to be configured or implemented.
 - **Hosting**: Cloudflare Workers, **assets-only** (no `main`, no bindings). Lives in: `wrangler.jsonc`.
-- **Delivery**: Cloudflare **Workers Builds** on push → `npm run build` → `public/`. Lives in: `wrangler.jsonc`. NO PREVIEWS enabled. 
-- **Comments**: Self-hosted Remark42 (external LXC) via a local Quartz plugin. Lives in: `custom-plugins/remark42/`.
-- **CI**: GitHub Actions on PRs and `main` — `npm ci`, `npm run check`, `npm test`, `npm run build`. Lives in: `.github/workflows/ci.yaml`. Notes: doubles as the clean-checkout proof that the site build consumes committed plugin output without compiling it.
+- **Delivery**: Cloudflare **Workers Builds** on push → `npm run build` → `public/`. Lives in: `wrangler.jsonc`. NO PREVIEWS enabled.
+- **CI**: The checked-in GitHub Actions workflows are upstream-oriented; `.github/workflows/ci.yaml` targets `v5` and runs checks, tests, and a Quartz docs build. Site-specific CI remains to be established.
 - **Analytics**: Cloudflare Web Analytics, injected **at the edge** by a dashboard rule. Lives: ⚠️ outside this repo.
 - **Runtime**: Node ^22.22.2, ^24.15.0, or ≥26; npm ≥12.2.1 and <13, with npm 12.2.1 selected for builds. ESM + TypeScript. Lives in: `package.json`, `.node-version`.
 
@@ -21,36 +22,40 @@ Personal blog built with **Quartz v5**, deployed to **Cloudflare Workers**.
 ## 00. Obsidian And Docs
 
 - ##### Instructions
-    - It's crucial to adhere to conditions of reading to avoid unnecessary context bloat.
-    - Links of attached docs below are relative to `AGENTS.md`, path from repo's root would be `__obsidian__/docs/AGENTS.md`. Rule applies only to those few docs below, so they're repository-agnostic.
-    - **Two link formats below mean two different things:**
-        - `[NAME](file:///C:/...)` — an **absolute OS path** for the LLM. Strip the `file:///` prefix and read the remaining path directly with the read tool. These files live in the Obsidian vault, outside the repo, but on the same machine and readable.
-        - `[[...]]` — an **Obsidian internal link, for the user only** (clickable when the repo folder is opened/symlinked inside Obsidian). The LLM must never follow or resolve it.
+  - It's crucial to adhere to conditions of reading to avoid unnecessary context bloat.
+  - Links of attached docs below are relative to `AGENTS.md`, path from repo's root would be `__obsidian__/docs/AGENTS.md`. Rule applies only to those few docs below, so they're repository-agnostic.
+  - **Two link formats below mean two different things:**
+    - `[NAME](file:///C:/...)` — an **absolute OS path** for the LLM. Strip the `file:///` prefix and read the remaining path directly with the read tool. These files live in the Obsidian vault, outside the repo, but on the same machine and readable.
+    - `[[...]]` — an **Obsidian internal link, for the user only** (clickable when the repo folder is opened/symlinked inside Obsidian). The LLM must never follow or resolve it.
 - ##### [LLM.md](file:///C:/Users/Taras/Documents/obsidian-vault/@system/projects/LLM.md)
-    - the hub of LLM-targeted knowledge on meta-planning/executing in projects. LLM should always read this file. (flows/structure/templates/etc.) [[../../../../@system/projects/LLM|internal link for the user]] — user-only, LLM should ignore this link.
+  - the hub of LLM-targeted knowledge on meta-planning/executing in projects. LLM should always read this file. (flows/structure/templates/etc.) [[../../../../@system/projects/LLM|internal link for the user]] — user-only, LLM should ignore this link.
 - ##### [DEV_RULES.md](__obsidian__/docs/DEV_RULES.md)
-    - to be read only before writing the code, there's no information that is helpful during planning phase.
+  - to be read only before writing the code, there's no information that is helpful during planning phase.
 - ##### [DEV_COMMANDS.md](__obsidian__/docs/DEV_COMMANDS.md)
-    - to be read only if LLM tinkers with tasks/commands/scripts
+  - to be read only if LLM tinkers with tasks/commands/scripts
 
 ---
 
 ## 01. Tech Stack / Key Libraries, Plugins, Services
+
 ### 01.1. Overview
+
 **Runtime & toolchain**
+
 - **Runtime**: Node.js ^22.22.2, ^24.15.0, or ≥26, ESM (`"type": "module"`). Notes: declared in `engines`; Workers Builds must satisfy it.
 - **Language**: TypeScript. Notes: typechecked by `tsc --noEmit`, but **never compiled by tsc** — esbuild emits JS.
 - **Package manager**: npm ≥12.2.1 and <13, with npm 12.2.1 selected for builds; committed `package-lock.json` and native dependency patches. Notes: CI installs with `npm ci`; lockfile drift fails the build. For creating, updating, and verifying patches, read [dependency-patching.md](../artifacts/dependency-patching.md) (`__obsidian__/artifacts/dependency-patching.md` from repo root).
-- **Bundler**: esbuild. Notes: bundles page JS and the local plugin's browser script; 
-- **CSS toolchain**: plain CSS source files → esbuild text-loader → Lightning CSS minify. 
+- **Bundler**: esbuild. Notes: bundles page JavaScript and other build resources.
+- **CSS toolchain**: Quartz SCSS sources and Lightning CSS.
 - **Quality gates**: Prettier, `tsx --test`, `tsc --noEmit`. Notes: `npm run check`, `npm test`.
 - **Git hooks**: lefthook. Notes: `pre-push` runs types → format → tests → build fast-fail-first; `pre-commit` README-review ported but disabled (`skip: true` in `lefthook.yml`). Wired by root `prepare` → `lefthook install`; bypass with `LEFTHOOK=0`.
 
 **Content & generation**
-- **Authoring**: Markdown + YAML frontmatter, written in Obsidian. Notes: lives in `content/` (not vault). 
+
+- **Authoring**: Markdown + YAML frontmatter, written in Obsidian. Notes: lives in `content/` (not vault).
 - **Content Sync**: `Quartz Syncer` obsidian plugin selectively syncs vault with `content/`
-- **Generator**: Quartz v5, but this repo went rogue with no goal to support upstream mergeability.
-- **Site config**: YAML plugin + layout config. Notes: `quartz.config.yaml` is SSOT for enabled plugins.
+- **Generator**: Quartz v5, with upstream compatibility as a goal.
+- **Site config**: YAML plugin + layout config. The checkout has `quartz.config.default.yaml`; establish site-specific configuration before treating its defaults as the site's choices.
 - **Content pipeline**: unified → `remark (mdast)` → `rehype (hast)` → JSX. Notes: all customisation enters as plugins/transformers.
 - **SSR**: `Preact` + `preact-render-to-string`. Notes: output is static HTML — there is no hydration.
 - **Client runtime**: `Preact` islands, SPA nav via `micromorph`. Notes: never re-render or call `window.location` manually.
@@ -60,67 +65,58 @@ Personal blog built with **Quartz v5**, deployed to **Cloudflare Workers**.
 - **Images**: `sharp`. Notes: resizing and OG image generation.
 - **Fonts**: fully self-hosted woff2 in `quartz/static/fonts/`.
 
-
 **Delivery**
-- **Build trigger**: Cloudflare **Workers Builds** on push. 
+
+- **Build trigger**: Cloudflare **Workers Builds** on push.
 - **Build output**: `public/` static files. Notes: gitignored, disposable.
 - **Hosting**: Cloudflare Workers **static assets** — no `main`, no bindings. Notes: nothing executes at the edge.
 - **Edge / DNS / TLS**: Cloudflare, custom domain `taras.life`. Notes: cert and DNS record dashboard-managed.
-- **Analytics**: Cloudflare Web Analytics, injected by a domain rule. `RUM` disabled for the remark42 host.
-
-### 01.2. Remark42 Comments
-- #### Plugin `custom-plugins/remark42/`
-	- **Content binding**: a post is commentable only if it carries an `id` in frontmatter — no `id`, no comments; `comments: false` is the explicit opt-out. Thread URL is frozen as `https://taras.life/comments/<id>` — changing it orphans every thread.
-	- **Packaging**: TS/TSX source compiled by `build.mjs` into a committed `dist/` which is what site generation consumes. Site builds never compile the plugin; after editing plugin source run `npm run build:plugins` and commit `dist/` (freshness is enforced by `verify:dist` inside `npm run check`).
-	- **Validation split**: the build-time component validates only its own page's `id` and aborts the build on an invalid one (O(1) per page); duplicate ids and `comments` contradictions are caught by the manual audit `npm run check:comments` (`scripts/comments-identity-audit.mjs`, shares rules with `src/thread-identity.ts`). The audit is not wired into `check`, hooks or CI.
-	- **Verification policy**: the plugin ships no test suite; browser runtime behaviour is verified manually against the live widget.
-	- **Analytics caveat** (crucial on the free Cloudflare Worker plan): edge-injected web analytics ships `beacon.js` into Remark42's OAuth icons and breaks them; the workaround is a domain rule that disables `RUM` when the host equals Remark42's public host.
-- #### Service
-	- **Topology**: a standalone binary hosted on another server. 
-	- **Process**: runs as a `systemd` service under `nobody:nogroup`, with `WorkingDirectory=/var/www/remark42`.
-		- Unit: `/etc/systemd/system/remark42.service`
-		- Config: `/etc/remark42.env`
-		- Data: `/var/www/remark42/var` — the boltdb directory
-	- **Backups**: handled by Proxmox `vzdumps`, daily and weekly, replicated offsite with `rsync`.
-		- has internal backups (daily, 10 days) but those DO NOT backup images/avatars. So it's worth mentioning.
-	- **Health**: `UptimeRobot` pings both `taras.life` and `https://comments.taras.life/api/v1/ping`. Comments are served under the blog domain, not the infrastructure host.
-	- **OAuth**: Google and Github only, for now.
-	- **Admin**: identified by the internal Remark42 id of the GitHub account.
-	- **Notifications**: no SMTP, Telegram, or other transports.
+- **Analytics**: Cloudflare Web Analytics was injected by a domain rule in the previous site setup; dashboard settings are outside this repo and have not been verified.
 
 ---
 
 ## 02. Codebase Exploration & Documentation Guidelines
 
 ### 02.1 Submodule Documentation (README.md)
+
 - Every logical module and package submodule should maintain a concise local `README.md` file.
 - Some modules may not have `README.md` - then LLM must inform the dev to create one.
 - When researching, planning, or preparing to modify a module, always read its local `README.md` first before reading individual code files.
 - Local `README.md` files provide high-level design rationale, submodule structure, domain quirks, future features and controversial decisions that are not immediately obvious from code alone.
+
 ### 02.2 Reference Materials & Vendor Docs (docs/)
-- External library documentation and architectural guidelines (e.g. remark42 or quartz itself) reside in the `docs/` directory.
+
+- External library documentation and architectural guidelines (e.g. Quartz itself) reside in the `docs/` directory.
 - Due to the size of documentation files under `docs/`, avoid reading them entirely into context with direct read tools.
 - Always use the `explore` tool with focused queries to extract specific sections from `docs/` without bloating the context window.
+
 ---
 
 ## 99. Maintaining AGENTS.md
 
 ### 99.1 Purpose & Role
+
 - AGENTS.md is the durable, high-level reference for Axon's architecture, philosophy, and system invariants.
 - It is designed to be loaded into context during exploration, discussion, and high-level planning without consuming excessive token budget.
 - It must remain low-churn and free of ephemeral implementation noise.
+
 ### 99.2 What Belongs Here
+
 - High-level system philosophy and product vision.
 - Key tech stack choices, runtime requirements, etc..
 - High-level concepts.
 - Architectural invariants .
 - Codebase navigation rules (README.md conventions and docs/ exploration).
+
 ### 99.3 What Does NOT Belong Here
+
 - Low-level coding style rules, JSDoc formatting, etc.
 - File-by-file refactor notes, changelogs, and temporary migration diaries.
 - Sprint task checklists, implementation roadmaps, and step-by-step feature guides.
 - Fleeting bug workarounds or transient environment hacks.
+
 ### 99.4 Update Protocol
+
 - Update this document only when a change alters system invariants, introduces new packages, modifies communication transports, or changes core architectural boundaries.
 - When an invariant or boundary changes, update` AGENTS.md` in the same session to prevent architectural documentation drift.
 - If an instruction or invariant in `AGENTS.md` conflicts with the codebase, resolve the contradiction immediately rather than allowing drift to accumulate.

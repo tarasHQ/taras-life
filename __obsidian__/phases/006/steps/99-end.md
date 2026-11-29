@@ -1,12 +1,12 @@
 ---
-ctime: 2026-11-21 01:37
+ctime: 2026-11-29 23:42
 status: ready
 state: condensed
 ---
 
 %%[internal link for user to template]([T]step-end.md), llm should completely ignore this line%%
 
-[← PLAN](../_plan_005.md)
+[← PLAN](../_plan_006.md)
 
 ## Description
 Routinized finalization of the phase to have low cognitive load on mundane flows.
