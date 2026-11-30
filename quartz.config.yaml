@@ -1,0 +1,70 @@
+# yaml-language-server: $schema=./quartz/plugins/quartz-plugins.schema.json
+extends: default
+
+configuration:
+  pageTitle: taras.life
+  pageTitleSuffix: " - taras.life"
+  baseUrl: taras.life
+  analytics: null
+  theme:
+    fontOrigin: local
+    typography:
+      header: Times New Roman
+      body: Atkinson Hyperlegible Next
+      code: JetBrains Mono
+  fonts:
+    fontOrigin: local
+  ignorePatterns:
+    - private
+    - templates
+    - .obsidian
+    - "_private/**"
+    - "@projects/0vibes/**"
+  links:
+    markdownLinkResolution: relative
+  contentIndex:
+    enableSiteMap: true
+    enableRSS: false
+
+plugins:
+  - source: "@quartz-community/obsidian-flavored-markdown"
+    options:
+      foldHeadings: true
+      foldLists: true
+
+  # Temporarily disabled to avoid generating OG images on rebuilds during active development.
+  - source: "@quartz-community/og-image"
+    enabled: false
+
+  - source: "@quartz-community/footer"
+    enabled: false
+  - source: "@quartz-community/stacked-pages"
+    enabled: false
+  - source: "@quartz-community/encrypted-pages"
+    enabled: false
+  - source: "@quartz-community/comments"
+    enabled: false
+  - source: "@quartz-community/breadcrumbs"
+    enabled: false
+  - source: "@quartz-community/reader-mode"
+    enabled: false
+  - source: "@quartz-community/graph"
+    enabled: false
+  - source: "@quartz-community/backlinks"
+    enabled: false
+  - source: "@quartz-community/tag-page"
+    enabled: false
+  - source: "@quartz-community/folder-page"
+    enabled: false
+  - source: "@quartz-community/canvas-page"
+    enabled: false
+  - source: "@quartz-community/cname"
+    enabled: false
+  - source: "@quartz-community/explicit-publish"
+    enabled: false
+  - source: "@quartz-community/roam"
+    enabled: false
+  - source: "@quartz-community/ox-hugo"
+    enabled: false
+  - source: "@quartz-community/citations"
+    enabled: false

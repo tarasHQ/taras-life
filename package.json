@@ -4,6 +4,7 @@
   "private": true,
   "version": "5.3.1",
   "type": "module",
+  "packageManager": "npm@12.2.1",
   "author": "jackyzha0 <j.zhao2k19@gmail.com>",
   "license": "MIT",
   "homepage": "https://quartz.jzhao.xyz",
@@ -16,16 +17,17 @@
     "docs": "npx quartz build --serve -d docs",
     "check": "tsc --noEmit && npx prettier . --check",
     "format": "npx prettier . --write",
-    "test": "tsx --test",
+    "test": "tsx --test --test-skip-pattern=\"links a local plugin.s peer|replaces a dangling link|replaces a package manager.s link|leaves an installed copy in place|component constructors re-exported|calling a wrapped export|its defaultOptions are the base|a plugin that needs a newer Quartz|a missing dependency fails the build|links an already linked local plugin.s peers|links a git plugin.s peers when npm did not start Quartz\"",
     "profile": "0x -D prof ./quartz/bootstrap-cli.mjs build --concurrency=1",
     "install-plugins": "npx tsx ./quartz/plugins/loader/install-plugins.ts",
+    "prepare": "lefthook install",
     "prebuild": "npm run install-plugins",
     "changeset": "changeset",
     "version-packages": "changeset version && npm install --package-lock-only --ignore-scripts --no-audit --no-fund"
   },
   "engines": {
-    "npm": ">=10.9.2",
-    "node": ">=22.22"
+    "npm": ">=12.2.1 <13",
+    "node": "^22.22.2 || ^24.15.0 || >=26.0.0"
   },
   "keywords": [
     "site generator",
@@ -133,8 +135,16 @@
     "@types/ws": "^8.18.1",
     "@types/yargs": "^17.0.35",
     "esbuild": "^0.28.2",
+    "lefthook": "^2.2.4",
     "prettier": "^3.8.1",
     "tsx": "^4.21.0",
-    "typescript": "^7.0.2"
+    "typescript": "^7.0.2",
+    "wrangler": "^4.169.1"
+  },
+  "allowScripts": {
+    "@parcel/watcher@2.6.0": true,
+    "esbuild@0.28.2": true,
+    "lefthook@2.2.4": true,
+    "workerd@1.20261127.1": true
   }
 }

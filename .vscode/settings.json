@@ -1,0 +1,20 @@
+{
+  "js/ts.tsdk.path": "node_modules/typescript/lib",
+  "js/ts.preferences.importModuleSpecifier": "relative",
+  "explorer.sortOrderLexicographicOptions": "upper",
+  "files.exclude": {
+    "node_modules": true,
+    "**/node_modules": true,
+    "data/*.sqlite": true
+  },
+  "search.exclude": {
+    "**/node_modules": true,
+    "**/dist": true,
+    "data": true
+  },
+  "[markdown]": {
+    "editor.wordWrap": "wordWrapColumn",
+    "editor.wordWrapColumn": 100,
+    "editor.rulers": [100]
+  }
+}

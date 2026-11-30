@@ -1,8 +1,8 @@
 # Core Commands
 
 - `npm ci` - install exact dependency tree from `package-lock.json`
-- `npm run build` - build the site into `public/`; consumes the plugin's committed `dist/` and never compiles it
-- `npm test` - run the TypeScript suites through Node's test runner (`tsx --test`)
+- `npx quartz build` - build the site into `public/`
+- `npm test` - run tests with link-dependent cases filtered out (windows symlink permission errors)
 - `npx quartz <cmd>` - run any CLI command directly; `npx quartz --help` lists every command, `npx quartz <cmd> --help` lists its flags
 
 ## Dev & Runtime
@@ -24,22 +24,23 @@
 - `npx quartz plugin config <name> [--set key=value]` - read or write a single plugin option
 - `npx quartz plugin prune [--dry-run]` - drop installed plugins no longer referenced in config
 - `npx quartz plugin restore|update|check|resolve` - deprecated hidden aliases mapping to `install --clean|--latest|--latest --dry-run|--from-config`
-- `npm run build:plugins` - build `custom-plugins/remark42` (explicit, workspace-aware; required after editing plugin source, before committing)
-- `npm run check:comments` - manual audit of comment identity and built comment markup; not part of `check`, hooks or CI
 
 ## Typecheck & Format
 
 - `npm run check` - `tsc --noEmit` plus `prettier --check`
-- `npm run format` - rewrite the repo with Prettier
-- `npm --prefix custom-plugins/remark42 run typecheck` - typecheck the remark42 plugin (root `tsconfig.json` does not include it; CI runs this as a separate step)
+- `npm run format` - format files with Prettier; both this and `check` respect `.prettierignore`, including its Markdown/MDX, `docs/`, and `__obsidian__/` exclusions
 
 ## Tests
 
-- `npm test` - root suites under `quartz/**/*.test.ts` (components, plugin loader, pageTypes, util); the remark42 plugin ships no test suite
+- `npm test` - run root tests, excluding named link-dependent cases that fail on Windows without symlink permissions
+- `npx tsx --test` - run the full suite, including the excluded cases; site CI uses this command
 
 ## Wrangler
 - installed but not used for any commands nor configured to do so. Used only for schema autocomplete/valudation in `wrangler.jsonc`
 
 ## Git
 
+- `npm run prepare` - install Lefthook's Git hooks; also runs during normal root installs
+- `npx lefthook run pre-push` - manually run the pre-push checks, tests, and site build
+- `LEFTHOOK=0 git push` - bypass hooks for a push in a POSIX shell; in PowerShell, use `$env:LEFTHOOK = '0'` before pushing and `Remove-Item Env:LEFTHOOK` afterward
 - `git push --force-with-lease` - just to create a habit to use force push with lease

@@ -1,3 +1,21 @@
 public
 node_modules
 .quartz-cache
+
+# Generated output and local build artifacts
+dist/
+build/
+coverage/
+data/
+.quartz/
+prof/
+
+pnpm-lock.yaml
+*.min.js
+*.min.css
+
+# Keep notes, documentation, and planning files unchanged
+*.md
+*.mdx
+__obsidian__/
+docs/

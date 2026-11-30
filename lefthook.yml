@@ -1,0 +1,13 @@
+# Run checks sequentially, stopping at the first failure before pushing.
+pre-push:
+  commands:
+    gates:
+      run: npm run check && npm test && npx quartz build
+
+# Disabled pending review of the restored README helper and its paths.
+pre-commit:
+  commands:
+    readme-review:
+      glob: "{quartz/**,custom-plugins/**,quartz.config.yaml,quartz.ts,docs/**,*.json,*.yaml,*.yml,*.mjs,*.ts,*.tsx}"
+      skip: true
+      run: node .lefthook/warnChangedReadmes.mjs

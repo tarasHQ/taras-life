@@ -74,6 +74,10 @@ Finalize the phase — meta-reflection on what worked, long-term knowledge extra
 
 === INSERT STEPS HERE ===
 
+### ◉ [01 - Repository and Development Setup](./steps/01-repository-and-development-setup.md)
+**IMPLEMENTED**
+Established the site configuration, privacy exclusions, toolchain, commands, hooks, site CI, Workers configuration, editor preferences, dependency-update policy and setup documentation. The condensed step records the Windows test-filter trade-off and distinguishes reported checks from the build, CI, generated-output privacy and deployment checks that remain unverified.
+
 ### ◎ [00 - Start Of The Phase](./steps/00-start.md) 
 **READY**
 The flow is to start the planning in the right state of mind and with the properly prepared phase
