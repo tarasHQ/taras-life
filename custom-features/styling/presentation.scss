@@ -1,0 +1,96 @@
+// Site-specific colors not represented by Quartz's configured palette.
+:root {
+  --site-gradient-top: #fdfbf6;
+  --site-gradient-bottom: #f0e7d7;
+  --site-heading-1: #a63d2f;
+  --site-heading-2: #b56a1e;
+  --site-heading-3: #8a6d1f;
+  --site-heading-4: #4a7a3a;
+  --site-heading-5: #35618f;
+  --site-heading-6: #7a4a8f;
+}
+
+:root[saved-theme="dark"] {
+  --site-gradient-top: #221d18;
+  --site-gradient-bottom: #100e0b;
+  --site-heading-1: #e8836f;
+  --site-heading-2: #d99a4e;
+  --site-heading-3: #c9b458;
+  --site-heading-4: #8fb573;
+  --site-heading-5: #7fa8cf;
+  --site-heading-6: #b085c9;
+}
+
+// The transparent body exposes the one-viewport wash over the matching page background.
+html {
+  background-color: var(--site-gradient-bottom);
+}
+
+body {
+  position: relative;
+  background-color: transparent;
+}
+
+body::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 200vh;
+  z-index: -1;
+  background: linear-gradient(to bottom, var(--site-gradient-top), var(--site-gradient-bottom));
+}
+
+@media print {
+  html {
+    background-color: var(--light);
+  }
+
+  body::before {
+    display: none;
+  }
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  text-wrap: balance;
+}
+
+h1 {
+  font-size: 2.027rem;
+  color: var(--site-heading-1);
+}
+
+h2 {
+  font-size: 1.802rem;
+  color: var(--site-heading-2);
+}
+
+h3 {
+  font-size: 1.602rem;
+  color: var(--site-heading-3);
+}
+
+h4 {
+  font-size: 1.424rem;
+  color: var(--site-heading-4);
+}
+
+h5 {
+  font-size: 1.266rem;
+  color: var(--site-heading-5);
+}
+
+h6 {
+  font-size: 1.125rem;
+  color: var(--site-heading-6);
+}
+
+article > :is(h1, h2, h3, h4, h5, h6) > a[role="anchor"] {
+  color: inherit;
+}

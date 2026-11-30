@@ -1,0 +1,27 @@
+// Restore the site's prose-link treatment without changing navigation links.
+:where(.center article, .popover) a:not([role="anchor"]) {
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, var(--gray) 60%, transparent);
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 0.15em;
+  transition:
+    color 0.2s ease,
+    text-decoration-color 0.2s ease;
+
+  &:hover {
+    text-decoration-color: currentColor;
+  }
+
+  &.internal {
+    background-color: transparent;
+    padding: 0;
+    border-radius: 0;
+    line-height: inherit;
+    text-decoration-style: dashed;
+  }
+
+  &.internal.tag-link,
+  &:has(> img) {
+    text-decoration: none;
+  }
+}

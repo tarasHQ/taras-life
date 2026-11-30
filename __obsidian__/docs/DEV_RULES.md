@@ -34,20 +34,17 @@
 
 ### Description
 - High level described in `AGENTS.md`
-- Dev must manually update `README.md` after changes (if needed). LLM must encourage dev to do so. 
+- The LLM must create or update the relevant `README.md` when a change introduces a module or makes its documentation inaccurate or incomplete. Keep the documentation aligned with the implementation.
 - Purpose is to:
 	- Reduce cognitive load on revisiting the module by providing high-level overview
 	- Improve memory retention of codebase by forcing him to manually write and maintain `README.md`
 	- Store nuances/quirks/minor todos
 	- Explain controversial decisions
 
-### Template [TODO]
-- If user asks LLM to write it - LLM must only write template.
-
 ### Notes
 - Keep concerns separated, avoid parent `README.md` going in details of submodules (it's the job for submodule's `README.md`)
-- Write `README.md` as if next time you'll come back to its code will be in a month.
-- Avoid using LLM for writing it, it's purpose is to be `for you - by you`. Better understanding and memory retention. 
+- Keep READMEs very concise and focused on durable information useful when returning to the module later.
+- Do not include temporary status, short-term plans, verification results, or session-specific notes.
 
 ================================================================
 

@@ -12,6 +12,27 @@ configuration:
       header: Times New Roman
       body: Atkinson Hyperlegible Next
       code: JetBrains Mono
+    colors:
+      lightMode:
+        light: "#faf6ef"
+        lightgray: "#e8e0d4"
+        gray: "#b3a898"
+        darkgray: "#55483c"
+        dark: "#362c22"
+        secondary: "#9a6b2f"
+        tertiary: "#b89a5e"
+        highlight: rgba(166, 124, 82, 0.15)
+        textHighlight: "#f2c94c88"
+      darkMode:
+        light: "#1a1714"
+        lightgray: "#3a332c"
+        gray: "#7a6f62"
+        darkgray: "#d8cfc2"
+        dark: "#ede5d8"
+        secondary: "#c89b5a"
+        tertiary: "#a6895a"
+        highlight: rgba(166, 124, 82, 0.18)
+        textHighlight: "#c9a22788"
   fonts:
     fontOrigin: local
   ignorePatterns:
@@ -56,6 +77,10 @@ plugins:
     enabled: false
   - source: "@quartz-community/folder-page"
     enabled: false
+  # Folder pages are disabled, so folder names should expand instead of navigating.
+  - source: "@quartz-community/explorer"
+    options:
+      folderClickBehavior: collapse
   - source: "@quartz-community/canvas-page"
     enabled: false
   - source: "@quartz-community/cname"
@@ -68,3 +93,13 @@ plugins:
     enabled: false
   - source: "@quartz-community/citations"
     enabled: false
+
+layout:
+  byPageType:
+    "404":
+      template: default
+      # Remove the inherited slot clears so the normal navigation is available.
+      positions: null
+      exclude:
+        - "@quartz-community/article-title"
+        - "@quartz-community/content-meta"
