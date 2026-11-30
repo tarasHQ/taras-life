@@ -78,6 +78,7 @@ Personal blog built with **Quartz 5.3.1**, configured for **Cloudflare Workers**
 ### 02.1 Submodule Documentation (README.md)
 
 - Every site-owned logical module and package submodule should maintain a very concise local `README.md`. Create or update it when changes introduce a module or make its documentation inaccurate or incomplete; avoid indiscriminate documentation changes in upstream Quartz.
+- Before creating or rewriting a module README, read and use the README template referenced in `LLM.md`.
 - When researching, planning, or preparing to modify a module, always read its local `README.md` first before reading individual code files; report genuine missing module READMEs.
 - Document durable design rationale, structure, domain quirks, and important decisions that are not immediately obvious from code. Exclude temporary status, short-term plans, and verification results.
 

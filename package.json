@@ -20,6 +20,7 @@
     "test": "tsx --test --test-skip-pattern=\"links a local plugin.s peer|replaces a dangling link|replaces a package manager.s link|leaves an installed copy in place|component constructors re-exported|calling a wrapped export|its defaultOptions are the base|a plugin that needs a newer Quartz|a missing dependency fails the build|links an already linked local plugin.s peers|links a git plugin.s peers when npm did not start Quartz\"",
     "profile": "0x -D prof ./quartz/bootstrap-cli.mjs build --concurrency=1",
     "install-plugins": "npx tsx ./quartz/plugins/loader/install-plugins.ts",
+    "postinstall": "node ./custom-features/dependency-patches/runDependencyPatches.mjs",
     "prepare": "lefthook install",
     "prebuild": "npm run install-plugins",
     "changeset": "changeset",
