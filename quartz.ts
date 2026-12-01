@@ -8,6 +8,8 @@ import { SiteExplorer } from "./custom-features/explorer/SiteExplorer"
 import { siteFontPreloads } from "./custom-features/styling/siteFontPreloads"
 import { cloudflareHeaders } from "./custom-features/cloudflare/cloudflareHeaders"
 import { siteAppHeadLinks } from "./custom-features/site-metadata/siteAppHeadLinks"
+import { siteObsidianComments } from "./custom-features/obsidian-comments/siteObsidianComments"
+import { getPluginOrigin } from "./quartz/util/diagnostics"
 
 frameRegistry.register(SiteSidebarFrame.name, SiteSidebarFrame, "site-sidebar")
 componentRegistry.register("site-sidebar-resources", siteSidebarResources, "site-sidebar")
@@ -18,6 +20,13 @@ componentRegistry.register(
 )
 
 const config = await loadQuartzConfig()
+const obsidianPluginIndex = config.plugins.transformers.findIndex(
+  (plugin) => getPluginOrigin(plugin)?.source === "@quartz-community/obsidian-flavored-markdown",
+)
+if (obsidianPluginIndex === -1) {
+  throw new Error("Site Obsidian comments require the Obsidian-flavored Markdown plugin")
+}
+config.plugins.transformers.splice(obsidianPluginIndex + 1, 0, siteObsidianComments())
 config.plugins.transformers.push(siteFontPreloads(), siteAppHeadLinks())
 config.plugins.emitters.push(cloudflareHeaders())
 export default config
