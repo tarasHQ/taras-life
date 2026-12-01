@@ -50,8 +50,9 @@ configuration:
 plugins:
   - source: "@quartz-community/obsidian-flavored-markdown"
     options:
-      foldHeadings: true
-      foldLists: true
+      # Explicitly disable foldings to avoid defaults.
+      foldHeadings: false
+      foldLists: false
 
   # The site frame renders the header slot as the sidebar's top region.
   - source: "@quartz-community/page-title"

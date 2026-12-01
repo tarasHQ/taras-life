@@ -1,35 +1,10 @@
-/** Defines and safely applies exact-match changes to installed dependencies. */
+/** Registers and safely applies exact-match changes to installed dependencies. */
 import { readFile, writeFile } from "node:fs/promises"
 import { fileURLToPath } from "node:url"
+import { obsidianAvifEmbeds } from "./patches/obsidianAvifEmbeds.mjs"
+import { obsidianCollapseIndicators } from "./patches/obsidianCollapseIndicators.mjs"
 
-const attachmentOriginal = `const attachment = [
-                    ".jxl",
-                    ".png",
-                    ".jpg",
-                    ".jpeg",
-                    ".gif",
-                    ".bmp",
-                    ".webp",
-                    ".svg",`
-const attachmentPatched = attachmentOriginal.replace(
-  '                    ".svg",',
-  '                    ".avif",\n                    ".svg",',
-)
-const imagesOriginal =
-  'var imageExtensions = [".jxl", ".png", ".jpg", ".jpeg", ".gif", ".bmp", ".webp"];'
-const imagesPatched =
-  'var imageExtensions = [".jxl", ".png", ".jpg", ".jpeg", ".gif", ".bmp", ".webp", ".avif"];'
-
-export const dependencyPatches = [
-  {
-    name: "Obsidian AVIF embeds",
-    packageName: "@quartz-community/obsidian-flavored-markdown",
-    replacements: [
-      { name: "attachment extensions", original: attachmentOriginal, patched: attachmentPatched },
-      { name: "image extensions", original: imagesOriginal, patched: imagesPatched },
-    ],
-  },
-]
+export const dependencyPatches = [obsidianAvifEmbeds, obsidianCollapseIndicators]
 
 /** Returns a fully patched string, or rejects unexpected and partially patched content. */
 export function applyDependencyPatch(source, patch) {
