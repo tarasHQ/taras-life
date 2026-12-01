@@ -150,16 +150,15 @@ dv.paragraph(markdown);
 ### ~~◉ [00 - Start Of The Phase](steps/00-start.md) - IMPLEMENTED~~
 
 %%The flow is to start the planning in the right state of mind and with the properly prepared phase%%
-
-### %%Info On Steps
-
+%%
+### Info On Steps
 - `state` - state of the step's contents
   - `condensed` or `◉` - after implementation's completion flow, state was condensed to be token-efficient.
   - `full` or `◎` - high level and implementation blocks are written and step is ready for implementation.
   - `high-level` or `○` - only top high-level block is written and implementation block is not
   - `placeholder` - minimal file to just hold the place until there's time to do high-level/implementation blocks
-- `status` - `ready/postponed/implemented/skipped` - self-explanatory statuses. %%
-
+- `status` - `ready/postponed/implemented/skipped` - self-explanatory statuses.
+%%
 ---
 
 ---

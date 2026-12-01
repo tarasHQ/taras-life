@@ -5,7 +5,8 @@ The main issue is that I’m extremely isolated, which leaves me without a sense
 
 My current idea is to build a "sense of belonging" by sharing my life publicly and meaningfully through **the Framework**. Hopefully I'll be able to create a mutually beneficial community of like-minded people around it - one where we can help each other find meaning and sustain our efforts on the path of aiming up.
 
-### The pieces
+### "The Framework"
+Everything right now is in a deep WIP state, I keep it public just to get some fumes of meaning going on to keep pushing through, but that's far from what I envision.
 
 - **[Website](https://taras.life)**
     - The main entry point to the Framework, with the full context and explanations.

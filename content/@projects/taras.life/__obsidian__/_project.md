@@ -1,8 +1,8 @@
 ---
 publish: true
 created: 2026-11-25T20:56:31.172Z
-modified: 2026-11-29T21:56:53.279Z
-published: 2026-11-29T21:56:53.279Z
+modified: 2026-12-01T05:54:40.665Z
+published: 2026-12-01T05:54:40.665Z
 ---
 # Project "taras.life"
 
@@ -205,6 +205,7 @@ published: 2026-11-29T21:56:53.279Z
     - ###### Relative Links
       - dataview queries are broken. Maybe something else too. Need to redo dataview queries to dataview js probably. with some id. and style either in dataviewjs or, more likely, through quartz's css.
     - Minor fixes
+      - When the mobile menu is open, scrolling with touch or a mouse also scrolls the page behind it.
       - Size of menu button to iOS safari buttons size
       - Make menu button transparent maybe even glass like from iOS
       - bug when I’m scrolled down on the page, then pick another explorer page it scrolls up, which is bad and wrong

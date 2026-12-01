@@ -1,8 +1,8 @@
 ---
 publish: true
 created: 2026-11-30T02:33:52.606Z
-modified: 2026-12-01T05:05:51.831Z
-published: 2026-12-01T05:05:51.831Z
+modified: 2026-12-01T06:28:16.355Z
+published: 2026-12-01T06:28:16.355Z
 journal: Daily
 journal-date: 2026-11-30
 ---
@@ -13,48 +13,20 @@ journal-date: 2026-11-30
 ```
 
 ---
-
-```meta-bind-button
-label: Remove Night Checklist
-style: default
-icon: trash-2
-cssStyle: "height: 22px; min-height: 0; padding: 0 6px; font-size: 11px; line-height: 1; gap: 4px;"
-action:
-  type: js
-  file: _static/scripts/meta-bind/journal-remove-checklist.js
-```
-- ##### NIGHT CHECKLIST
-	- [ ] Check audio delay to webcam
-	- [ ] Check TickTick schedule (correct day, scheduled)
-	- [ ] Set time of next sleep for stager timer.
-	- Obsidian
-		- [ ] Write overview of the current day
-		- [ ] Create journal for the next day
-		- [ ] Make sure all day's reflections are linked artifacts
-		- [ ] Delete Dream Analysis block if empty
-		- [ ] Delete other blocks if empty
-	- [ ] Night scene
-	- [ ] Check IP cam (quality, delay)
-		- [ ] Enable sleep blur
-	- [ ] monitor OFF (seems like keeping on makes him die faster)
-	- Cat
-		- [ ] Clean up cat's litter box
-		- [ ] Food + plate is in my room at the shelf 
-			%%(to feed right away and not be distracted by her)%%
-	- [ ] Make sure there's tomorrow's food out of the freezer.
-
----
 %%[[../../../../_static/templater/[T]daily-journaling|Daily Journal Template]]%%
 
 ## OVERVIEW
 %%Block to easily skim through journal entries and remember/identify which day it is based on key things that happened%%
-OVERVIEW_FOR_VIDEO
+Day where I don't know what to write about it. Which probably means it's a good day. Worked, meal, a big nap, meal, more work. That's pretty much it. 
 
 ---
 
 ## TIME LOG
 [[../../../_capturing/ideas|capture ideas]]
 `BUTTON[journal-remove-last-entry, journal-time, journal-meaning, journal-complexes]`
+- ###### 08:05
+	- **Adenosine?**
+		- The name of that dopamine antagonist that increases/correlates with tiredness? And inhibits dopaminergic pathways? Poorly remember. But what if specificity of my situation is that I function better under such conditions? Suppressed dopamine, I would assume, will be related to reduced behavior of seeking dopamine which means that maybe I won't get discouraged so easily, because that's pattern for highly dopaminergic avoidance? 
 - ###### 06:49
 	- **Maybe I need sleep after the first meal?**
 		- I'm thinking about biphasic sleep. 5-6 hours at night. Then 2-3 hours after the first meal.

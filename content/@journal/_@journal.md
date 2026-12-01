@@ -97,6 +97,8 @@ icon: notebook
             - [[./01 Daily/2026/11-November/November 7th Sat|November 7th Sat.md]]
             - [[./01 Daily/2026/11-November/November 8th Sun|November 8th Sun.md]]
             - [[./01 Daily/2026/11-November/November 9th Mon|November 9th Mon.md]]
+        - 12-December
+            - [[./01 Daily/2026/12-December/Dec-1st-Tue|Dec-1st-Tue.md]]
 - 02 Weekly
     - 2026
         - [[./02 Weekly/2026/keep-folder|keep-folder.md]]
