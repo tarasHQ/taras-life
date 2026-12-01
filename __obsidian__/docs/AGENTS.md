@@ -1,14 +1,14 @@
 ## Overview
 
-Personal blog built with **Quartz 5.3.1**, configured for **Cloudflare Workers**.
+Personal blog built with **Quartz**, configured for **Cloudflare Workers**.
 
 - **Site generator**: Quartz v5; preserve compatibility with upstream and prefer supported extension points for site-specific changes.
 - **Content**: Obsidian plugin syncs vault with repo's `content/`. Lives in: `content/`.
 - **Config surface**: `quartz.config.yaml` extends `quartz.config.default.yaml` and configures plugins and layout.
 - **Rendering**: Preact components, rendered to string at build time (no hydration). Shared page structure lives in `quartz/components/`; the Quartz loader connects configured plugins and layout components.
-- **Content pipeline**: unified → remark (mdast) → rehype (hast) → JSX. Lives in: `quartz/processors/`.
+- **Content pipeline**: unified → remark (mdast) → rehype (hast), followed by render-time transforms and JSX rendering. Parsing lives in `quartz/processors/`; page rendering lives in `quartz/components/`.
 - **Styling / bundling**: SCSS sources live in `quartz/styles/`; the build also uses Lightning CSS.
-- **Theme**: the default Quartz configuration defines light and dark palettes. The previous site's local three-mode theme is not present in this checkout; the intended site theme still needs to be configured or implemented.
+- **Theme**: the site configures Quartz's standard light and dark modes and palettes; the previous site's third `dark-low` mode was not restored.
 - **Hosting**: Cloudflare Workers, **assets-only** (no `main`, no bindings). Lives in: `wrangler.jsonc`.
 - **Delivery**: `wrangler.jsonc` configures static assets from `public/`; Cloudflare build settings are managed in the dashboard.
 - **CI**: `.github/workflows/site-ci.yaml` checks, tests, and builds the site without deploying; upstream workflows remain separate.
@@ -47,7 +47,7 @@ Personal blog built with **Quartz 5.3.1**, configured for **Cloudflare Workers**
 - **Bundler**: esbuild. Notes: bundles page JavaScript and other build resources.
 - **CSS toolchain**: Quartz SCSS sources and Lightning CSS.
 - **Quality gates**: Prettier, `tsx --test`, `tsc --noEmit`. Notes: `npm run check`, `npm test`.
-- **Git hooks**: lefthook. Notes: `pre-push` runs types → format → tests → build fast-fail-first; `pre-commit` README-review ported but disabled (`skip: true` in `lefthook.yml`). Wired by root `prepare` → `lefthook install`; bypass with `LEFTHOOK=0`.
+- **Git hooks**: lefthook. Notes: `pre-push` runs remote-sync → types → format → tests → build, stopping at the first failure; `pre-commit` also runs remote-sync, while README-review is disabled (`skip: true` in `lefthook.yml`). Wired by root `prepare` → `lefthook install`; bypass with `LEFTHOOK=0`.
 
 **Content & generation**
 
@@ -55,20 +55,20 @@ Personal blog built with **Quartz 5.3.1**, configured for **Cloudflare Workers**
 - **Content Sync**: `Quartz Syncer` obsidian plugin selectively syncs vault with `content/`
 - **Generator**: Quartz v5, with upstream compatibility as a goal.
 - **Site config**: `quartz.config.yaml` extends the upstream default and overrides site-specific settings.
-- **Content pipeline**: unified → `remark (mdast)` → `rehype (hast)` → JSX. Notes: all customisation enters as plugins/transformers.
+- **Content pipeline**: unified → `remark (mdast)` → `rehype (hast)`, followed by render-time transforms and JSX rendering. Site customization also uses components, frames, styles, and configuration wiring in `quartz.ts`.
 - **SSR**: `Preact` + `preact-render-to-string`. Notes: output is static HTML — there is no hydration.
-- **Client runtime**: `Preact` islands, SPA nav via `micromorph`. Notes: never re-render or call `window.location` manually.
+- **Client runtime**: browser scripts provide interactive behavior; SPA navigation uses `micromorph`. Notes: never re-render or call `window.location` manually.
 - **Markdown dialect**: Obsidian-flavored + GitHub-flavored. Notes: `[wikilinks]()`, callouts, tags, block refs, Mermaid, GFM tables.
-- **Code**: `Shiki (rehype-pretty-code)` for build-time syntax highlighting.
+- **Code**: the Quartz community syntax-highlighting plugin uses Shiki for build-time highlighting.
 - **Search**: `FlexSearch`. Notes: index built at compile time, queried in-browser.
 - **Images**: `sharp`. Notes: resizing and OG image generation.
-- **Fonts**: site font files are checked in under `quartz/static/fonts/`; Quartz's theme and built-in Fonts settings use local fonts. Site-owned font styles live in `custom-features/styling/` and are imported through `quartz/styles/custom.scss`.
+- **Fonts**: font files are checked in under `quartz/static/fonts/`; Quartz theme and Fonts configuration select local fonts. Site-owned font declarations and preloads live in `custom-features/styling/`; styles are imported through `quartz/styles/custom.scss`.
 
 **Delivery**
 
 - **Build trigger**: configured in the Cloudflare dashboard.
 - **Build output**: `public/` static files. Notes: gitignored, disposable.
-- **Hosting**: Cloudflare Workers **static assets** — no `main`, no bindings. Notes: nothing executes at the edge.
+- **Hosting**: Cloudflare Workers **static assets** — no `main`, no bindings, and no custom Worker code in this repository.
 - **Edge / DNS / TLS**: `wrangler.jsonc` specifies the `taras.life` custom domain; DNS and certificates are managed by Cloudflare.
 - **Analytics**: Cloudflare Web Analytics settings are outside this repository.
 
@@ -95,7 +95,7 @@ Personal blog built with **Quartz 5.3.1**, configured for **Cloudflare Workers**
 
 ### 99.1 Purpose & Role
 
-- AGENTS.md is the durable, high-level reference for Axon's architecture, philosophy, and system invariants.
+- AGENTS.md is the durable, high-level reference for this site's architecture, philosophy, and system invariants.
 - It is designed to be loaded into context during exploration, discussion, and high-level planning without consuming excessive token budget.
 - It must remain low-churn and free of ephemeral implementation noise.
 

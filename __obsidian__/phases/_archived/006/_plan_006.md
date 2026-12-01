@@ -1,11 +1,11 @@
 ---
 ctime: 2026-11-29 23:42
-isIntegrated: false
+isIntegrated: true
 ---
 
-[← Project](../../_project.md)
+[← Project](../../../_project.md)
 
-# P 006 - NAME_OF_THE_PLAN
+# P 006 - Quartz Site Migration
 %%[Internal User Link to Template]([T]plan.md) LLMs should ignore both the link and the paths it hints on%%
 
 ## Description & Meaning
@@ -13,15 +13,14 @@ isIntegrated: false
 
 > [!summary]  
 > ### Description
-> 
-> 
+> Migrate taras.life from its older Quartz fork to a newer upstream Quartz baseline while preserving the site's intended identity, content behavior, navigation and folding. Keep site-owned features and dependency changes identifiable, retain upstream capabilities where practical, and establish the repository and development workflow for future upgrades.
 >  
 > ### Visions
 > > [!success] 
-> > Vision on success. What about implementing these goals pulls you into enthusiasm? 
+> > You establish workflow when you can keep up with upstream that, although, can be a bit unstable, but also fixes a lot of things too. Which means you won't have to fix those yourself. Or manually go through hundreds of commits to selectively integrate important ones.
 >
 > > [!failure] 
-> > Vision on failure. What if you fail to implement this? Is there something negative that pushes you into action?
+> > You will use old packages. You will be forced to use old versions of plugins as well, because they sometimes depend on additional changes on quartz's side. It'll be much more work than you expected. 
 
 ## Documents
 %%Dataview query for user. Renders list of documents from phase's inner folders. %%
@@ -68,19 +67,33 @@ GROUP BY true
 %%Initial Planning records agreed high-level entries here: ○ heading + link to the future step file, with 1-4 paragraphs of scope/context. No step files created or READY labels yet. List steps descending between 99 and 00.%%
 %%Only where naturally useful, add "### Parallel Implementation Groups" above the step list with columns: Group | Steps | Writing | Start after. One row per group (P1, P2, etc.), any number of member steps. Writing: Together = one writing task, then parallel implementation; Separately = separate writing tasks allowed. Start after = implemented prerequisites. Add [P1], etc. to member headings. Writing Steps verifies feasibility; don't reshape cohesive work just to create groups. Omit the table/tags when no groups are worthwhile.%%
 
-### ◎ [99 - End Of The Phase](./steps/99-end.md) 
-**READY**
-Finalize the phase — meta-reflection on what worked, long-term knowledge extracted so plan info can safely die-off, frontmatter set, phase archived.
+### ◉ ~~[99 - End Of The Phase](./steps/99-end.md) - IMPLEMENTED~~
 
-=== INSERT STEPS HERE ===
+%%Reviewed closeout, documentation and ideas; updated phase and project records. The user will move the phase to its archive location.%%
 
-### ◉ [01 - Repository and Development Setup](./steps/01-repository-and-development-setup.md)
-**IMPLEMENTED**
-Established the site configuration, privacy exclusions, toolchain, commands, hooks, site CI, Workers configuration, editor preferences, dependency-update policy and setup documentation. The condensed step records the Windows test-filter trade-off and distinguishes reported checks from the build, CI, generated-output privacy and deployment checks that remain unverified.
+### ◉ ~~[05 - Comments, Folding and Navigation](./steps/05-comments-folding-and-navigation.md) - IMPLEMENTED~~
 
-### ◎ [00 - Start Of The Phase](./steps/00-start.md) 
-**READY**
-The flow is to start the planning in the right state of mind and with the properly prepared phase
+%%Restored visible Obsidian comments, exact fold markers and site-owned heading/list folding, with post-transclusion processing, browser controls and a small marked fragment-scroll integration. Records the separate full-load scroll-flash guard and saved-position precedence.%%
+
+### ◉ ~~[04 - Content Compatibility and Patches](./steps/04-content-compatibility-and-patches.md) - IMPLEMENTED~~
+
+%%Preserved the selected content configuration and established site-owned post-install dependency patches for AVIF embeds and suppression of community folding indicators.%%
+
+### ◉ ~~[03 - Explorer, Sidebar and Icons](./steps/03-explorer-sidebar-and-icons.md) - IMPLEMENTED~~
+
+%%Restored the flat Explorer and responsive sidebar using a site-owned frame, shared icon sprite and existing Quartz layout slots.%%
+
+### ◉ ~~[02 - Visual Identity and Assets](./steps/02-visual-identity-and-assets.md) - IMPLEMENTED~~
+
+%%Restored local fonts, identity assets, site presentation and light/dark colors; retained the selected Quartz defaults and added site-owned 404 metadata and Cloudflare header integration.%%
+
+### ◉ ~~[01 - Repository and Development Setup](./steps/01-repository-and-development-setup.md) - IMPLEMENTED~~
+
+%%Established the site configuration, privacy exclusions, toolchain, commands, hooks, site CI, Workers configuration, editor preferences, dependency-update policy and setup documentation, including the Windows test-filter trade-off.%%
+
+### ◉ ~~[00 - Start Of The Phase](./steps/00-start.md) - IMPLEMENTED~~
+
+%%Established the phase plan and step structure; the original personal readiness checks were not recorded as completed.%%
 
 
 
@@ -93,19 +106,3 @@ The flow is to start the planning in the right state of mind and with the proper
 	- `placeholder` - minimal file to just hold the place until there's time to do high-level/implementation blocks
 - `status` - `ready/postponed/implemented/skipped` - self-explanatory statuses.
 %%
-
----
----
----
-
-## Meta-Plan Reflection
-%%Plan structure, navigation, planning workflows, exploration, execution. Meta stuff. To improve meta plan%%
-### User-issues
-- 
-### LLM-issues
-- Where LLM had troubles with this "system of projects"? (if it had any)
-	- 
-
-
-
-

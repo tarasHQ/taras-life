@@ -214,7 +214,8 @@ GROUP BY true
         - iOS Safari consumes the first tap during page momentum scrolling. A standalone test on iPhone worked: make the content an independently scrollable area (`overflow-y: auto`) and place the floating button outside it, so tapping the button during scrolling registers immediately.
         - Test this approach in the actual site later; changing the main scroll area also requires checking SPA navigation, heading links, scroll restoration, and the sticky header.
         - There's also this thing... I don't remember what, but it's setting "manipulation" on the button which allows to bypass 300ms timeout for click
-  - #### Phase 006 - 
+  - #### ~~Phase 006 - Quartz Site Migration~~ [plan](phases/_archived/006/_plan_006.md) %% fold %%
+    %%Migrated the site's setup, visual identity, navigation, content compatibility and folding to a newer Quartz baseline. Search adoption and copied-content folding integration remain future work; the phase folder is to be moved to the linked archive location.%%
   - #### ~~Phase 005 - Site Structure, Search & Foldings~~ [plan](phases/_archived/005/_plan_005.md) %% fold %%
     %%Local feature organization, folding, marker defaults, visible comments, and navigation revealing. Search adoption, copied-content integration, and configuration changes remain future work; the recorded Folding files were absent from the checkout at closure.%%
   - #### ~~Phase 004 - Structure & Explorer~~ [plan](./phases/_archived/004/_plan_004.md) %% fold %%
