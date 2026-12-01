@@ -1,12 +1,13 @@
 ---
 publish: true
-created: 2026-11-06T08:25:32.735Z
-modified: 2026-10-31T22:54:07.548Z
-published: 2026-10-31T22:54:07.548Z
+created: 2026-11-30T09:47:44.752Z
+modified: 2026-11-30T09:47:44.752Z
+published: 2026-11-30T09:47:44.752Z
 status: implemented
 state: condensed
 reviewedAtStep: "04"
 ---
+
 
 [← PLAN](../_plan_001.md)
 
@@ -27,5 +28,4 @@ Renames the note-level `comment-id` frontmatter key to `id` and makes every iden
 **Handoffs:** step 05 — markup polish only (the frozen DOM contract is now literally untouched); step 06 — the runtime must keep honouring absent-id → no container when re-reading the config block on SPA nav, and identity errors never reach the browser; step 07 — README (charset + id-generation guidance), plus two sync items discovered here: `__obsidian__/docs/DEV_COMMANDS.md` still documents the deleted `prebuild`/`build:local-plugins` flow, and the plugin has no `README.md` yet.
 
 ---
-
-_Condensed at Completion Run #2: discussion trail and task checklist removed; locked policy, mechanism, verification evidence and pending limitations retained above._
+*Condensed at Completion Run #2: discussion trail and task checklist removed; locked policy, mechanism, verification evidence and pending limitations retained above.*

@@ -1,3 +1,9 @@
+---
+publish: true
+created: 2026-11-30T09:47:44.777Z
+modified: 2026-11-30T09:47:44.777Z
+published: 2026-11-30T09:47:44.777Z
+---
 # Phase 004 — Refining possibilities
 
 ## Open exploration
@@ -35,90 +41,82 @@
 
 ## Architectural possibilities
 
-### \[Architecture] Derive the Explorer from source entry pages at build time
+### [Architecture] Derive the Explorer from source entry pages at build time
 **Description:** Treat published root and folder entry pages as navigation nodes and connect each to its nearest recognized ancestor.
 **How To Do This:** Discover entries from source paths during generation; render links and hierarchy using the pages' actual published slugs.
 **Benefit:** A small automatic navigation tree follows the existing vault convention without exposing all notes or requiring a separate manifest.
 **Complexity:** Moderate; path matching, filtering, ambiguous names, incremental rebuilds, and link validity require care.
 **Closed Advantageous Doors:**
-
 - Fully independent navigation hierarchy without additional metadata.
 - Browser-only reconfiguration without rebuilding.
-  **Description In Simpler Terms:** The build makes a menu automatically from specially named pages.
+**Description In Simpler Terms:** The build makes a menu automatically from specially named pages.
 
-### \[Architecture] Author the navigation map explicitly
+### [Architecture] Author the navigation map explicitly
 **Description:** Declare the Explorer's nodes and relationships in a manifest or frontmatter rather than infer all relationships from folder names.
 **How To Do This:** Maintain a small structured list of destinations and nesting, optionally validating destinations during the build.
 **Benefit:** Navigation can reflect concepts instead of filesystem quirks and can stay compact even as entry pages multiply.
 **Complexity:** Low to moderate technical complexity, plus continuing authoring and synchronization effort.
 **Closed Advantageous Doors:**
-
 - Zero-maintenance automatic discovery unless complemented by another mechanism.
 - Renames automatically propagating without stable identifiers or tooling.
-  **Description In Simpler Terms:** You write the menu yourself instead of letting folder names choose it.
+**Description In Simpler Terms:** You write the menu yourself instead of letting folder names choose it.
 
-### \[Architecture] Combine convention with selective overrides
+### [Architecture] Combine convention with selective overrides
 **Description:** Derive a default tree from entry-page names while allowing explicit inclusion, exclusion, ordering, labels, or parent overrides.
 **How To Do This:** Use naming as the default and define a narrow, documented metadata or configuration override contract.
 **Benefit:** Most of the menu stays automatic while exceptional cases do not force vault restructuring.
 **Complexity:** Moderate to high: rules need precedence, validation, and durable documentation.
 **Closed Advantageous Doors:**
-
 - A completely transparent one-rule inclusion model.
 - A minimal implementation with no competing sources of truth.
-  **Description In Simpler Terms:** The menu builds itself, but you can change selected parts.
+**Description In Simpler Terms:** The menu builds itself, but you can change selected parts.
 
-### \[Content] Make folder entry pages the primary discovery surface
+### [Content] Make folder entry pages the primary discovery surface
 **Description:** Keep Explorer limited to landmarks and let generic entry pages expose the underlying content.
 **How To Do This:** Define a Dataview listing convention, test its synced HTML, and create pages where the vault needs navigational hubs.
 **Benefit:** Readers can explore large collections without turning the sidebar into a full file browser; the same hubs can serve Obsidian and the site.
 **Complexity:** Moderate and partly outside this repository: query semantics, sync freshness, publication boundaries, and authoring effort must be verified.
 **Closed Advantageous Doors:**
-
 - One-click sidebar access to every note without adding another navigation feature.
 - A website entirely independent of vault-rendered query output.
-  **Description In Simpler Terms:** The sidebar takes people to section homepages; those pages list the actual notes.
+**Description In Simpler Terms:** The sidebar takes people to section homepages; those pages list the actual notes.
 
-### \[Content] Preserve separate vault and website navigation
+### [Content] Preserve separate vault and website navigation
 **Description:** Build website navigation from published content while leaving vault-facing entry pages and Dataview optional or separately authored.
 **How To Do This:** Generate site listings from published page metadata, or author site-only hubs, without depending on synced Dataview HTML.
 **Benefit:** Website visibility and links can be controlled against actual published content, independently of Obsidian and Syncer rendering.
 **Complexity:** Moderate to high; duplicates or separates authoring concerns and may require a Quartz generation feature.
 **Closed Advantageous Doors:**
-
 - One identical navigation experience authored once for both environments.
 - Avoiding site-specific generation or duplicated content entirely.
-  **Description In Simpler Terms:** Obsidian and the website each get navigation designed for their own needs.
+**Description In Simpler Terms:** Obsidian and the website each get navigation designed for their own needs.
 
-### \[Accessibility] Use ordinary links and disclosure buttons
+### [Accessibility] Use ordinary links and disclosure buttons
 **Description:** Present a nested list with a separate page link and branch toggle rather than a specialized keyboard-controlled tree widget.
 **How To Do This:** Use semantic navigation, links, and buttons with expanded state, and design mobile focus and dismissal behavior explicitly.
 **Benefit:** Familiar browser interactions and simpler keyboard support reduce the risk of confusing or inaccessible controls.
 **Complexity:** Moderate, especially for accessible mobile overlay behavior and SPA lifecycle management.
 **Closed Advantageous Doors:**
-
 - Desktop-app-style arrow-key tree interaction unless later implemented carefully.
 - A single click target that simultaneously has unambiguous link and toggle behavior.
-  **Description In Simpler Terms:** The text opens the page, and a separate arrow opens its subpages.
+**Description In Simpler Terms:** The text opens the page, and a separate arrow opens its subpages.
 
-### \[Resilience] Treat navigation as build-validated content
+### [Resilience] Treat navigation as build-validated content
 **Description:** Specify how ambiguous, missing, filtered, renamed, or otherwise invalid entries are handled before publishing.
 **How To Do This:** Validate matching and link targets at build or audit time and test representative paths and state transitions.
 **Benefit:** Naming and publishing mistakes become visible instead of silently producing broken or misleading navigation.
 **Complexity:** Moderate; strict failures need to be balanced against authoring convenience and existing pipeline behavior.
 **Closed Advantageous Doors:**
-
 - Completely silent best-effort behavior for malformed content if strict validation is chosen.
 - Arbitrary naming without compatibility rules.
-  **Description In Simpler Terms:** Catch confusing menu entries before readers see them.
+**Description In Simpler Terms:** Catch confusing menu entries before readers see them.
 
-### \[Implementation] Choose the component ownership and delivery boundary
+### [Implementation] Choose the component ownership and delivery boundary
 **Description:** Choose between a focused in-repository component, a separate local plugin, adapting the community plugin, or static data plus a small interaction layer.
 **How To Do This:** Compare integration points, packaging, rebuild lifecycle, accessibility and maintenance against the desired behavior.
 **Benefit:** Ownership and maintenance cost become explicit rather than inheriting unnecessary configurability or packaging machinery.
 **Complexity:** Varies from adapting existing code to maintaining a new independently packaged plugin; integration needs verification.
 **Closed Advantageous Doors:**
-
 - Easy community package upgrades if heavily forked or replaced.
 - Independent distribution if implemented only as a tightly coupled local component.
-  **Description In Simpler Terms:** Decide whether to adjust the existing menu or own a smaller custom one, and where it lives.
+**Description In Simpler Terms:** Decide whether to adjust the existing menu or own a smaller custom one, and where it lives.

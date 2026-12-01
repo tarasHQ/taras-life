@@ -1,12 +1,13 @@
 ---
 publish: true
-created: 2026-11-20T01:30:15.553Z
-modified: 2026-11-20T01:30:15.553Z
-published: 2026-11-20T01:30:15.553Z
+created: 2026-11-30T09:47:44.772Z
+modified: 2026-11-30T09:47:44.775Z
+published: 2026-11-30T09:47:44.775Z
 ctime: 2026-11-16 10:40
 status: implemented
 isIntegrated: false
 ---
+
 
 [← Project](../../../_project.md)
 
@@ -17,19 +18,15 @@ isIntegrated: false
 %%A few sentences about rough direction of the plan, just to get initial constraints on brainstorming. Visions will sustain meaning in the user through the whole process of planning and implementation%%
 
 > [!summary]  
->
 > ### Description
->
 > Build a focused, internal Explorer and update the vault structure to support it. The Explorer is a flat map of top-level entry pages; those pages use generic Dataview listings to provide deeper navigation. Create entry pages where needed as one step of this phase. More specific and visually refined pages are future work.
->
+> 
 >  
->
 > ### Visions
+> > [!success] 
+> > Vision on success. What about implementing these goals pulls you into enthusiasm? 
 >
-> > [!success]
-> > Vision on success. What about implementing these goals pulls you into enthusiasm?
->
-> > [!failure]
+> > [!failure] 
 > > Vision on failure. What if you fail to implement this? Is there something negative that pushes you into action?
 
 ## Documents
@@ -37,7 +34,7 @@ isIntegrated: false
 
 | Reflections                                                                                                                          | Ideas                                                                                                   | Artifacts                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
 | ------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| <ul><li>[[@projects/taras.life/__obsidian__/phases/_archived/004/_reflections/initial-reflection.md\|initial-reflection]]</li></ul> | <ul><li>[[@projects/taras.life/__obsidian__/phases/_archived/004/ideas/parking.md\|parking]]</li></ul> | <ul><li>[[@projects/taras.life/__obsidian__/phases/_archived/004/artifacts/code-review-k7m2.md\|code-review-k7m2]]</li><li>[[@projects/taras.life/__obsidian__/phases/_archived/004/artifacts/critique-k3f9.md\|critique-k3f9]]</li><li>[[@projects/taras.life/__obsidian__/phases/_archived/004/artifacts/critique-q8v3.md\|critique-q8v3]]</li><li>[[@projects/taras.life/__obsidian__/phases/_archived/004/artifacts/implementation-possibilities-n7q2.md\|implementation-possibilities-n7q2]]</li><li>[[@projects/taras.life/__obsidian__/phases/_archived/004/artifacts/refining-possibilities-k4t7.md\|refining-possibilities-k4t7]]</li><li>[[@projects/taras.life/__obsidian__/phases/_archived/004/artifacts/refining-possibilities-k7m2.md\|refining-possibilities-k7m2]]</li></ul> |
+| <ul><li>[[@projects/taras.life/__obsidian__/phases/_archived/004/_reflections/initial-reflection.md\\|initial-reflection]]</li></ul> | <ul><li>[[@projects/taras.life/__obsidian__/phases/_archived/004/ideas/parking.md\\|parking]]</li></ul> | <ul><li>[[@projects/taras.life/__obsidian__/phases/_archived/004/artifacts/code-review-k7m2.md\\|code-review-k7m2]]</li><li>[[@projects/taras.life/__obsidian__/phases/_archived/004/artifacts/critique-k3f9.md\\|critique-k3f9]]</li><li>[[@projects/taras.life/__obsidian__/phases/_archived/004/artifacts/critique-q8v3.md\\|critique-q8v3]]</li><li>[[@projects/taras.life/__obsidian__/phases/_archived/004/artifacts/implementation-possibilities-n7q2.md\\|implementation-possibilities-n7q2]]</li><li>[[@projects/taras.life/__obsidian__/phases/_archived/004/artifacts/refining-possibilities-k4t7.md\\|refining-possibilities-k4t7]]</li><li>[[@projects/taras.life/__obsidian__/phases/_archived/004/artifacts/refining-possibilities-k7m2.md\\|refining-possibilities-k7m2]]</li></ul> |
 
 
 ---
@@ -58,25 +55,23 @@ isIntegrated: false
 %%Contains related exploratory knowledge to make initial exploration in the task more efficient.%%
 
 - ### Context Files
-  - `__obsidian__/docs/AGENTS.md` - project instructions and module README conventions.
-  - `__obsidian__/phases/_archived/004/steps/02-internal-explorer.md` - condensed implementation record, verification limits, and Step 03 handoff for the internal Explorer and two-region sidebar.
-  - `__obsidian__/phases/_archived/004/_reflections/initial-reflection.md`, `__obsidian__/phases/_archived/004/ideas/parking.md` - historical direction and decisions; mobile ownership/width and accessibility notes there are superseded by this plan and Step 02.
-  - `quartz/components/README.md`, `quartz/plugins/loader/config-loader.ts`, `quartz.config.yaml` - component conventions, internal Explorer placement, and sidebar region configuration.
-  - `quartz/components/explorerNavigation.ts`, `quartz/components/types.ts`, `quartz/plugins/pageTypes/dispatcher.ts` - navigation model and processed page-data handoff.
-  - `quartz/build.ts`, `quartz/cli/handlers.js` - full and watch build behavior; partial rendering does not refresh every page's baked Explorer.
-  - `quartz/components/frames/DefaultFrame.tsx`, `quartz/components/scripts/spa.inline.ts`, `quartz/styles/base.css` - two-region sidebar rendering, SPA lifecycle, and responsive layout.
-  - `node_modules/@quartz-community/search/README.md`, `node_modules/@quartz-community/search/dist/components/index.js` - Search overlay and shortcut behavior; Search remains in the stationary sidebar region.
-  - `node_modules/@quartz-community/note-properties/README.md`, `node_modules/@quartz-community/note-properties/dist/index.js` - installed frontmatter transformer; supplies a filename-stem title when the authored title is missing or empty.
+	- `__obsidian__/docs/AGENTS.md` - project instructions and module README conventions.
+	- `__obsidian__/phases/_archived/004/steps/02-internal-explorer.md` - condensed implementation record, verification limits, and Step 03 handoff for the internal Explorer and two-region sidebar.
+	- `__obsidian__/phases/_archived/004/_reflections/initial-reflection.md`, `__obsidian__/phases/_archived/004/ideas/parking.md` - historical direction and decisions; mobile ownership/width and accessibility notes there are superseded by this plan and Step 02.
+	- `quartz/components/README.md`, `quartz/plugins/loader/config-loader.ts`, `quartz.config.yaml` - component conventions, internal Explorer placement, and sidebar region configuration.
+	- `quartz/components/explorerNavigation.ts`, `quartz/components/types.ts`, `quartz/plugins/pageTypes/dispatcher.ts` - navigation model and processed page-data handoff.
+	- `quartz/build.ts`, `quartz/cli/handlers.js` - full and watch build behavior; partial rendering does not refresh every page's baked Explorer.
+	- `quartz/components/frames/DefaultFrame.tsx`, `quartz/components/scripts/spa.inline.ts`, `quartz/styles/base.css` - two-region sidebar rendering, SPA lifecycle, and responsive layout.
+	- `node_modules/@quartz-community/search/README.md`, `node_modules/@quartz-community/search/dist/components/index.js` - Search overlay and shortcut behavior; Search remains in the stationary sidebar region.
+	- `node_modules/@quartz-community/note-properties/README.md`, `node_modules/@quartz-community/note-properties/dist/index.js` - installed frontmatter transformer; supplies a filename-stem title when the authored title is missing or empty.
 - ### Exploration Tips
-  - Match existing page data's source-relative paths and use Quartz's published slugs for links. Current generated 404 and `.base` page paths do not match the entry convention; don't add speculative virtual-page tracking.
-  - Reuse existing parsed title and icon metadata. Accept the identical-to-filename title fallback rather than introducing provenance tracking, additional parsing, or a separate registry; keep tests focused.
-  - Watch rebuilds may leave stale Explorer copies on unchanged pages; document the full-rebuild remedy rather than adding invalidation machinery.
-  - Entry pages are authored in the vault and synced to `content/`; the user reported that the trees and browser review worked, without detailed individual results.
+	- Match existing page data's source-relative paths and use Quartz's published slugs for links. Current generated 404 and `.base` page paths do not match the entry convention; don't add speculative virtual-page tracking.
+	- Reuse existing parsed title and icon metadata. Accept the identical-to-filename title fallback rather than introducing provenance tracking, additional parsing, or a separate registry; keep tests focused.
+	- Watch rebuilds may leave stale Explorer copies on unchanged pages; document the full-rebuild remedy rather than adding invalidation machinery.
+	- Entry pages are authored in the vault and synced to `content/`; the user reported that the trees and browser review worked, without detailed individual results.
 
 ---
-
 ---
-
 ---
 
 ## Steps
@@ -110,14 +105,17 @@ The flow is to start the planning in the right state of mind and with the proper
 %%
 
 ---
-
 ---
-
 ---
 
 ## Meta-Plan Reflection
 %%Plan structure, navigation, planning workflows, exploration, execution. Meta stuff. To improve meta plan%%
 ### User-issues
--
+- 
 ### LLM-issues
-- ## Where LLM had troubles with this "system of projects"? (if it had any)
+- Where LLM had troubles with this "system of projects"? (if it had any)
+	- 
+
+
+
+

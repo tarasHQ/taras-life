@@ -1,3 +1,9 @@
+---
+publish: true
+created: 2026-11-29T22:16:21.900Z
+modified: 2026-12-01T02:13:20.556Z
+published: 2026-12-01T02:13:20.556Z
+---
 # Phase 006 — Top-Level Migration Inventory
 
 ## Purpose and scope

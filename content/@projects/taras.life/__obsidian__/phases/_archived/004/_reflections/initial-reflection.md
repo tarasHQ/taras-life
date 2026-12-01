@@ -1,3 +1,9 @@
+---
+publish: true
+created: 2026-11-30T09:47:44.775Z
+modified: 2026-11-30T09:47:44.775Z
+published: 2026-11-30T09:47:44.775Z
+---
 [← Phase 004](../_plan_004.md)
 
 # Initial Reflection — Structure & Explorer

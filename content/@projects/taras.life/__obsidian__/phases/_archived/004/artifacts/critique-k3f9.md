@@ -1,15 +1,21 @@
+---
+publish: true
+created: 2026-11-30T09:47:44.776Z
+modified: 2026-11-30T09:47:44.776Z
+published: 2026-11-30T09:47:44.776Z
+---
 # Phase 004 — Scorched-earth critique exploration (temp, write-once)
 
 ## A2 — Steelman of the current direction (before attacking)
 
 - **Delivery model**
-  - Community Explorer builds its tree in the browser from `fetchData` (async, ~400-line inline script); its own `folderDefaultState`, `useSavedState`, and `order` options are emitted but ignored; localStorage is read/written unconditionally.
+  - Community Explorer builds its tree in the browser from `fetchData` (async, \~400-line inline script); its own `folderDefaultState`, `useSavedState`, and `order` options are emitted but ignored; localStorage is read/written unconditionally.
   - A build-time baked flat list is plain HTML: no index fetch, no client construction, immediate paint, links are real `<a>` elements.
   - `allFiles` + `slug` are already passed to every component at build time, so discovery is a simple filter — no new plugin plumbing strictly required.
   - Site-wide JS warning is correctly separated from Explorer; desktop Explorer-as-HTML incidentally works without JS.
 - **Vault-as-SSOT**
   - No parallel navigation map to maintain; the folder structure is already maintained by virtue of existing.
-  - The convention is mechanical and cheap to implement (~30 lines of matching logic).
+  - The convention is mechanical and cheap to implement (\~30 lines of matching logic).
 - **Dataview entry pages**
   - Syncer renders queries to HTML before sync; zero Quartz-side query engine; user verified the mechanism works.
 - **Icons**
@@ -39,11 +45,11 @@
   - Listing size: a generic recursive listing of `@system` or `@journal` could be hundreds of links — is that "deeper navigation" or a wall of text?
   - Do listings exclude utility files (`README.md`, `_reflections/*`, templates, plans) or list them?
 - Build-time HTML in every page
-  - Repeated markup: ~10–30 entries × anchor+icon ≈ a few KB per page — gzip across responses doesn't dedupe. Is the "no delayed menu" rationale strong enough to forgo a single cached asset? Magnitude unmeasured.
+  - Repeated markup: \~10–30 entries × anchor+icon ≈ a few KB per page — gzip across responses doesn't dedupe. Is the "no delayed menu" rationale strong enough to forgo a single cached asset? Magnitude unmeasured.
   - Incremental/watch builds: entry-page rename or icon change leaves every other page stale until full rebuild — dev-time confusion or real problem for Cloudflare full builds?
   - Does the Explorer render on every page type (404, tag pages, `bases`)? Page-type exclusions exist — is the Explorer included everywhere by default, and should it be?
 - SVG approach
-  - `use` + namespaced IDs: cost/benefit with ~10 mostly-distinct icons is near zero vs simply inlining each SVG; the defs block + ID references + shared CSS is strictly more machinery. What is actually being saved?
+  - `use` + namespaced IDs: cost/benefit with \~10 mostly-distinct icons is near zero vs simply inlining each SVG; the defs block + ID references + shared CSS is strictly more machinery. What is actually being saved?
   - SPA morphing: `micromorph` patches `document.body` — do `<use href="#id">` references survive when the defs block and the referencing element patch independently? Duplicate-ID behavior if defs block is ever rendered twice (e.g. page-type edge cases)?
   - Unrecognized icon name: behavior unspecified — silently default? build warning? Nothing in the locked block.
 - Desktop & mobile behavior
@@ -58,5 +64,5 @@
   - Community Explorer's styles: base.css reportedly already contains Explorer-specific mobile styling — removing the community plugin without cleaning those styles leaves dead CSS in the SSOT stylesheet.
   - README.md in content root: published? Its role vs `index.md` was questioned in parking notes and never resolved.
 - Scope / size
-  - Real work: discovery logic + component + icons + mobile interaction + ~12 entry pages with listings + icon plumbing + testing. Is this one phase or is entry-page migration a separate structure step?
+  - Real work: discovery logic + component + icons + mobile interaction + \~12 entry pages with listings + icon plumbing + testing. Is this one phase or is entry-page migration a separate structure step?
   - The phase trusts "Syncer renders Dataview" on the user's prior verification — is one end-to-end trial on a single page an unfair "preparatory investigation project", or the minimum viable evidence?

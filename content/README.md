@@ -1,3 +1,9 @@
+---
+publish: true
+created: 2026-11-15T11:16:20.269Z
+modified: 2026-10-20T17:16:52.107Z
+published: 2026-10-20T17:16:52.107Z
+---
 Hi, I’m Taras, 28, from Ukraine.
 My life became a complete trainwreck, and I’m desperately trying to put it back together.
 
@@ -8,12 +14,12 @@ My current idea is to build a "sense of belonging" by sharing my life publicly a
 ### The pieces
 
 - **[Website](https://taras.life)**
-  - The main entry point to the Framework, with the full context and explanations.
+    - The main entry point to the Framework, with the full context and explanations.
 - **[Website repository](https://github.com/tarasHQ/taras-life)**
-  - The website's source code. Based on [Quartz](https://quartz.jzhao.xyz/).
+    - The website's source code. Based on [Quartz](https://quartz.jzhao.xyz/).
 - **[Obsidian vault repository](https://github.com/tarasHQ/Obsidian-Vault)** _← you are here_
-  - [Obsidian](https://obsidian.md) vault. My notes, reflections, plans, and journal entries. Also includes the `.obsidian` folder with all the plugins, CSS snippets and settings.
-  - Almost all of the vault is published as-is to preserve transparency. Only a few files and an unsorted junk folder remain private.
+    - [Obsidian](https://obsidian.md) vault. My notes, reflections, plans, and journal entries. Also includes the `.obsidian` folder with all the plugins, CSS snippets and settings.
+    - Almost all of the vault is published as-is to preserve transparency. Only a few files and an unsorted junk folder remain private.
 - **[YouTube](https://www.youtube.com/@life-of-taras)**
-  - YouTube channel where I record my life as I try to rebuild it.
-  - The aim is to show a real person, flaws, struggles and bad angles included - without polishing the footage in post-production or condensing it into a perfect 15-minute “day in my life” video.
+    - YouTube channel where I record my life as I try to rebuild it.
+    - The aim is to show a real person, flaws, struggles and bad angles included - without polishing the footage in post-production or condensing it into a perfect 15-minute “day in my life” video.

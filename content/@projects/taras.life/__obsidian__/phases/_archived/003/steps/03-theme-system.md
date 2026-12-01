@@ -1,11 +1,12 @@
 ---
 publish: true
-created: 2026-11-16T13:03:56.375Z
-modified: 2026-11-16T13:03:56.376Z
-published: 2026-11-16T13:03:56.376Z
+created: 2026-11-30T09:47:44.769Z
+modified: 2026-11-30T09:47:44.770Z
+published: 2026-11-30T09:47:44.770Z
 status: implemented
 state: condensed
 ---
+
 
 [← PLAN](../_plan_003.md)
 
@@ -21,6 +22,6 @@ Replaced `@quartz-community/darkmode` with a local core `ThemeToggle` component 
 - **remark42 adaptation** — `hasThemeDetail` guard widened to all three modes, narrowed internally by `toRemarkTheme` (dark-low → `"dark"`) before `changeTheme`; real type guard, no `as`. Code review exposed a mount-time bug: `currentTheme()` read the theme binary and mapped dark-low → light on every widget mount — fixed with validated `readSiteThemeMode()`; `npm run build:plugins` + `dist/` committed.
 - **Config cleanup** — darkmode AND favicon entries deleted per plan; excalidraw additionally removed (review amendment: zero content usage); `npm uninstall` for all three. The removals exposed `github-slugger` as an undeclared optional peer of `@quartz-community/utils` — now a declared root dep (`^2.0.0`); post-mortem in the plan.
 - **CSS re-ownership** — `color-scheme` declared in all three `theme.css` mode blocks (`:root` → light, dark block → dark, dark-low → dark); native widgets/scrollbars verified across modes.
-- **DEV\_RULES §Rendering Model 4** — alignment dropped by user decision: no theme-contract content belongs in DEV\_RULES.
+- **DEV_RULES §Rendering Model 4** — alignment dropped by user decision: no theme-contract content belongs in DEV_RULES.
 - **Mermaid dark-low check** — recorded in the plan's Exploration notes: mermaid re-inits per `themechange` with a binary theme match + live CSS-variable derivation; dark-low renders light `"base"` with dark-low's palette — coherent, no broken diagrams; proper dark theming deferred.
 - **End-to-end verification** — fresh visit OS-seeded, old-key migration, zero flash on hard reload in all three modes, cycle order, remark42 receives all three modes, SPA nav preserves the attribute; `npm run check` + `npm test` green after all fixes.

@@ -7,6 +7,7 @@ ctime: 2026-10-07 00:03
 isIntegrated: false
 ---
 
+
 [← Project](../_project.md)
 
 ###### Meta-reflection (On completion)
@@ -17,20 +18,21 @@ isIntegrated: false
 
 ## Problems & Goals
 %% To prevent drift from the initial target and ending the reflection without answering on what it was about%%
-- Do we need plugin VS templater + dataviewjs flows?
-- ## Frontmatter to track things (ctime + isIntegrated)
-- Dreams with it or separate?
-- Overview? Planning the day? Handoff of tasks for the next day?
+- Do we need plugin VS templater + dataviewjs flows? 
+- Frontmatter to track things (ctime + isIntegrated)
+	- 
+- Dreams with it or separate? 
+- Overview? Planning the day? Handoff of tasks for the next day? 
 - File structure
-  - Per year, per month (so file name is day number only)
+	- Per year, per month (so file name is day number only)
 
 ## Insights
 %%Condense insights to keep them actionable and easy to review%%
 - ### Frontmatter
-  - Dream analysis. 4 states input. Undefined (for dataview to highlight, if forget), no dreams, raw-only/not-analyzed, analyzed
+	- Dream analysis. 4 states input. Undefined (for dataview to highlight, if forget), no dreams, raw-only/not-analyzed, analyzed
 
 ---
 
 ## Raw
-%%Free-form reflection with no rules or structure%%
--
+%%Free-form reflection with no rules or structure%% 
+- 

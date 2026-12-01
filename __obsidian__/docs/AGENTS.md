@@ -43,6 +43,7 @@ Personal blog built with **Quartz 5.3.1**, configured for **Cloudflare Workers**
 - **Runtime**: Node.js ^22.22.2, ^24.15.0, or ≥26, ESM (`"type": "module"`). Notes: declared in `engines`; Workers Builds must satisfy it.
 - **Language**: TypeScript. Notes: typechecked by `tsc --noEmit`, but **never compiled by tsc** — esbuild emits JS.
 - **Package manager**: npm ≥12.2.1 and <13; npm 12.2.1 is selected. Site CI is configured to install from `package-lock.json` with `npm ci`.
+- **Dependency patches**: The site-owned post-install patching flow lives in [`custom-features/dependency-patches/`](../../custom-features/dependency-patches/).
 - **Bundler**: esbuild. Notes: bundles page JavaScript and other build resources.
 - **CSS toolchain**: Quartz SCSS sources and Lightning CSS.
 - **Quality gates**: Prettier, `tsx --test`, `tsc --noEmit`. Notes: `npm run check`, `npm test`.

@@ -1,8 +1,13 @@
+---
+publish: true
+created: 2026-11-26T15:13:49.792Z
+modified: 2026-11-26T16:06:24.630Z
+published: 2026-11-26T16:06:24.630Z
+---
 # Step Design Decisions
 From the agreed step scope -> to discussed decisions about the result, grounded in enough project investigation to judge practical trade-offs.
 
 **Why it's needed?**
-
 - To prevent the LLM from silently making choices about behavior, appearance and other details the user wants to control.
 - To weigh the value of each choice against its implementation and maintenance cost before committing to it.
 
@@ -16,24 +21,24 @@ From the agreed step scope -> to discussed decisions about the result, grounded 
 
 ## Stages
 - ### A - Exploration
-  - [ ] **A1** - \[USER]
-    - Provides the phase plan, selected step or joint-writing group, and related artifacts.
-  - [ ] **A2** - \[LLM]
-    - Explore the agreed scope, dependencies and relevant source/docs enough to identify decisions and their practical constraints. Verify decisive facts in source/docs; use focused exploration to keep context lean without relying solely on summaries.
-- ### \[LOOP] B - Decisions and Discussion
-  - [ ] **B1** - \[LLM]
-    - Identify decision areas, including behavior, appearance, interaction, edge cases and effects on existing behavior where relevant. Start with one small related group.
-    - For each choice, explain reasonable options, their result, practical cost and trade-offs; recommend one with reasons. Make uncertainty explicit and investigate further when needed. Use the web-research rule when appropriate.
-  - [ ] **B2** - \[LLM + USER]
-    - Discuss and agree on the group, including reasoning and any delegated decisions. Continue with the next group until the relevant areas are covered; don't infer approval or make unapproved choices.
-    - For joint-writing groups, agree on shared behavior and ownership. If an option needs substantially more work than expected, discuss proportionate alternatives rather than silently expanding scope.
+	- [ ] **A1** - [USER]
+		- Provides the phase plan, selected step or joint-writing group, and related artifacts.
+	- [ ] **A2** - [LLM]
+		- Explore the agreed scope, dependencies and relevant source/docs enough to identify decisions and their practical constraints. Verify decisive facts in source/docs; use focused exploration to keep context lean without relying solely on summaries.
+- ### [LOOP] B - Decisions and Discussion
+	- [ ] **B1** - [LLM]
+		- Identify decision areas, including behavior, appearance, interaction, edge cases and effects on existing behavior where relevant. Start with one small related group.
+		- For each choice, explain reasonable options, their result, practical cost and trade-offs; recommend one with reasons. Make uncertainty explicit and investigate further when needed. Use the web-research rule when appropriate.
+	- [ ] **B2** - [LLM + USER]
+		- Discuss and agree on the group, including reasoning and any delegated decisions. Continue with the next group until the relevant areas are covered; don't infer approval or make unapproved choices.
+		- For joint-writing groups, agree on shared behavior and ownership. If an option needs substantially more work than expected, discuss proportionate alternatives rather than silently expanding scope.
 - ### C - Recording and Handoff
-  - [ ] **C1** - \[LLM + USER]
-    - Compare the agreed scope against the decisions: identify gaps that would leave implementation inventing result-affecting behavior outside delegated categories. Resolve those gaps without expanding scope or reopening settled choices without new evidence.
-    - Summarize the decisions, reasoning, delegated categories, relevant verified facts and remaining uncertainties. Resolve questions that prevent a meaningful handoff and obtain user approval before writing.
-  - [ ] **C2** - \[LLM]
-    - Create or update a separate note under the phase's `artifacts/`, named `step-XX-design-decisions.md` for a step or `group-PX-design-decisions.md` for a joint-writing group. Check for an existing note and preserve relevant user content.
-    - Include links to the phase plan and relevant sources; record agreed decisions and why, delegation, verified facts, useful research sources and explicitly labeled questions deferred to Writing Steps. Keep it concise and self-contained. Don't mark the step implementation-ready or put step-level detail in the plan.
-  - [ ] **C3** - \[LLM]
-    - Provide a clean-task prompt in a codeblock for Writing Steps, linking `AGENTS.md`, `LLM.md`, the phase plan, the decision note and `C:/Users/Taras/Documents/obsidian-vault/@system/projects/shared/flows/writing-steps.md`. Identify the selected step or joint-writing group.
+	- [ ] **C1** - [LLM + USER]
+		- Compare the agreed scope against the decisions: identify gaps that would leave implementation inventing result-affecting behavior outside delegated categories. Resolve those gaps without expanding scope or reopening settled choices without new evidence.
+		- Summarize the decisions, reasoning, delegated categories, relevant verified facts and remaining uncertainties. Resolve questions that prevent a meaningful handoff and obtain user approval before writing.
+	- [ ] **C2** - [LLM]
+		- Create or update a separate note under the phase's `artifacts/`, named `step-XX-design-decisions.md` for a step or `group-PX-design-decisions.md` for a joint-writing group. Check for an existing note and preserve relevant user content.
+		- Include links to the phase plan and relevant sources; record agreed decisions and why, delegation, verified facts, useful research sources and explicitly labeled questions deferred to Writing Steps. Keep it concise and self-contained. Don't mark the step implementation-ready or put step-level detail in the plan.
+	- [ ] **C3** - [LLM]
+		- Provide a clean-task prompt in a codeblock for Writing Steps, linking `AGENTS.md`, `LLM.md`, the phase plan, the decision note and `C:/Users/Taras/Documents/obsidian-vault/@system/projects/shared/flows/writing-steps.md`. Identify the selected step or joint-writing group.
 - ### The End

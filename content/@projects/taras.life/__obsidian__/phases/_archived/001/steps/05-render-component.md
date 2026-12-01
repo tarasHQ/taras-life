@@ -1,12 +1,13 @@
 ---
 publish: true
-created: 2026-11-06T08:25:32.736Z
-modified: 2026-10-31T22:54:07.548Z
-published: 2026-10-31T22:54:07.548Z
+created: 2026-11-30T09:47:44.753Z
+modified: 2026-11-30T09:47:44.753Z
+published: 2026-11-30T09:47:44.753Z
 status: implemented
 state: condensed
 reviewedAtStep: "05"
 ---
+
 
 [← PLAN](../_plan_001.md)
 
@@ -15,7 +16,6 @@ Locked the build-time markup contract. Most of the render already existed from s
 
 ## Record
 **Locked markup contract (recorded in `src/index.tsx` header JSDoc):**
-
 - Container `id="remark42"` — **forced, not preferred**: the fixture shows the loader's `createInstance` hardcodes `document.getElementById("remark42")` and takes no element argument, so any other id would break every (re)mount, SPA included. This killed discussion option (b) ("own attribute + SPA API"): its premises were false — the import-time auto-run throws without `#remark42`.
 - `script#remark42-config` on the inline `remark_config` block — the step-06 SPA re-read selector (inline scripts don't re-execute after micromorph patches the body). User decision: id over a data attribute.
 - `Loading comments…` paragraph **stays** (user decision: informational). Transient by design — the loader removes every non-iframe container child once the widget reports `inited`.
@@ -31,5 +31,4 @@ Locked the build-time markup contract. Most of the render already existed from s
 **Handoffs:** step 06 — owns the runtime against this contract: re-reads `script#remark42-config`'s text on SPA nav, honours absent-id → no container, owns the eager-module-tag/D5 gating tension, owns `theme`/`components` reserved keys; step 08 — `custom_properties` fill, `min-height` question, full styling.
 
 ---
-
-_Condensed at Completion Run #2: discussion option trails and task checklist removed; locked contract, verification evidence and handoffs retained above._
+*Condensed at Completion Run #2: discussion option trails and task checklist removed; locked contract, verification evidence and handoffs retained above.*

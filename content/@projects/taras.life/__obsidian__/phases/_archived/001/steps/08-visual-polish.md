@@ -1,12 +1,13 @@
 ---
 publish: true
-created: 2026-11-06T08:25:32.742Z
-modified: 2026-10-31T22:54:07.548Z
-published: 2026-10-31T22:54:07.548Z
+created: 2026-11-30T09:47:44.754Z
+modified: 2026-11-30T09:47:44.754Z
+published: 2026-11-30T09:47:44.754Z
 status: implemented
 state: high-level
 reviewedAtStep: ""
 ---
+
 
 [← PLAN](../_plan_001.md)
 
@@ -40,7 +41,7 @@ Makes the comments area look native to the site from the outside — container s
 
 Remark42 documents **no** server-side theme, custom-CSS or branding API: `theme`, `locale` and `no_footer` are client-side only, and no server default theme exists. Only three routes reach further, all with a real cost:
 
-- `REMARK_WEB_ROOT` — same-named files in that directory win over the embedded frontend. It replaces the _whole_ frontend, so it must be re-synced on every upgrade or users silently get a stale widget.
+- `REMARK_WEB_ROOT` — same-named files in that directory win over the embedded frontend. It replaces the *whole* frontend, so it must be re-synced on every upgrade or users silently get a stale widget.
 - `SIMPLE_VIEW` — server-side, but only minimizes the UI; it is not a styling hook.
 - Caddy-layer HTML/CSS injection into the served frontend — undocumented, and breaks silently on upgrade.
 

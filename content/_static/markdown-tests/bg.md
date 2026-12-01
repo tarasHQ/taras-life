@@ -7,6 +7,7 @@ published: 2026-11-05T15:19:16.400Z
 id: md-tests-bg
 ---
 
+
 # Background Sandbox
 
 Sparse and tall on purpose — minimal chrome, maximum background area. Gradient and grain experiments are judged here; the tall-empty shape is what makes gradient banding observable. Back to the [index](./index.md).

@@ -1,4 +1,10 @@
-## \[REFLECTION]
+---
+publish: true
+created: 2026-11-15T11:16:26.654Z
+modified: 2026-09-28T18:09:03.925Z
+published: 2026-09-28T18:09:03.925Z
+---
+## [REFLECTION]
 
 ### ​I would laugh if that wasn't so sad
 
@@ -8,7 +14,7 @@
 
  I'm like seriously considering just streaming myself on youtube (through ip cam) to get at least some peer pressure to work hard. Because like it's life or death situation. If I can't figure this out - then I'll go straight to the hell soon enough. So... I don't know what goal is. I need something else...
 
-\[SPOILER]
+[SPOILER]
 
 **Context**
 
@@ -18,13 +24,13 @@
 
  How indulgence influences this? I can say for sure that it doesn't help. But influence is vague. Because if I order a pizza when I'm hungry, eat it in 30 mins + some youtube videos and then proceed to work - there's no issues with that. Same with PMO. But what happens practically - PMO first, then youtube slowly creeps in, then pizza is ordered, and then another ungodly amount of hours in youtube. 
 
-
+  
 
 **What is exactly causing problems?** 
 
  My attitude towards tasks that have unexpected internal friction/resistance. Like I try. But it's like peeing against the strong wind. Like it does the job, but creates more problems than it solves. For example? Half-assing programming. Then have to re-write or re-think stuff again. 
 
-
+  
 
 **I don't know what to do. I need help.**
 
@@ -38,28 +44,28 @@
 
  But will that work? Like I know FOR SURE I would spend that time gaming. And I can't block games efficiently. So my sad attitude now again fights indulgence as if it was my main issue. And I can't even create enough buffer to delay impulsive decisions. So what can I do? I don't know.
 
-
+  
 
  Like literally no idea. I can say that I'll can train when I want to watch youtube or PMO or something else. But in practice - it's easy to say it now. It's hard as hell to acknowledge it when shit hits the fan. Like I have a single idea to kinda track or gamify temptations, so I can change attitude during those periods. But it's just weak. 
 
-
+  
 
  And also now I feel that I can do the thing, but at the same time I know that it's only temporary. States like now aren't as bad as other ones which derail me completely. 
 
-
+  
 
  And jungian psychoanalysis lacks here because of weak ego. If I had humans around me - it would be much easier to self-regulate. But in a pure isolation nothing works. And also now I remember it's similar situation I had with factorio. Where I was "fully committed" but still I got this insane resistance points. 
 
-
+  
 
 ---
 
-
+  
 
  Like it feels as if it's not even 
 
-\[/SPOILER]
+[/SPOILER]
 
-
+  
 
 **Conclusion**

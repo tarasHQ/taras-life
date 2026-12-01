@@ -1,6 +1,12 @@
+---
+publish: true
+created: 2026-11-30T09:47:44.758Z
+modified: 2026-11-30T09:47:44.758Z
+published: 2026-11-30T09:47:44.758Z
+---
 [← PLAN](../_plan_002.md)
 
-# \[C3] Dead-CSS Checklist — Resolutions
+# [C3] Dead-CSS Checklist — Resolutions
 
 Resolved on paper in step 01 (task 01.4). Decisions are consumed by step 02 **during** conversion (files touched once). Rule applied throughout: prune conservatively within this checklist only; off-initial-paint usage wins ties.
 
@@ -29,7 +35,7 @@ Used in `content/`: only `>[!tldr]` (in `markdown-test.md:60` — a test page).
 
 ## (c) Popover CSS
 
-**KEEP** — resolved at planning (\[C14]): popovers power linked-note hover previews (enabled via `enablePopovers`). No action; recorded for completeness.
+**KEEP** — resolved at planning ([C14]): popovers power linked-note hover previews (enabled via `enablePopovers`). No action; recorded for completeness.
 
 ## (d) Incidental Quartz-demo leftovers in `base.scss`
 

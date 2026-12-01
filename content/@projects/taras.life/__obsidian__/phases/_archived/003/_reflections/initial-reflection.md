@@ -1,31 +1,30 @@
 ---
 publish: true
-created: 2026-11-16T13:03:56.370Z
-modified: 2026-11-16T13:03:56.370Z
-published: 2026-11-16T13:03:56.370Z
+created: 2026-11-30T09:47:44.765Z
+modified: 2026-11-30T09:47:44.765Z
+published: 2026-11-30T09:47:44.765Z
 ctime: 2026-11-05 08:25
 isIntegrated: false
 ---
+
 
 %%[[_static/templater/[T]reflections|Link To Template]]%%
 
 ###### Meta-reflection (On completion)
 %%Awareness to avoid repeating friction or to improve what works%%
 %%issues/friction/inconvenience. Also sometimes I reflect on high cost-low reward topic/issue. I need to be aware of those.%%
--
-
+- 
 ---
-
 ## Remember
-- If reflection is successful - act upon it right away.
-  - Use advantage of the brain filled with relative knowledge. It's easily compensates cognitive exhaustion.
-- Highlight insights in the reflection.
+- If reflection is successful - act upon it right away. 
+	- Use advantage of the brain filled with relative knowledge. It's easily compensates cognitive exhaustion.
+- Highlight insights in the reflection. 
 
 ---
 
 ## Problems & Goals
 %% To prevent drift from the initial target and ending the reflection without answering on what it was about%%
--
+- 
 
 ---
 
@@ -33,25 +32,25 @@ isIntegrated: false
 %%Free-form reflection with no rules%%
 
 ### Origin of this phase
-- I was lost in options about what to do next (Capture.md has ~50 ideas of very different weight).
-- LLM reconciled Capture.md against the repo first — important because some items are already done (P002 covered SCSS, theming, fonts) and one item contradicts reality: breadcrumbs marked \[DISCARDED] in Capture but `@quartz-community/breadcrumbs` is still **enabled** in config. That contradiction needs resolving at some point (not necessarily this phase).
-- Debt sweep (CLI removal, 30 locales, dead files/deps, emojimap.json, config pruning) was proposed as phase 003 but I rejected it: it can be done later, nothing blocks on it, and I need **movement** — visual work produces something you can _see_ at every step, which is fuel.
+- I was lost in options about what to do next (Capture.md has \~50 ideas of very different weight).
+- LLM reconciled Capture.md against the repo first — important because some items are already done (P002 covered SCSS, theming, fonts) and one item contradicts reality: breadcrumbs marked [DISCARDED] in Capture but `@quartz-community/breadcrumbs` is still **enabled** in config. That contradiction needs resolving at some point (not necessarily this phase).
+- Debt sweep (CLI removal, 30 locales, dead files/deps, emojimap.json, config pruning) was proposed as phase 003 but I rejected it: it can be done later, nothing blocks on it, and I need **movement** — visual work produces something you can *see* at every step, which is fuel.
 
 ### The organizing principle for this phase
 - Everything a first-time visitor's eye registers **before reading a single word**: color, type, density, background, tab icon.
-- Anything _behavioral_ (fold logic, image loading, buttons, sticky headings) → later UX phases.
-- Anything _compositional_ (homepage layout, cards, "doing now" hooks) → seDamnparate later phase.
+- Anything *behavioral* (fold logic, image loading, buttons, sticky headings) → later UX phases.
+- Anything *compositional* (homepage layout, cards, "doing now" hooks) → seDamnparate later phase.
 
 ### Phase composition (5 steps)
 1. **Palette + 3 modes** — brown/golden/dark ramp in `theme.css`; replace the binary darkmode npm dep with a local 3-mode component (light / dark / dark low-contrast).
-2. **Typography** — type scale from pond-insights (base 22px, ratio 1.125 minor second, h1 2.027rem … p 1rem) + reading measure (~50–75 chars/line, center column ~750px desktop; consider smaller base on phones).
+2. **Typography** — type scale from pond-insights (base 22px, ratio 1.125 minor second, h1 2.027rem … p 1rem) + reading measure (\~50–75 chars/line, center column \~750px desktop; consider smaller base on phones).
 3. **Accent layers** — colorful headings (colors from Obsidian + "minimal's config" as separate CSS snippet, cf. turntrout.com/design), link style (underline, never highlight whole link), selection styling.
 4. **Background bench** — test gradient (dark bottom → lighter top, no banding) and/or grain. Also test **fixed gradient**: pinned to viewport so scrolling reveals solid color. All experiments, keep only what survives living with it. Grain is "just curious", not a commitment.
-5. **Favicon** — AI-generated website-style colored \[T] icon, done **last** because it needs the established look to generate from. Scope trap to avoid: favicon can silently expand into favicon + apple-touch + logo + OG image. Strictly tab favicon (+ cheap apple-touch resize). Logo/OG are separate later moments — OG already inherits palette via `theme.css` build parsing so it won't look broken meanwhile.
+5. **Favicon** — AI-generated website-style colored [T] icon, done **last** because it needs the established look to generate from. Scope trap to avoid: favicon can silently expand into favicon + apple-touch + logo + OG image. Strictly tab favicon (+ cheap apple-touch resize). Logo/OG are separate later moments — OG already inherits palette via `theme.css` build parsing so it won't look broken meanwhile.
 
 ### Decisions already locked (during discussion)
 - **Dark primacy**, but **full light-theme support** — light is not a second-class citizen.
-- **Three modes**: light, dark, dark low-contrast. Dark low-contrast = background gets a bit brighter, contrast softened.
+- **Three modes**: light, dark, dark low-contrast. Dark low-contrast = background gets a bit brighter, contrast softened. 
 - Background treatment = **experiment, not commitment** (test bench step).
 - Ramp values = starting point from Capture.md + pond-insights, then **live tweaking in browser** — the exact values are an iterate-on-real-pages loop (look at journal entry, long note, homepage), not a one-shot decision.
 - Font scaling is part of step 2 (same decision as measure: "what does a comfortable line of text look like").
@@ -59,14 +58,14 @@ isIntegrated: false
 ### Three-mode difficulty assessment (from repo exploration)
 - Short answer: **not hard — day-scale, not phase-scale**. But not pure CSS: the toggle is a binary npm package.
 - Consumers of `saved-theme` attribute, all exact-match on `"dark"`:
-  - `theme.css` → needs 3rd `:root` block with new ramp values (easy).
-  - `syntax.css` → dark Shiki colors; extend selector to also match dark-low (cheap).
-  - remark42 plugin browser code → maps `"dark"`→dark, everything else→light; needs one-line mapping so widget follows dark-low.
-  - og-image build-time parser (`quartz/util/theme.ts`) → parses only light/dark two-palette; map dark-low→dark (correct — OG shouldn't have 3 variants).
-  - `@quartz-community/darkmode` npm package → **the real problem**: bundled inline script hard-codes binary light↔dark cycle, localStorage key `theme`, OS-preference listener that **overrides even a stored choice**. Needs replacement with a local component (~100 lines). Given repo went rogue (no upstream mergeability goal), replacing a dep with local code is the natural direction.
+	- `theme.css` → needs 3rd `:root` block with new ramp values (easy).
+	- `syntax.css` → dark Shiki colors; extend selector to also match dark-low (cheap).
+	- remark42 plugin browser code → maps `"dark"`→dark, everything else→light; needs one-line mapping so widget follows dark-low.
+	- og-image build-time parser (`quartz/util/theme.ts`) → parses only light/dark two-palette; map dark-low→dark (correct — OG shouldn't have 3 variants).
+	- `@quartz-community/darkmode` npm package → **the real problem**: bundled inline script hard-codes binary light↔dark cycle, localStorage key `theme`, OS-preference listener that **overrides even a stored choice**. Needs replacement with a local component (\~100 lines). Given repo went rogue (no upstream mergeability goal), replacing a dep with local code is the natural direction.
 - Cycle order decision: `light → dark → dark-low → light` feels natural — dark-low as extension of dark, not peer of light.
 - OS-change listener semantics change with 3 modes: "follow OS" only makes sense between light/dark; dark-low should probably be **sticky** once chosen.
-- Step 1 is now the biggest step (contains the only architecture change). If early momentum wanted: tweak palette values first (~30 min, immediately visible), then do 3-mode work on top.
+- Step 1 is now the biggest step (contains the only architecture change). If early momentum wanted: tweak palette values first (\~30 min, immediately visible), then do 3-mode work on top.
 - Designing 3 modes at once is a forcing function for a **systematic** ramp (derivable dark-low = same hues, lifted bg, softened contrast) instead of hand-tweaking per color.
 
 ### Explicit exclusions (scope creep guards)
@@ -109,7 +108,7 @@ isIntegrated: false
 1. ❌ **rejected** — user removed Goals/Visions-as-goals from the template: plans don't carry verifiable per-step goals. "Done when we're done"; user stays aware of the over-perfectioning risk.
 2. ✅ **6-step inventory, strict dependency order**: 01 test pages → 02 palette+3-modes → 03 typography → 04 accents → 05 background bench → 06 favicon.
 3. ✅ **reversed vs proposal** — test pages are intentionally **listed/published** (checked on production), NOT unlisted. They live in the vault at `C:/Users/Taras/Documents/obsidian-vault/_static/markdown-tests/` and reach `content/_static/markdown-tests/` via the syncer. No exclusion work at all.
-4. ✅ **~5 grouped test pages** (type specimen; lists & indentation; code/tables/mermaid; callouts & links; background sandbox), step-owned; **relative links** (Obsidian relative-links setting + identical Quartz parsing).
+4. ✅ **\~5 grouped test pages** (type specimen; lists & indentation; code/tables/mermaid; callouts & links; background sandbox), step-owned; **relative links** (Obsidian relative-links setting + identical Quartz parsing).
 5. ✅ **Mermaid dark-low edge case**: check & record this phase; proper handling likely in a later change. (Validated: mermaid CDN script picks `theme:"dark"` only when `saved-theme === "dark"`, else `"base"`.)
 6. ✅ **reversed vs proposal** — test pages SHOULD carry comments: frontmatter `id` on each page (future comment-style testing). The original "no id" hygiene rule is dead.
 7. ✅ **accepted both parts**: (a) zero-flash **inline init script in `Head.tsx`** with constants shared with the toggle via build-time import (inline precedent: `404.tsx`; validated that component `beforeDOMLoaded` strings go to external `prescript.js`, which is not guaranteed pre-paint); (b) **remark42 normalized at dispatch** (toggle sends widget-facing `"dark"` for dark-low; remark42 guard stays untouched). %%UPD: clause (b) superseded by HOW-pass verdict 2 below — the guard is widened + narrowed internally instead.%% CSS remains the styling SSOT (`theme.css`); the toggle component module is the single owner of the JS-side contract.

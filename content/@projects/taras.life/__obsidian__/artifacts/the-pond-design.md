@@ -6,9 +6,9 @@ aliases:
   - site-design
 title: The design of this website
 description: Showing off and explaining this site's beauty.
-created: 2026-11-06T08:25:32.656Z
-modified: 2026-11-04T15:34:57.870Z
-published: 2026-11-04T15:34:57.870Z
+created: 2026-11-30T09:47:44.727Z
+modified: 2026-11-30T09:47:44.728Z
+published: 2026-11-30T09:47:44.728Z
 tags:
   - website
   - open-source
@@ -21,6 +21,7 @@ date_updated: 2026-10-31
 no_dropcap: false
 createBibtex: true
 ---
+
 
 
 # Archiving and dependencies
@@ -135,7 +136,7 @@ I color [@title-lower](#inline-favicons) using muted shades from the site's pale
 
 As a static webpage, my life is much simpler than the lives of most web developers. However, by default, users would have to wait a few seconds for each page to load, which I consider unacceptable. I want my site to be responsive even on mobile on slow connections.
 
-Quartz offers basic optimizations, such as [lazy loading](https://developer.mozilla.org/en-US/docs/Web/Performance/Lazy_loading) of assets and [minifying](https://en.wikipedia.org/wiki/Minification_\(programming\)) JavaScript and CSS files. I further marked the core CSS files for preloading. However, there are a range of more interesting optimizations which Quartz and I implement.
+Quartz offers basic optimizations, such as [lazy loading](https://developer.mozilla.org/en-US/docs/Web/Performance/Lazy_loading) of assets and [minifying](<https://en.wikipedia.org/wiki/Minification_(programming)>) JavaScript and CSS files. I further marked the core CSS files for preloading. However, there are a range of more interesting optimizations which Quartz and I implement.
 
 ## Asset compression
 
@@ -208,7 +209,7 @@ Previously, I followed `gwern`'s suggestion and arranged the video to only play 
 >
 > In fact, why not make 'fun on hover' a core design principle? "If not friend, why friend-shaped?" Make everything on the site a little friend you can play with. (This would be a good time to try to write down a few catchphrases or design principles to sum up your goals here. Why dropcaps or the animated pond logo? etc) When I look at your pond, I feel like it would be wonderful if the pond was animated on hover - if when I hovered, _then_ it was animated.
 >
-> \[...]
+> \[...\]
 >
 > I also still think that the logo should probably not play by default, and for animations like this, it's better to take an Apple-like attitude about them being enhancements, opted into by user actions, to 'spark joy', but not to be used by default. What do the worst websites do? They animate tons of stuff gratuitously. How much more delightful it is to discover a website with taste & restraint, where there are easter eggs and features to discover as you surf, where, say, the animated logo plays only when you hover over it... Truly an oasis or quiet little pond amidst the howling desert of the contemporary Internet.
 >
@@ -229,7 +230,7 @@ The browser assumes the assets have zero height until the assets load, at which 
     <figcaption>Layout shift during a hard refresh:</figcaption>
  <video aria-label="On turntrout.com's design page, the user refreshes without layout shift." autoplay="" loop="" muted="" playsinline=""><source src="https://assets.turntrout.com/static/images/posts/cls_5_99s.mp4" type="video/mp4; codecs=hvc1"/><source src="https://assets.turntrout.com/static/images/posts/cls_5_99s.webm" type="video/webm"/></video>
   </div>
-
+  
   <div class="subfigure">
     <figcaption>No layout shift:</figcaption>
  <video aria-label="A screen recording demonstrates cumulative layout shift. As a webpage is scrolled, an image loads, abruptly pushing the text below it further down the page and creating a jarring reading experience." autoplay="" loop="" muted="" playsinline=""><source src="https://assets.turntrout.com/static/images/posts/no-cls_5_99.mp4" type="video/mp4; codecs=hvc1"/><source src="https://assets.turntrout.com/static/images/posts/no-cls_5_99.webm" type="video/webm"/></video>
@@ -326,7 +327,7 @@ If - for example - paragraphs were separated by 3.14 lines of space but headings
 The font family is the open-source [EB Garamond](https://github.com/georgd/EB-Garamond). The `monospace` font is [Fira Code VF](https://github.com/tonsky/FiraCode), which brings a range of ligatures.
 
 ![A range of programming ligatures offered by Fira Code VF.](https://assets.turntrout.com/static/images/posts/fira_code.avif)
-Figure: _Ligatures_ transform sequences of characters (like "<span style="font-variant-ligatures:none;"><code><=</code></span>") into a single glyph (like "`<=`").
+Figure: _Ligatures_ transform sequences of characters (like "<span style="font-variant-ligatures:none;"><code>\<\=</code></span>") into a single glyph (like "`<=`").
 
 ![Demonstrating how the monospace font aligns the x-height and cap-heights of common bigrams like 'Fl'.](https://assets.turntrout.com/static/images/posts/letter_pairs-1.avif)
 Figure: I love sweating the small stuff. :) Notice how aligned "`FlTl`" is!
@@ -394,7 +395,7 @@ However, implementation was tricky. As shown with the figure's "A", CSS assigns 
 <span class="dropcap ignore-pa11y" style="font-family: var(--font-dropcap-background); color: var(--midground-faint);" aria-hidden="true">A</span>
 <span class="dropcap" data-first-letter="" style="color: var(--foreground);">A</span>
 </div>
-
+  
 However, text [blocks](https://developer.mozilla.org/en-US/docs/Web/CSS/display) other text; only one letter can be in a given spot - right? Wrong! I render the letter and the embellishment separately, using [the CSS `::before` pseudo-element](https://developer.mozilla.org/en-US/docs/Web/CSS/::before) for the embellishment. The result:
 
 <div class="centered">
@@ -522,8 +523,8 @@ I modified the italic fonts to replace sloped punctuation glyphs with their upri
 |     Character |                     Original                      | With upright punctuation |
 | ------------: | :-----------------------------------------------: | :----------------------: |
 |   Parentheses |  <span class="italic-old">_(Hello world)_</span>  |     _(Hello world)_      |
-|      Brackets |  <span class="italic-old">_\[Hello world]_</span>  |     _\[Hello world]_      |
-|        Braces | <span class="italic-old">_{Hello world}_</span> |    _{Hello world}_     |
+|      Brackets |  <span class="italic-old">_[Hello world]_</span>  |     _[Hello world]_      |
+|        Braces | <span class="italic-old">_\{Hello world\}_</span> |    _\{Hello world\}_     |
 | Double quotes |  <span class="italic-old">_“Hello world”_</span>  |     _“Hello world”_      |
 | Single quotes |  <span class="italic-old">_‘Hello world’_</span>  |     _‘Hello world’_      |
 |    Apostrophe |      <span class="italic-old">_don’t_</span>      |         _don’t_          |
@@ -922,7 +923,7 @@ I lint my Markdown links for probable errors. I found that I might mangle a Mark
 > **Markdown syntax:**
 >
 > 1. Markdown tables specify column alignment to make their appearance robust to CSS changes.
-> 2. Markdown files do not use unescaped braces `{}` outside of code or math blocks. In my posts, I sometimes use braces for {set notation}. Without escaping the braces, the enclosed text is _not rendered in the HTML DOM_.
+> 2. Markdown files do not use unescaped braces `{}` outside of code or math blocks. In my posts, I sometimes use braces for \{set notation\}. Without escaping the braces, the enclosed text is _not rendered in the HTML DOM_.
 > 3. Video tags cannot use `src` or `type` attributes --- they should use nested `<source>` tags instead.
 > 4. Footnote references match their definitions: each footnote is referenced exactly once, and there are no orphaned references.
 > 5. Avoid error patterns from incorrectly mixing Markdown into a line with raw HTML.
@@ -942,7 +943,7 @@ I lint my Markdown links for probable errors. I found that I might mangle a Mark
 
 ### Unit tests
 
-I have thousands of JavaScript unit tests and hundreds of Python tests. I am _quite thorough_ - these tests are my pride and joy. :) Writing tests is easy these days. I use [`cursor`](https://www.cursor.com/) - AI churns out dozens of high-coverage lines of test code in seconds, which I then skim for quality assurance. In fact, I use [`coverage.py`](https://github.com/nedbat/coveragepy) to ensure 100% line coverage of my Python files. Using `jest`'s built in coverage tools, I require 100% branch coverage of my TypeScript files. I also lint the JS tests using [`eslint-plugin-jest`](https://github.com/jest-community/eslint-plugin-jest).
+I have thousands of JavaScript unit tests and hundreds of Python tests. I am _quite thorough_ - these tests are my pride and joy. :) Writing tests is easy these days. I use [`cursor`](https://www.cursor.com/) - AI churns out dozens of high-coverage lines of test code in seconds, which I then skim for quality assurance. In fact, I use [`coverage.py`](https://github.com/nedbat/coveragepy) to ensure 100\% line coverage of my Python files. Using `jest`'s built in coverage tools, I require 100\% branch coverage of my TypeScript files. I also lint the JS tests using [`eslint-plugin-jest`](https://github.com/jest-community/eslint-plugin-jest).
 
 ### Property-based testing and mutation testing
 
@@ -964,7 +965,7 @@ I use [Playwright](https://playwright.dev/) to interact with my website and scre
 
 However, it's not practical to test every single page. So I have a [test page](/test-page) which stably demonstrates site features. My tests screenshot that page from many angles. I also use visual regression testing to ensure the stability of features like search.
 
-> [!quote] [@title](/playwright)\
+> [!quote] [@title](/playwright)  
 > ![[playwright-tips#Background]]
 
 > [!info] Keeping CI fast

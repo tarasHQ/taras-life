@@ -1,3 +1,9 @@
+---
+publish: true
+created: 2026-11-26T19:06:28.402Z
+modified: 2026-11-26T21:29:21.947Z
+published: 2026-11-26T21:29:21.947Z
+---
 # Step 04 — Visible comments and marker defaults: design decisions
 
 [Phase plan](../_plan_005.md) · [Phase reflection](../_reflections/initial-reflection.md) · [Step 03](../steps/03-navigation-and-reveal.md) · [Folding README](../../../../quartz/features/folding/README.md) · [SPA router](../../../../quartz/components/scripts/spa.inline.ts)

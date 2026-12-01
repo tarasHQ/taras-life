@@ -1,10 +1,16 @@
+---
+publish: true
+created: 2026-11-15T11:16:26.578Z
+modified: 2026-09-06T03:33:28.172Z
+published: 2026-09-06T03:33:28.172Z
+---
 ### Goal
 - #### Learn to detach from the ego
-  - ###### Why? - To avoid being burdened by attachments/importance
+	- ###### Why? - To avoid being burdened by attachments/importance
 
 ### Preemptive Debate
-_(Think about which arguments negative complexes can use to discourage you from the task. )_
-1\.
+*(Think about which arguments negative complexes can use to discourage you from the task. )*
+1. 
 
 ### Execution of the plan
 - ##### Learn to detach from the ego
@@ -13,14 +19,12 @@ _(Think about which arguments negative complexes can use to discourage you from 
 ---
 
 > [!important]
->
 > 1. Be honest and grounded
 > 2. Avoid wishful thinking
 > 3. Don't get possessed by overly positive/negative complex
 > 4. Delete this block after completion
 
 ---
-
 #### Reflection
 
 

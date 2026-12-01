@@ -6,31 +6,32 @@ published: 2026-10-04T08:52:01.252Z
 isIntegrated: false
 ctime: 2026-10-04 10:08
 ---
-## \[REFLECTION]
+
+## [REFLECTION]
 
 ### How much time should I work?
 
  In a light of recent progress with time spent working/sacrificing present to the future - I need to have a proper thought about this because I see how this race for time can get pathological very quickly.
 
-\[SPOILER]
+[SPOILER]
 
 **What do I mean by work?**
 
  Sacrificing present to the future. Kinda is a biblical definition.
 
-
+  
 
 **Differentiation of the work**
 
  There's hobby-work. There's project work. There's studying work. And so on.
 
-
+  
 
 **Time budget**
 
  I know for sure that 8 hours is too much for me. 6 hours is probably pushing the limit. So I'll focus on 7 hours. Which means from the time I open my eyes to the time I fall asleep I have 17 hours.
 
-
+  
 
 **Necessities**
 
@@ -48,17 +49,17 @@ ctime: 2026-10-04 10:08
 
  13 hours.
 
+  
 
+-----------------------
 
----
-
-
+  
 
 **Why I need the time so much**
 
  I heard Peterson say that people who can achieve success in their domain spend 80 hours per week working flat out. And that became my number for positioning myself. 80 hours per week is 11.5 hours per day every day. But why not doing insane hours makes me like uncomfortable or anxious. Because weak progress kills. Like I'm already in a vulnerable position. If I won't work as much as possible and as efficient as possible - my chances to be wiped out by a black swan event is increasing drastically, which I don't appreciate.
 
-
+  
 
 **Is working 12-13 hours per day is really what you want?**
 
@@ -66,13 +67,13 @@ ctime: 2026-10-04 10:08
 
  So it's not like I have people to meet, or family to attend to, or go out with a girlfriend/wife, or play with kids, or have fun with friends. Like I literally don't have anything else meaningful. So do I want working for 12-13 hours per day? No at the surface. But deeply - YES, because it gives insane amount of meaning compared to other activities I can do. And meaning sustains the life, helps to persevere through rough patches, helps to deal with pain (physical or physiological).
 
-
+  
 
 **Why hours though?**
 
  The thing is - without hours it's easier to fall into suboptimal paths by saying like "oh today I worked effectively 16 hours, (but 10 hours on paper), so I can watch youtube some more". While by focusing on 12 hours+ - it keeps me in a good kind of stress even towards the night.
 
-
+  
 
 **But what you feel now? It's not positive feeling**
 
@@ -80,23 +81,23 @@ ctime: 2026-10-04 10:08
 
  So what I feel is that I need to progress beyond work, to make it sustainable. Like I need to become better human being WHILE having maximum progress on the work. Like I can spare 2 hours to still stay within magic 80 hours per week. From those - 30 minutes on interoceptive meditation. And 60-90 minutes on efficient studying. Am I happy with it now?
 
-
+  
 
 **Yeah**
 
  I don't feel that resistance now. It seems to be what I need. If I'll be getting better and psychoanalysis, not only I'll be able to increase chances of having this work in a consistent manner, but also efficiency will increase as well, because complexes will be less interfering with suboptimal paths.
 
-
+  
 
 **Exercising though**
 
  Yeah... 2 days ago I tried again on 6.5 hours of sleep, and it wasted me. But at the same time it felt great. Like I have this pain in muscles and it feels pretty nice, because it's like indication that body gets stronger as well. And I don't need yoga-stuff, I need like properly high HR thing. But at the same time It takes 45 minutes at best.
 
+  
 
+----------------------
 
----
-
-
+  
 
 **But what Peterson means by working 80 hours per week flat out?**
 
@@ -108,11 +109,11 @@ ctime: 2026-10-04 10:08
 
  But that's not the point, isn't it. Like what I'm saying is that if you put "successful" kind of productivity guy in MY place - chances are that I will beat him in that productivity. But like who is that guy? Like he can be much more experienced software dev. And then he can work 1/2 of my time and implement more. That's why it's a BS math. I can't compare anyone to myself, because there's like a million different variables that come with that comparison.
 
+  
 
+----------------------
 
----
-
-
+  
 
 **Full Reset**
 
@@ -122,19 +123,19 @@ ctime: 2026-10-04 10:08
 
  Then - **Drop 80 hours per week**. It's theoretical future-promise. Give your fullest TODAY. And then on the next day WHEN it arrives. You can't compare your 80 hours per week with other peoples. Like even if you can imagine that your efficiency is at 99.999th percentile in the world - A "successful" with team of 10 professional soft.devs being at 50th percentile of productivity might overtake you (because like they can be burned out, vibe code, unmotivated, without meaning + company inertia on top of that). But still - absolute efficiency doesn't mean nothing comparison-wise.
 
- 3rd - **4 hours necessities + 2 hours of studying & meditation + 45 minutes exercising**. If you stop counting - you have a good life to live that covers all your needs. Yeah, you'll have ~10 hours of pure work and 70 hours per week. But it's just numbers that don't mean anything. If you didn't "waste" last 2-3 months on inner work, and indulgence loops struggle - you wouldn't work now at all. And before that - you was doing "90+ hours per week", while real efficiency was like 1/5 of what you have now. So hours mean shit.
+ 3rd - **4 hours necessities + 2 hours of studying & meditation + 45 minutes exercising**. If you stop counting - you have a good life to live that covers all your needs. Yeah, you'll have \~10 hours of pure work and 70 hours per week. But it's just numbers that don't mean anything. If you didn't "waste" last 2-3 months on inner work, and indulgence loops struggle - you wouldn't work now at all. And before that - you was doing "90+ hours per week", while real efficiency was like 1/5 of what you have now. So hours mean shit.
 
-
+  
 
 ---
 
-
+  
 
 Exercising though - I need to figure out how to do it in a way that won't disrupt my day... Like I don't want to sleep 1 hour more to have another hour spent on exercising... But that's for another reflection probably. I spent lots of time already on this one.
 
-\[/SPOILER]
+[/SPOILER]
 
-
+  
 
 **Conclusion**
 
@@ -142,11 +143,11 @@ Exercising though - I need to figure out how to do it in a way that won't disrup
 
  Then - **Drop 80 hours per week**. It's theoretical future-promise. Give your fullest TODAY. And then on the next day WHEN it arrives. You can't compare your 80 hours per week with other people's work weeks. Like even if you can imagine that your efficiency is at 99.999th percentile in the world - A "successful" guy with a team of 10 professional soft.devs being at 50th percentile of productivity might overtake you (because like they can be burned out, vibe code, unmotivated, without meaning + company inertia on top of that). But still - absolute efficiency doesn't mean nothing comparison-wise.
 
- 3rd - **4 hours necessities + 2 hours of studying & meditation + 45 minutes exercising**. If you stop counting - you have a good life to live that covers all your needs. Yeah, you'll have ~10 hours of pure work and 70 hours per week. But it's just numbers that don't mean anything. If you didn't "waste" last 2-3 months on inner work, and indulgence loops struggle - you wouldn't work now at all. And before that - you was doing "90+ hours per week", while real efficiency was like 1/5 of what you have now. So hours mean shit.
+ 3rd - **4 hours necessities + 2 hours of studying & meditation + 45 minutes exercising**. If you stop counting - you have a good life to live that covers all your needs. Yeah, you'll have \~10 hours of pure work and 70 hours per week. But it's just numbers that don't mean anything. If you didn't "waste" last 2-3 months on inner work, and indulgence loops struggle - you wouldn't work now at all. And before that - you was doing "90+ hours per week", while real efficiency was like 1/5 of what you have now. So hours mean shit.
 
  4th - But still **focusing on 10 hours per day** is a good target to have a truly productive day. You won't sacrifice nothing important that way. You won't be super stressed out to keep staying "on the edge". And benefits of studying + exercising + meditation - will be huge. 
 
-
+  
 
 **Side note on meditation**
 
@@ -154,7 +155,7 @@ Exercising though - I need to figure out how to do it in a way that won't disrup
 
  Though this idea is very shallow. And of course there's more stuff involved besides just neurophysiology. But this point just makes a lot of sense to me. Like it has huge benefit through neurophysiology, then, on top of it - inferior functions gets differentiated a bit on every meditation, and, as a bonus - brains has better control over attention mechanism, which is super useful as well.
 
-
+  
 
 **Was this reflection necessary**
 

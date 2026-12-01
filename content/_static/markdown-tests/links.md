@@ -7,6 +7,7 @@ published: 2026-11-05T15:19:15.633Z
 id: md-tests-links
 ---
 
+
 # Callouts & Links
 
 The full callout matrix and every link variant the link-rework decision must cover. Back to the [index](./index.md).
@@ -45,7 +46,6 @@ The full callout matrix and every link variant the link-rework decision must cov
 
 > [!example]
 > An example callout, with a list inside:
->
 > - First example item
 > - Second example item
 
@@ -61,7 +61,6 @@ The full callout matrix and every link variant the link-rework decision must cov
 > Foldable but open, so the body is visible on load.
 
 > [!info] Nested callouts
->
 > > [!warning]
 > > A warning inside an info — nesting must not blur the tiers.
 

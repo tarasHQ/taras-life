@@ -1,3 +1,9 @@
+---
+publish: true
+created: 2026-11-26T16:54:01.773Z
+modified: 2026-11-26T16:54:06.436Z
+published: 2026-11-26T16:54:06.436Z
+---
 # Step 03 — Navigation and reveal: design decisions
 
 [Phase plan](../_plan_005.md) · [Phase reflection](../_reflections/initial-reflection.md) · [Folding README](../../../../quartz/features/folding/README.md) · [SPA router](../../../../quartz/components/scripts/spa.inline.ts)

@@ -1,10 +1,16 @@
+---
+publish: true
+created: 2026-11-25T20:56:31.172Z
+modified: 2026-11-29T21:56:53.279Z
+published: 2026-11-29T21:56:53.279Z
+---
 # Project "taras.life"
 
 ## Docs
 
-| Reflections                                                                                                                                                                                                                                                                                                                                                   | Ideas                                                                                                                                                         | Artifacts                                                                                                                                                                                                   |
-| ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| <ul><li>[[@projects/taras.life/__obsidian__/_reflections/on-navigation-and-structure.md\|on-navigation-and-structure]]</li><li>[[@projects/taras.life/__obsidian__/_reflections/what-to-do-abstractly.md\|what-to-do-abstractly]]</li><li>[[@projects/taras.life/__obsidian__/_reflections/what-to-do-with-website.md\|what-to-do-with-website]]</li></ul> | <ul><li>[[@projects/taras.life/__obsidian__/ideas/Capture.md\|Capture]]</li><li>[[@projects/taras.life/__obsidian__/ideas/remark42.md\|remark42]]</li></ul> | <ul><li>[[@projects/taras.life/__obsidian__/artifacts/dependency-patching.md\|dependency-patching]]</li><li>[[@projects/taras.life/__obsidian__/artifacts/the-pond-design.md\|the-pond-design]]</li></ul> |
+| Reflections                                                                                                                                                                                                                                                                                                                                                   | Ideas                                                                                                                                                         | Artifacts                                                                                              |
+| ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------ |
+| <ul><li>[[@projects/taras.life/__obsidian__/_reflections/on-navigation-and-structure.md\\|on-navigation-and-structure]]</li><li>[[@projects/taras.life/__obsidian__/_reflections/what-to-do-abstractly.md\\|what-to-do-abstractly]]</li><li>[[@projects/taras.life/__obsidian__/_reflections/what-to-do-with-website.md\\|what-to-do-with-website]]</li></ul> | <ul><li>[[@projects/taras.life/__obsidian__/ideas/Capture.md\\|Capture]]</li><li>[[@projects/taras.life/__obsidian__/ideas/remark42.md\\|remark42]]</li></ul> | <ul><li>[[@projects/taras.life/__obsidian__/artifacts/the-pond-design.md\\|the-pond-design]]</li></ul> |
 
 
 ## Phases
@@ -15,7 +21,7 @@
       - **Refs**: `C:/Users/Taras/Dev/_other/TurnTrout.com-main/__obsidian__/artifacts/the-pond-design.md` (§"Solution: Preempt the page paint", quotes; links historical `quartz/static/scripts/instantScrollRestoration.js`, absent from snapshot) · `C:/Users/Taras/Dev/_other/TurnTrout.com-main/quartz/components/scripts/spa.inline.ts` (current SPA router — no save/restore)
       - **Problem**: back/refresh restores scroll before images reserve space → restored offset drifts as layout grows; browser-native `scrollRestoration` is unreliable+racy on static sites.
       - **Solution shape**: inline pre-paint script (NOT external, NOT `beforeDOMLoaded` — must run before first frame); sets `history.scrollRestoration = "manual"` to stop native restoration fighting; reads stored position from multiple stores (`history.state` / `sessionStorage` / `localStorage` — different nav paths populate different ones).
-      - **rAF loop**: instead of one-shot restore, adjusts position each frame for ~3s to absorb late-loading content growth below restore point, imperceptibly.
+      - **rAF loop**: instead of one-shot restore, adjusts position each frame for \~3s to absorb late-loading content growth below restore point, imperceptibly.
       - **Key insight — user vs layout-shift disambiguation**: script can't tell user scroll from layout shift by deltas; instead treats causes as disjoint: `wheel`/`touchstart`/`pointerdown`/`keydown` listeners, `passive: true` + `once: true`, set `userInteracted` → cancel adjustment loop. Layout shifts cannot emit input events.
       - **SPA interplay**: with micromorph SPA nav, back/forward = `popstate` → `navigate(isBack)` which doesn't scroll (body patched in place, scroll preserved naturally) → restoration script only matters on full page loads (first visit, refresh, external back); safe to always run (no-op when nothing stored).
       - **Port note for our repo**: inline via `additionalHead` in Head.tsx; complements image aspect-ratio feature (that one shrinks the 3s correction need).
@@ -24,7 +30,6 @@
         - it's just unclear. If I will build locally and worker will only run it - then it's easier, I guess? I don't know.
     - ###### SEO - Worth to research %% fold %%
       - Just placeholder. I need to have at least basics set up. Do proper research. And make sure it's all good.
-
 - ### Doing Now
   - #### IDEAS
     - Why? %% fold %%
@@ -53,7 +58,6 @@
         - Cached with ttl 1-2 minutes.
         - Worker fetches. OR you do that through website, but not good though, unnecessary traffic. While worker will allow to centralize asset requests.
         - If there's no update at expected timestamp (+-5 seconds) - don't keep last image. Have placeholder instead. (if something explicit gets on camera and you shut down the recording? )
-
 - ### Remark42(obsolete) => Artalk(new one)
   - #### IDEAS
     - ###### Match website style
@@ -72,7 +76,6 @@
       - Add all other ones. Including Yandex (should work theoretically).
     - Read plugin's readme for more. (with some overlap)
     - Precalc size of comments block to avoid layout jumping?
-
 - ### Optimization
   - #### IDEAS
     - ###### FetchPriority %% fold %%
@@ -109,7 +112,6 @@
         - **Status in snapshot**: NOT implemented (aspirational, from `the-pond-design.md`); `sharp` is in `package.json` but unused by any such transformer. Live site likely has it.
         - **Pair-with guardrails**: `loading="lazy"` + `decoding="async"` on offscreen images.
         - **Port note for our repo**: natural fit = rehype transformer visiting `img` nodes + sharp metadata; nothing CSS-side needed.
-
 - ### Refactor
   - #### IDEAS
     - ###### Search adoption and Folding integration %% fold %%
@@ -126,26 +128,20 @@
         - You need fast and lightweight one.
         - You need to be able to zoom and pan
       - OR you can consider SVG approach on build time. And cover under image viewer feature.
-
     - ###### Image Viewer %% fold %%
       - Scroll to zoom in/out into mouse position on the image.
-
     - ###### Remove CLI entirely %% fold %%
       - `bootstrap-cli.mjs` + `quartz/cli/*` → thin `scripts/build.mjs` (esbuild transpile + run `build.ts`)
       - Kills: `create`/`upgrade`/`restore`/`sync`/`plugin *` commands, `cli/templates/*.yaml`, `plugin-git-handlers.js`, `plugin-data.js`
       - Kills deps: `yargs`, `@clack/prompts`, `serve-handler`, `ws`, `ansi-truncate`, maybe `isomorphic-git`/`@napi-rs/simple-git` (check git-date source first)
-      - OPEN: keep `--serve` (port ~100 lines to `scripts/serve.mjs`) or drop preview entirely?
-
+      - OPEN: keep `--serve` (port \~100 lines to `scripts/serve.mjs`) or drop preview entirely?
     - ###### Remove 30 unused i18n locales %% fold %%
       - Keep `en-US` + `definition.ts` only; external plugins don't import `quartz/i18n` (verified)
-
     - ###### Remove verified-dead code files %% fold %%
       - `quartz/util/emoji.ts` (og-image bundles its own emoji util)
       - `quartz/components/frames/FullWidthFrame.tsx` (only `minimal` + `default` used)
-
     - ###### Remove `emojimap.json` (15 MB) %% fold %%
       - ⚠️ `og-image` bundled code reads it by filesystem path — move file, build, verify OG images before deleting
-
     - ###### Remove unused/redundant styles %% fold %%
       - After SCSS→CSS migration: audit base/callouts/popover for styles of removed plugins (e.g. things tied to dropped features)
 
@@ -217,7 +213,7 @@
         - iOS Safari consumes the first tap during page momentum scrolling. A standalone test on iPhone worked: make the content an independently scrollable area (`overflow-y: auto`) and place the floating button outside it, so tapping the button during scrolling registers immediately.
         - Test this approach in the actual site later; changing the main scroll area also requires checking SPA navigation, heading links, scroll restoration, and the sticky header.
         - There's also this thing... I don't remember what, but it's setting "manipulation" on the button which allows to bypass 300ms timeout for click
-  - #### Phase 006 -
+  - #### Phase 006 - 
   - #### ~~Phase 005 - Site Structure, Search & Foldings~~ [plan](phases/_archived/005/_plan_005.md) %% fold %%
     %%Local feature organization, folding, marker defaults, visible comments, and navigation revealing. Search adoption, copied-content integration, and configuration changes remain future work; the recorded Folding files were absent from the checkout at closure.%%
   - #### ~~Phase 004 - Structure & Explorer~~ [plan](./phases/_archived/004/_plan_004.md) %% fold %%

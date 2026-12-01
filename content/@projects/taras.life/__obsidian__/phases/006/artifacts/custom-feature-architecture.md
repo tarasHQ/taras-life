@@ -1,3 +1,9 @@
+---
+publish: true
+created: 2026-11-29T22:40:13.701Z
+modified: 2026-11-30T16:13:41.257Z
+published: 2026-11-30T16:13:41.257Z
+---
 # Phase 006 — Custom Feature Architecture Investigation
 
 ## Purpose and status

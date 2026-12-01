@@ -1,55 +1,58 @@
+---
+publish: true
+created: 2026-11-30T09:47:44.728Z
+modified: 2026-11-30T12:47:46.949Z
+published: 2026-11-30T12:47:46.949Z
+---
 # Developer Notes
 
 ## Applicability
-1. DOES NOT APPLY TO `quartz/` AND OTHER `quartz`-RELATED CODE.
+1. DOES NOT APPLY TO `quartz/` AND OTHER `quartz`-RELATED CODE. 
 2. Applies only to user code.
 3. These rules state the target state. Existing code is not a precedent — code that violates a rule is brought into line, never cited to argue the rule away.
 
-\================================================================
+================================================================
 
 ## Coding Constitution
 
 1. Code Quality & Craftsmanship
-   - Always apply best long-term engineering practices; quick-and-dirty fixes and temporary hacks are strictly forbidden.
-   - Code must be clear, well-structured, and self-documenting. Prioritize long-term maintainability over clever or concise one-liners.
+	- Always apply best long-term engineering practices; quick-and-dirty fixes and temporary hacks are strictly forbidden.
+	- Code must be clear, well-structured, and self-documenting. Prioritize long-term maintainability over clever or concise one-liners.
 2. Robustness & Defensive Programming
-   - Handle errors explicitly at every boundary (network, file I/O, user input, external process execution).
-   - Never swallow exceptions silently. Avoid brittle implicit assumptions about runtime state or data shapes.
-   - Validate external and cross-boundary data using schema validation before processing.
+	- Handle errors explicitly at every boundary (network, file I/O, user input, external process execution).
+	- Never swallow exceptions silently. Avoid brittle implicit assumptions about runtime state or data shapes.
+	- Validate external and cross-boundary data using schema validation before processing.
 3. Performance & Resource Hygiene
-   - Write code that respects system resources: clean up event listeners, subscriptions, timers, and file handles.
+	- Write code that respects system resources: clean up event listeners, subscriptions, timers, and file handles.
 4. Structured Logging & Observability
-   - Place informative, structured logs at critical boundaries. Avoid logging every minor step.
-   - Logs should provide actionable debugging context without polluting the console with redundant noise.
+	- Place informative, structured logs at critical boundaries. Avoid logging every minor step.
+	- Logs should provide actionable debugging context without polluting the console with redundant noise.
 5. Pragmatic, Value-Driven Testing
-   - Tests exist solely to reduce risk and protect non-trivial invariants over time — high test count/coverage is not a goal.
-   - Never write tests that merely verify trivial getters, mirror obvious implementation details, or duplicate type checker guarantees.
-   - Tests are code with ongoing maintenance cost. Redundant, brittle, or low-value tests should be refactored or deleted.
-   - Do not write tests prematurely for volatile or newly introduced functionality before its design is settled, completed, and approved.
-   - Propose new tests only when there is clear value: regression risks, complex algorithmic logic, or hard-to-verify edge cases.
+	- Tests exist solely to reduce risk and protect non-trivial invariants over time — high test count/coverage is not a goal.
+	- Never write tests that merely verify trivial getters, mirror obvious implementation details, or duplicate type checker guarantees.
+	- Tests are code with ongoing maintenance cost. Redundant, brittle, or low-value tests should be refactored or deleted.
+	- Do not write tests prematurely for volatile or newly introduced functionality before its design is settled, completed, and approved.
+	- Propose new tests only when there is clear value: regression risks, complex algorithmic logic, or hard-to-verify edge cases.
 
-\================================================================
+================================================================
 
 ## Module Documentation Writing (`README.md`)
 
 ### Description
 - High level described in `AGENTS.md`
-- Dev must manually update `README.md` after changes (if needed). LLM must encourage dev to do so.
+- The LLM must create or update the relevant `README.md` when a change introduces a module or makes its documentation inaccurate or incomplete. Keep the documentation aligned with the implementation.
 - Purpose is to:
-  - Reduce cognitive load on revisiting the module by providing high-level overview
-  - Improve memory retention of codebase by forcing him to manually write and maintain `README.md`
-  - Store nuances/quirks/minor todos
-  - Explain controversial decisions
-
-### Template \[TODO]
-- If user asks LLM to write it - LLM must only write template.
+	- Reduce cognitive load on revisiting the module by providing high-level overview
+	- Improve memory retention of codebase by forcing him to manually write and maintain `README.md`
+	- Store nuances/quirks/minor todos
+	- Explain controversial decisions
 
 ### Notes
 - Keep concerns separated, avoid parent `README.md` going in details of submodules (it's the job for submodule's `README.md`)
-- Write `README.md` as if next time you'll come back to its code will be in a month.
-- Avoid using LLM for writing it, it's purpose is to be `for you - by you`. Better understanding and memory retention.
+- Keep READMEs very concise and focused on durable information useful when returning to the module later.
+- Do not include temporary status, short-term plans, verification results, or session-specific notes.
 
-\================================================================
+================================================================
 
 ## TypeScript
 
@@ -58,7 +61,7 @@
 - Nothing here relies on declaration merging or module augmentation, and `type` also expresses unions, intersections, and conditional types, so a second declarator for the same job buys nothing.
 
 ### 2. Erasable syntax only
-- No `enum`, no `namespace`, no constructor parameter properties — nothing that has to _emit_ code in order to work.
+- No `enum`, no `namespace`, no constructor parameter properties — nothing that has to *emit* code in order to work.
 - Reason: a plugin entry resolved as `src/index.ts` is imported by Node with no build step in front of it. Only erasable syntax survives type stripping; the rest fails at **import** time, not at typecheck time — so `tsc --noEmit` stays green while the build breaks.
 - Type-only imports must be written `import type`. A plain `import` carrying only types becomes a runtime import of a module with no runtime exports once stripped.
 - Erasable replacements: `enum` → union of string literals (`type Remark42Theme = "light" | "dark"`), `namespace` → a module.
@@ -69,7 +72,7 @@
 
 ### 4. Explicit return types on exported functions
 - Every exported function and public method declares its return type. Inference is for internals, where the reader is already inside the function body.
-- A plugin module's exported surface is one level deep, so these annotations _are_ its contract.
+- A plugin module's exported surface is one level deep, so these annotations *are* its contract.
 
 ### 5. Classes for stateful logic
 - Logic that holds state across calls is a class. Module-level mutable `let` shared between free functions is forbidden.
@@ -77,7 +80,7 @@
 - The class is named after its responsibility, and its file is named after the class (Naming §2).
 - Purely functional helpers stay free functions — a fieldless class is a namespace in disguise.
 
-\================================================================
+================================================================
 
 ## Naming Conventions
 
@@ -90,18 +93,17 @@
 ### 3. Module Entrypoints & Prefixes
 - Publicly imported entities should carry their origin in the name, so call sites are unambiguous without checking import headers.
 
-\================================================================
+================================================================
 
 ## Documentation & JSDoc Standards
 
 ### 1. Mandatory JSDoc Docstrings (`/** ... */`)
 Every exported or local declaration must have a docstring comment:
-
 - File header describing purpose & responsibilities.
 - Top-level functions & components.
 - Top-level classes & class methods (public, private, static).
 - Types and enums.
-- _Exemption:_ Plain constants/primitives (`const logger`, `const MAX_RETRIES = 5`) and inline closures (`items.map(...)`) do not require JSDoc.
+- *Exemption:* Plain constants/primitives (`const logger`, `const MAX_RETRIES = 5`) and inline closures (`items.map(...)`) do not require JSDoc.
 
 ### 2. JSDoc format
 - If a JSDoc description consists of a single statement/sentence, it must be on one line.
@@ -109,14 +111,14 @@ Every exported or local declaration must have a docstring comment:
 ### 3. No JSDoc Tags in TypeScript (@param, @returns, @type)
 - In `.ts` and `.tsx` files (but not `js`/`mjs`), JSDoc tags (`@param`, `@returns`, `@type`, `@typedef`, etc.) are forbidden.
 
-\================================================================
+================================================================
 
 ## Imports & Exports Hygiene
 - Zero barrels & dead exports: `export *` and re-export-only `index.ts` files are forbidden → direct file imports only. Export only what is immediately consumed, don't export "just in case".
-  - Exception: a plugin's `index` entrypoint is required by the loader, not a barrel.
+	- Exception: a plugin's `index` entrypoint is required by the loader, not a barrel.
 - A local plugin never imports host source (`../../../quartz/**`) — take types from `@quartz-community/types`.
 
-\================================================================
+================================================================
 
 ## File Anatomy & Structure
 - Section layout order:
@@ -130,7 +132,7 @@ Every exported or local declaration must have a docstring comment:
   8. `// Local Types` (private types & local prop interfaces)
 - Each section is separated by `// ===...`
 
-\================================================================
+================================================================
 
 ## Rendering Model
 
@@ -147,7 +149,6 @@ Every exported or local declaration must have a docstring comment:
 
 ### 3. Subscribe once, tear down per navigation
 Verified order per navigation: `prenav` dispatched → cleanup callbacks flushed → `micromorph` patches `<body>` → `<head>` patched → `nav` dispatched.
-
 - Listeners on `document` survive navigation. Register them exactly once, at script top level — never inside a `nav` handler.
 - Anything holding a DOM reference (element listeners, observers, mounted widget instances) must be released before the body is patched: either `window.addCleanup(fn)` or a `prenav` handler. Micromorph replaces nodes; a handler on a replaced node is dropped silently while its closure keeps everything it captured alive.
 - `window.addCleanup` is a no-op when SPA is disabled, so never make correctness depend on it running — with SPA off, the full page load does that job.
@@ -156,13 +157,13 @@ Verified order per navigation: `prenav` dispatched → cleanup callbacks flushed
 ### 4. Never navigate by hand
 - No `window.location` assignment, no `history.pushState`, no manual re-render. For programmatic navigation use `window.spaNavigate(url)`, which exists in both modes and degrades to a full page load when SPA is off.
 
-\================================================================
+================================================================
 
 ## Styling
 - UI must be usable from small phone screens up to 4K displays (“universal UI”).
 - UI must be reactive to size changes (tab can be widened or narrowed, stretched or shrunk), so layout must adapt to this.
 
-\================================================================
+================================================================
 
 ## Accessibility
 - Don't add a11y scaffolding on your own initiative — no new `aria-*`, `role`, focus management, or live-region announcements beyond what a feature needs to function.

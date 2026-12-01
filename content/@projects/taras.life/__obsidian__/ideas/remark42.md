@@ -1,3 +1,9 @@
+---
+publish: true
+created: 2026-11-30T09:47:44.749Z
+modified: 2026-11-30T09:47:44.749Z
+published: 2026-11-30T09:47:44.749Z
+---
 # Remark42: notifications, fork & integration
 
 ## Notifications & thread URLs
@@ -29,8 +35,8 @@
 
 ## Traffic, security & next steps
 
-- Current plugin lazy-loads near the comments viewport (~600px), including subsequent SPA mounts: comment-enabled ≠ widget requested on every page visit. Static JS/CSS/HTML may be browser-cached depending on live headers; thread/user data still needs dynamic requests. Measure before assuming traffic cost.
+- Current plugin lazy-loads near the comments viewport (\~600px), including subsequent SPA mounts: comment-enabled ≠ widget requested on every page visit. Static JS/CSS/HTML may be browser-cached depending on live headers; thread/user data still needs dynamic requests. Measure before assuming traffic cost.
 - If comments host is Cloudflare-proxied, investigate caching only appropriate static `/web/` assets at the existing host; do **not** blanket-cache API, OAuth or personalized responses. Alternatively host built frontend on the site, but moving an iframe to a different origin affects API/auth and still does not remove the iframe.
-  - User addition: if we modify fork anyway - we can add hash to the file name. So it's more reliably cached.
+	- User addition: if we modify fork anyway - we can add hash to the file name. So it's more reliably cached. 
 - Static edge delivery reduces origin asset traffic, not the need to expose the dynamic API. Review proxy/DNS, origin exposure, firewall, rate limits, updates and backups separately. Iframe provides useful cross-origin document isolation; direct DOM trades some of it for styling control.
 - **Current direction:** keep iframe for now; inspect Network requests, transfer sizes and cache headers on first/repeat load and SPA navigation, and confirm Cloudflare proxy/cache behavior. Investigate fork URL fix, template and styling hooks before committing to direct DOM. Verify live deployment/version and test end-to-end; no architecture change is decided.

@@ -7,6 +7,7 @@ published: 2026-11-05T15:19:14.720Z
 id: md-tests-type
 ---
 
+
 # Type Specimen
 
 Heading levels, inline styling, quotes, and footnotes — the typography surface. Back to the [index](./index.md).
@@ -20,7 +21,7 @@ A longer paragraph, because measure and line-height cannot be judged on a single
 ### Third-level heading
 
 - A list item containing an h4 inside it:
-  - #### Fourth-level heading inside a list
+	- #### Fourth-level heading inside a list
 - The sibling item, to compare list rhythm against the heading's height.
 
 ## Fifth-level heading
@@ -28,16 +29,15 @@ A longer paragraph, because measure and line-height cannot be judged on a single
 > A plain blockquote, one paragraph deep. Quotes shift the text into a different visual register — indented, bordered, or dimmed depending on the design.
 
 > A nested blockquote:
->
 > > The inner voice, one level deeper. Two borders, two indents — nesting must stay legible, not collapse into mush.
 >
 > Back to the outer level, to check the transition back down.
 
 ### Sixth-level heading
 
-The smallest heading, ~h6~, sitting directly under a paragraph — the tightest heading-to-body contrast on the page.
+The smallest heading, \~h6\~, sitting directly under a paragraph — the tightest heading-to-body contrast on the page.
 
-Inline styles in one line: **bold**, _italic_, _**bold italic**_, ~~strikethrough~~, ==highlighted==, `inline code`, and a [link](./lists.md).
+Inline styles in one line: **bold**, *italic*, ***bold italic***, ~~strikethrough~~, ==highlighted==, `inline code`, and a [link](./lists.md).
 
 ---
 

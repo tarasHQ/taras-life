@@ -7,6 +7,7 @@ status:
 state:
 ---
 
+
 [← PLAN](../_plan_|PHASE_NUMBER|.md)
 
 ## Description
@@ -16,17 +17,17 @@ TODO
 
 ### List of related files or folders
 %%which are useful for context%%
--
+- 
 
 ### Intended outcome
--
+- 
 
 ### Local invariants
 %%(if any)%%
--
+- 
 
 ### Should NOT be done in this step
--
+- 
 
 ---
 

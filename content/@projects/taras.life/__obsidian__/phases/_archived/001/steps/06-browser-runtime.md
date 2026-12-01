@@ -1,17 +1,18 @@
 ---
 publish: true
-created: 2026-11-06T08:25:32.738Z
-modified: 2026-10-31T22:54:07.548Z
-published: 2026-10-31T22:54:07.548Z
+created: 2026-11-30T09:47:44.753Z
+modified: 2026-11-30T09:47:44.753Z
+published: 2026-11-30T09:47:44.753Z
 status: implemented
 state: condensed
 reviewedAtStep: "06"
 ---
 
+
 [← PLAN](../_plan_001.md)
 
 ## Description
-Implemented the browser runtime for the comments widget (`custom-plugins/remark42/src/browser.ts`), replacing the step-02 placeholder. It gates every Remark42 mount behind a ~600px viewport IntersectionObserver, loads `embed.mjs` at most once per page load, keeps exactly one live widget instance across SPA navigation, matches the site theme, and degrades failures to an in-container note. Live-verified end-to-end on the deployed Worker against the real backend.
+Implemented the browser runtime for the comments widget (`custom-plugins/remark42/src/browser.ts`), replacing the step-02 placeholder. It gates every Remark42 mount behind a \~600px viewport IntersectionObserver, loads `embed.mjs` at most once per page load, keeps exactly one live widget instance across SPA navigation, matches the site theme, and degrades failures to an in-container note. Live-verified end-to-end on the deployed Worker against the real backend.
 
 ## What was implemented
 
@@ -34,7 +35,7 @@ Implemented the browser runtime for the comments widget (`custom-plugins/remark4
 6. Steady-state globals documented (see above).
 
 ### Live verification (deployed Worker, real backend; localhost added to backend `ALLOWED_HOSTS` for the fast loop)
-- Gate: zero `comments.taras.life` traffic until ~600px, then exactly one `embed.mjs` (4 kB) → iframe chain (`remark.mjs` 60 kB, `remark.css`, `config`/`status`/`user`/`find` fetches) with `url`, `page_title`, `theme` params intact.
+- Gate: zero `comments.taras.life` traffic until \~600px, then exactly one `embed.mjs` (4 kB) → iframe chain (`remark.mjs` 60 kB, `remark.css`, `config`/`status`/`user`/`find` fetches) with `url`, `page_title`, `theme` params intact.
 - No-container pages: fully inert.
 - SPA: post→post remounts the new thread without re-download; post→non-post destroys; back/forward and rapid nav clean.
 - Theme: `theme=dark` in iframe params; toggle follows live.
@@ -45,5 +46,4 @@ Implemented the browser runtime for the comments widget (`custom-plugins/remark4
 - **Step 08** — `custom_properties` fill, container `min-height` question, styling on a working widget.
 
 ---
-
-_Condensed at Completion Run #2: discussion option trails, task checklist and verification instructions removed; locked design, deviations, verification evidence and handoffs retained._
+*Condensed at Completion Run #2: discussion option trails, task checklist and verification instructions removed; locked design, deviations, verification evidence and handoffs retained.*

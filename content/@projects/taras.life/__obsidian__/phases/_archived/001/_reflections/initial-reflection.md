@@ -1,11 +1,12 @@
 ---
 publish: true
-created: 2026-11-06T08:25:32.748Z
-modified: 2026-10-31T22:54:07.544Z
-published: 2026-10-31T22:54:07.544Z
+created: 2026-11-30T09:47:44.750Z
+modified: 2026-11-30T09:47:44.750Z
+published: 2026-11-30T09:47:44.750Z
 ctime: 2026-10-24 17:08
 isIntegrated: false
 ---
+
 
 [← Plan](../_plan.md)
 
@@ -17,14 +18,14 @@ isIntegrated: false
 
 ## Problems & Goals
 %% To prevent drift from the initial target and ending the reflection without answering on what it was about%%
--
+- 
 
 ## Insights
 %%Condense insights to keep them actionable and easy to review%%
--
+- 
 
 ---
 
 ## Raw
-%%Free-form reflection with no rules or structure%%
--
+%%Free-form reflection with no rules or structure%% 
+- 

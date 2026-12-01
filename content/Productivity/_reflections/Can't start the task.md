@@ -1,10 +1,16 @@
-\[REFLECTION]
+---
+publish: true
+created: 2026-11-15T11:16:26.591Z
+modified: 2026-09-25T11:34:43.728Z
+published: 2026-09-25T11:34:43.728Z
+---
+[REFLECTION]
 Why am I uncertain?
 Same old story. Started a work, got a bit overwhelmed/uncertain. Can't proceed. Feels like these cases aren't meant to be brute forced by will power, because I want to work, but it seems like I'm missing something that the unconscious wants me to be aware of.
 
 I think right now that it may be a stupid idea to reflect on it. Like I know what I need to do. But I'll try and see what will come out of it.
 
-\[SPOILER]
+[SPOILER]
 
 Do you know what to do?
 
@@ -150,7 +156,7 @@ Better a bit. But not quite there.
 
 
 
----
+-------------------------------
 
 
 
@@ -182,17 +188,17 @@ But why that vision of the worm in docs? Or yellow duckling/chik?
 
 
 
----
+----------------------
 
----
+----------------------
 
----
+----------------------
 
----
+----------------------
 
----
+----------------------
 
----
+----------------------
 
 
 
@@ -232,7 +238,7 @@ And now I can proceed
 
 
 
-\[/SPOILER]
+[/SPOILER]
 
 
 

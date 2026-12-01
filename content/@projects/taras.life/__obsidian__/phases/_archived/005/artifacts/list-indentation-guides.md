@@ -1,3 +1,9 @@
+---
+publish: true
+created: 2026-11-26T19:10:02.420Z
+modified: 2026-11-26T23:52:44.895Z
+published: 2026-11-26T23:52:44.895Z
+---
 # List indentation guides
 
 [← Phase plan](../_plan_005.md)

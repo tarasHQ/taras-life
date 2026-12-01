@@ -1,3 +1,9 @@
+---
+publish: true
+created: 2026-11-15T11:16:26.705Z
+modified: 2026-11-04T07:53:03.068Z
+published: 2026-11-04T07:53:03.068Z
+---
 # `_static/scripts`
 
 ## Tips

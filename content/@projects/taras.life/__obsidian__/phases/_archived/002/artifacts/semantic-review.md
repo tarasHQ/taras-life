@@ -1,6 +1,12 @@
+---
+publish: true
+created: 2026-11-30T09:47:44.761Z
+modified: 2026-11-30T09:47:44.761Z
+published: 2026-11-30T09:47:44.761Z
+---
 [← PLAN](../_plan_002.md)
 
-# \[C12] Multi-Run Semantic CSS Review — Verdicts (Step 06)
+# [C12] Multi-Run Semantic CSS Review — Verdicts (Step 06)
 
 Final semantic review of the phase's CSS migration vs `public-legacy/` (pre-phase build output, reference — NOT a byte-diff baseline). Three independent LLM review runs, identical briefs, no cross-contamination; run #3 used a sharper method (full read of both minified aggregates for a true selector-level diff) to close a shared methodological gap of runs #1/#2 (targeted-search-only against single-line minified files).
 
@@ -30,7 +36,7 @@ Final semantic review of the phase's CSS migration vs `public-legacy/` (pre-phas
 - Double-paren media forms preserved verbatim in **sources**; built output may normalize serialization (semantically equivalent).
 - Color serialization (`rgba(143,159,169,.15)` → `#8f9fa926`), rule grouping/ordering, hash churn on `index-*.css`.
 
-## \[C9] Acceptance checklist (06.5)
+## [C9] Acceptance checklist (06.5)
 - ✅ Zero `.scss` files in repo (glob over workspace; live-code `scss` mentions are conversion-history comments in CSS headers only).
 - ✅ Zero sass-related deps in lockfile + manifest: `sass`, `sass-embedded`, `esbuild-sass-plugin`, `@quartz-community/quartz-fonts`, `dart-sass` — all absent.
 - ⚠️→✅ Core stylesheet consumed-only custom properties: initial run flagged `--titleFont` as defined-but-unconsumed. **Targeted re-verification confirmed zero consumers in live code** (the phase's own audit premise — page-title plugin consumes it — is stale in the current tree). **User decision: removed from `quartz/styles/theme.css`.** Parser (`quartz/util/theme.ts`) unaffected (reads `--headerFont`/`--bodyFont` + palette only; test fixture never had `--titleFont`). Gate `npm run check && npm test && npm run build` green post-removal. Remaining defined vars all consumed.

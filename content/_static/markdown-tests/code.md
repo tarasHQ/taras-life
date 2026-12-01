@@ -7,6 +7,7 @@ published: 2026-11-05T15:19:15.104Z
 id: md-tests-code
 ---
 
+
 # Code, Tables & Mermaid
 
 Syntax highlighting, wide-table scrolling, and diagrams — the surface where dark and dark-low palettes get judged hardest. Back to the [index](./index.md).
@@ -108,6 +109,4 @@ graph LR
 
 An indented code block, the legacy form, still worth judging:
 
-```
-const legacy = "indented block, not fenced"
-```
+    const legacy = "indented block, not fenced"

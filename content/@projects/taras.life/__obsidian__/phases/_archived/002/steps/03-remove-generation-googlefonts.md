@@ -1,11 +1,12 @@
 ---
 publish: true
-created: 2026-11-06T08:25:32.783Z
-modified: 2026-11-03T22:22:34.867Z
-published: 2026-11-03T22:22:34.867Z
+created: 2026-11-30T09:47:44.762Z
+modified: 2026-11-30T09:47:44.762Z
+published: 2026-11-30T09:47:44.762Z
 status: implemented
 state: full
 ---
+
 
 [← PLAN](../_plan_002.md)
 
@@ -44,7 +45,6 @@ Removes the build-time theme generation machinery and the entire Google Fonts si
 ---
 
 ## Tasks
-
 > [!note] Implementation deviation (03.4) — `theme` survives as build-time-only `ThemeData`
 > Full removal of the `theme` field was blocked: `@quartz-community/og-image` (enabled) reads `cfg.theme` **unguarded** at build time (`theme.typography.header/body` + `theme.colors[colorScheme]`, no fallback). User ruling: no second palette source, CSS is the SSOT. Resolution: `theme` deleted from `quartz.config.yaml` + schema entirely; `GlobalConfiguration` keeps an optional build-time-only `ThemeData`, injected in `quartz.ts` via `parseThemeData()` — the rewritten `quartz/util/theme.ts` is a pure parser of `theme.css` (light/dark `:root` palettes + `--headerFont`/`--bodyFont` families), throwing loudly on structural drift; og-image untouched, palette exists only in `theme.css`.
 > Caveats: og-image itself fetches Google font TTFs at build time by family name (cached) — pre-existing upstream behaviour, out of scope for the "site never fetches fonts" invariant. `theme.ts` is deliberately **pure** — it takes the CSS text as an argument; the `.css` import lives in `quartz.ts` because the tsx test runner cannot load `.css` imports (`quartz/util/theme.test.ts` pins the fail-loud guards + real-SSOT values).

@@ -1,4 +1,10 @@
-## \[REFLECTION]
+---
+publish: true
+created: 2026-11-15T11:16:26.620Z
+modified: 2026-10-31T13:23:18.625Z
+published: 2026-10-31T13:23:18.625Z
+---
+## [REFLECTION]
 
 ### ​Discouraged
 
@@ -8,13 +14,13 @@
 
  Why am I discouraged and hopeless? 
 
-\[SPOILER]
+[SPOILER]
 
 **It's only a complex**
 
  Ok - I must remember that it's not me. Something possesses me right now that makes me think that it's me. But it's not. Me is consistent - these states are flexible and constantly are changing. Because I identify with this state - I'm hopeless beyond hope. But if I'll detach from it - it'll help to reduce that hopelessness. And it does. 
 
-
+  
 
 **Why am I discouraged?**
 
@@ -24,26 +30,26 @@
 
  So, I have tasks. Before moving next I must precisely define boundaries of the app. So I would know what kind of UI I must do. I did reflect a bit on those, and this makes sense. It may be suboptimal, but it's good enough to start working instead of just staring at the wall. 
 
-
+  
 
 **The puer aeternus**
 
  Because of moments exactly like this - you're in the worst position of your life. When enthusiasm gone - you're gone with it as well. So you must train to override this behavior. This very short reflection brought back a bit of meaning, so I can ignore absence of high enthusiasm. Like all these problems are creative only on the surface. Because when I go deep - it's mechanical. Like set constraints on the app, then decide optimal layout that will be best for the app, then implement words into code. It's not a creative task, but it's a creative venture. So I don't need to be enthusiastic to solve "math problems" of isolated task. 
 
 
----
+-----------------
 
 **Why I remember these states when indulgence is off the table?**
 
  I started to write a conclusion, but this question came to mind. Like this is very subtle feeling that happens only when I'm not having indulgence. And then when I was in bed after my nap, I almost ordered a pizza because I got this strong notion that like if I'll have it - then I'll be super productive after. Which I won't though, because from an order to an end of indulgence session - usually 1-2 hours have passed. State of mind is completely changed. You know, it's like presidents in democratic countries that try to have some agreements with a dictator. One president sets an agreement, then 4 years later another comes to power and breaks that agreement down, so how a dictator can negotiate anything if those presidents are unreliable? That "pizza promise" is the same thing.
 
-
+  
 
 **So what does it mean?** 
 
  Well, it means that the complex that makes me hopeless and instantly uses that to push me into the indulgence - should be acknowledged and handled. Seems like it's very hard to completely remove those. So my best luck is to be aware when it tries to possess me or does so already. Then it's pretty easy, surprisingly, because of this "knowing" that it's not me. Like in the sense, as if you was watching some fat dude doing those "mukbangs" or whatever, you dislike that, but you don't care because it's not me. Exactly same feeling-logic-mindset applies here as well. 
 
-
+  
 
 **Can I consider negative complexes as enemies?**
 
@@ -51,9 +57,9 @@
 
  Is it a good thing still? Like I really doubt it, because I can reason through such cases to handle just enough pain to make it highly beneficial. So maybe instead of an enemy I must seek some soothing of the complex, instead of the other way around. So don't identify yourself with it, and then sooth it. Nah. Not sooth it. It's not a treatment. Talk with it. Its main goals are pain-avoidance and comfort-seeking. So you can have conversations around this topic to see where it'll lead you. 
 
-\[/SPOILER]
+[/SPOILER]
 
-
+  
 
 **Conclusion**
 
@@ -71,7 +77,7 @@
 
 ### Worst thing though - is how to remember these damn things?
 
-\[SPOILER]
+[SPOILER]
 
 Issue with anki is that it's apple app is awful. Doesn't have simple notifications. Those can give me traction I need. Doesn't come naturally because of this ton of additional manual syncs I must do. It's just stupid... And if I forget to sync on phone, then after PC changes of decks - I'll get errors on phone. So it's PIA. 
 
@@ -79,4 +85,4 @@ Other apps are nowhere near. So what can I do then? I guess just add these thing
 
 But one more thing. For weekly reviews. If I'll do reflections in Obsidian - maybe then I can have a block on the main plan canvas or something, to show reflections which are <=7 days old. So weekly review of missed reflections would be a bit frictionless. If I'll do weekly reviews...) And also if I won't have flow to integrate those insights right away. 
 
-\[/SPOILER]
+[/SPOILER]

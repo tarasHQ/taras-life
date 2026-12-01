@@ -7,6 +7,7 @@ ctime: 2026-11-21 01:37
 isIntegrated: true
 ---
 
+
 [[../../../_project|← Project]]
 
 # P 005 - Site Structure, Search & Foldings
@@ -108,9 +109,7 @@ isIntegrated: true
 
 ### ◉ ~~[04 - Visible comments and marker defaults](steps/04-visible-comments-and-marker-defaults.md) - IMPLEMENTED~~
 
-%%Render ordinary Obsidian comments as styled inline-formatted content and interpret supported `%%
-
-fold %%` markers as initially closed folds.%%
+%%Render ordinary Obsidian comments as styled inline-formatted content and interpret supported `%% fold %%` markers as initially closed folds.%%
 
 ### ◉ ~~[03 - Navigation and reveal](steps/03-navigation-and-reveal.md) - IMPLEMENTED~~
 

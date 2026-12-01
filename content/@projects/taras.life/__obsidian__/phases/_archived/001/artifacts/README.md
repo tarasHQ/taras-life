@@ -1,3 +1,9 @@
+---
+publish: true
+created: 2026-11-30T09:47:44.750Z
+modified: 2026-11-30T09:47:44.750Z
+published: 2026-11-30T09:47:44.750Z
+---
 # Local plugins (`custom-plugins/`)
 
 Local Quartz plugins live here and are wired in `quartz.config.yaml` with a local source
@@ -55,12 +61,12 @@ reports green. Check with
 
 Plugin-specific commands live in `remark42/README.md`.
 
----
+--- 
 
 
 ## Open design questions for the rewrite
 
-**Status: not implemented.** Everything in this section describes _possible_ future
+**Status: not implemented.** Everything in this section describes *possible* future
 behaviour, not current behaviour. It was captured after tracing how Quartz resolves
 this plugin during a build, and it exists so the rewrite does not have to re-derive it.
 Treat the sections above as the source of truth until these questions are answered.
@@ -85,14 +91,14 @@ npx quartz build
          'Plugin "remark42" declares components but failed to load them'
 ```
 
-The loader does contain a build helper (`buildInstalledPlugin`) that the _git_
-installation path calls and the _local_ path returns before reaching. So the gap is
+The loader does contain a build helper (`buildInstalledPlugin`) that the *git*
+installation path calls and the *local* path returns before reaching. So the gap is
 an unconnected code path, not a missing feature.
 
 `dist/` exists for two independent reasons, and each is removable on its own:
 
 1. **Node cannot import `.tsx`.** Plugins are dynamically imported at runtime,
-   _after_ Quartz's own esbuild bundle is produced, so they are never part of that
+   *after* Quartz's own esbuild bundle is produced, so they are never part of that
    bundle and never pass through its `.inline.ts` loader. JSX is unrepresentable
    for a runtime import without a transform.
 2. **The browser bootstrap must exist as a string constant.** `build.mjs` bundles
@@ -174,8 +180,8 @@ Near this file is also outdated `./PLAN.md`. The reason for its existence is to 
 
 The same logic applie for `./REMARK42.md` which is kinda too plan/reflection/whatever.
 
-## Both files should NOT be edited. And are safe to be deleted once current plan above will be executed.
+Both files should NOT be edited. And are safe to be deleted once current plan above will be executed.
+--- 
 
 Additional TODOs at rewrite:
-
-- Change comment-id to simply id, so maybe it can be used by other things as well.
+- Change comment-id to simply id, so maybe it can be used by other things as well. 

@@ -1,3 +1,9 @@
+---
+publish: true
+created: 2026-11-30T09:47:44.758Z
+modified: 2026-11-30T09:47:44.758Z
+published: 2026-11-30T09:47:44.758Z
+---
 # Implementation Possibilities — Phase 002 (temporary exploration artifact)
 %%Created by LLM during initial-planning flow, stage B1. Format: nested questions + possible explanations. No answers/recommendations — decisions get locked in discussion (stage C).%%
 
@@ -7,42 +13,42 @@
 
 ## A. How does `import styles from ".css"` become CSS text after sassPlugin dies? (C1 pinning)
 - What exactly does `componentResources.ts` need from imports?
-  - CSS as a runtime string to concatenate → text-based loading
-    - esbuild loader map: `{ ".css": "text" }` in the same `buildApi.initialize` plugins block
-    - a tiny onLoad plugin returning file text with `loader: "text"` (mirrors the existing `css-and-scripts-as-text` pattern in `parse.ts`)
-    - a `.mjs`/`.ts` constant file generated at build time (pre-build step)
-  - a real CSS bundle emitted by esbuild's native CSS pipeline
-    - does esbuild then produce a separate `.css` chunk the emitter must collect instead of a JS string?
-    - does that change how `@layer quartz-base` wrapping and `customStyles` appending work?
-    - does `cssImports: true` behavior (handling of `@import` inside SCSS) have a native equivalent?
+	- CSS as a runtime string to concatenate → text-based loading
+		- esbuild loader map: `{ ".css": "text" }` in the same `buildApi.initialize` plugins block
+		- a tiny onLoad plugin returning file text with `loader: "text"` (mirrors the existing `css-and-scripts-as-text` pattern in `parse.ts`)
+		- a `.mjs`/`.ts` constant file generated at build time (pre-build step)
+	- a real CSS bundle emitted by esbuild's native CSS pipeline
+		- does esbuild then produce a separate `.css` chunk the emitter must collect instead of a JS string?
+		- does that change how `@layer quartz-base` wrapping and `customStyles` appending work?
+		- does `cssImports: true` behavior (handling of `@import` inside SCSS) have a native equivalent?
 - Which option preserves the current "concatenate strings → wrap in @layer → minify" flow unchanged?
 - Does the worker stub in `parse.ts` need the same treatment for `.css` (currently `.scss` only)?
 - Is bundling CSS for the plugin's browser script (`custom-plugins/remark42`) affected? (it builds via its own `build.mjs`)
 
 ## B. Where do the hardcoded `:root` / `:root[saved-theme="dark"]` theme variables physically live?
 - A new dedicated file (e.g. `quartz/styles/theme.css`) — a literal SSOT file for styling
-  - does it become one of the files concatenated into the core stylesheet?
-  - does its position in the concatenate order matter for the `@layer quartz-base` arrangement?
+	- does it become one of the files concatenated into the core stylesheet?
+	- does its position in the concatenate order matter for the `@layer quartz-base` arrangement?
 - Inside `base.css` directly
-  - simpler file count, but mixes theming with layout
+	- simpler file count, but mixes theming with layout
 - Split per-concern (`variables.css` renamed / converted from `variables.scss`, theme block appended)
-  - does keeping a "variables" file still mean anything once Sass variables die and maps are inlined?
+	- does keeping a "variables" file still mean anything once Sass variables die and maps are inlined?
 - Does the file name/granularity affect the byte-diff deltas (file boundaries show in `@layer` ordering or comment headers)?
 
 ## C. What remains of `configuration.theme` after flattening?
 - Full deletion of the `theme` block from `quartz.config.yaml` + `Theme`/`ColorScheme`/`ThemeKey`/`FontSpecification` types
-  - is `fontOrigin` still read anywhere once the Google branch dies (e.g. "local" branch behavior in `componentResources.ts`)?
-  - is `theme.typography` consumed outside `joinStyles()` — e.g. `Head.tsx` preloads, font-family strings in `custom.scss`, `processGoogleFonts`?
-  - is `theme.colors` consumed anywhere besides `joinStyles()`?
+	- is `fontOrigin` still read anywhere once the Google branch dies (e.g. "local" branch behavior in `componentResources.ts`)?
+	- is `theme.typography` consumed outside `joinStyles()` — e.g. `Head.tsx` preloads, font-family strings in `custom.scss`, `processGoogleFonts`?
+	- is `theme.colors` consumed anywhere besides `joinStyles()`?
 - Keep a minimal block (`fontOrigin` only, or typography only) — where's the line between "config that still drives behavior" and "config that is now decoration"?
 - What does the JSON schema lose, and does anything validate config against it at runtime (affects C5)?
 
 ## D. Conversion method for the 6 SCSS files
 - Hand conversion file-by-file
-  - full control of output shape, slower, transcription risk concentrated in maps/breakpoints (C7)
+	- full control of output shape, slower, transcription risk concentrated in maps/breakpoints (C7)
 - One-time `sass` CLI compile of each file to expanded CSS as scaffolding, then manual restructure
-  - mechanical nesting expansion done by the reference implementation itself, removes a whole error class
-  - risk: adopting compiler output wholesale loses the human-readable structure the phase wants
+	- mechanical nesting expansion done by the reference implementation itself, removes a whole error class
+	- risk: adopting compiler output wholesale loses the human-readable structure the phase wants
 - Mixed: hand-convert mechanical parts, compile-verify the map/breakpoint expansion against sass output
 - Does `variables.scss`'s map-derived media queries and grid templates have any shape worth keeping as CSS custom properties vs inlining literals?
 

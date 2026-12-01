@@ -1,3 +1,9 @@
+---
+publish: true
+created: 2026-11-29T16:07:11.731Z
+modified: 2026-11-29T16:09:34.730Z
+published: 2026-11-29T16:09:34.730Z
+---
 # Quartz 5.3.1 Migration Inventory
 
 ## Purpose and scope
@@ -147,7 +153,7 @@ Current YAML enables, with site-specific ordering/options:
 
 Current configuration disables Quartz theme-core, generated OG images, backlinks, and recent notes. Disabled means the site does not currently use them, not that the upstream implementation should be removed.
 
-**5.3.1 translation:** Some previously configured plugins became built-ins, including frontmatter, link resolution, drafts, and content-index behavior. Upstream release notes describe changed Markdown ordering and line-break defaults. Preserve the site's _rendered behavior_, relative links, RSS/sitemap, and publication policy while translating configuration; do not assume old plugin entries or order remain correct.
+**5.3.1 translation:** Some previously configured plugins became built-ins, including frontmatter, link resolution, drafts, and content-index behavior. Upstream release notes describe changed Markdown ordering and line-break defaults. Preserve the site's *rendered behavior*, relative links, RSS/sitemap, and publication policy while translating configuration; do not assume old plugin entries or order remain correct.
 
 **References:** `quartz.config.yaml`, `quartz.ts`, `quartz/plugins/loader/README.md`, upstream `quartz.config.default.yaml`, upstream `CHANGELOG.md` (5.1–5.3).
 
@@ -208,7 +214,7 @@ At the 800px boundary, the button toggles the panel; Escape closes it except whi
 **Investigate before implementation:**
 
 1. Can the exact marker and visible-comment semantics be implemented using transformer ordering, without upstream parser changes? Test against the actual 5.3.1 parser and selected Obsidian Markdown version. A raw text rewrite is not automatically safe inside code and other contexts.
-2. Can a plugin reliably reveal destination ancestors _before_ SPA scrolling? In the inspected upstream router, `prenav` occurs before page replacement and `nav` after the body swap **and scroll**. No dedicated post-swap/pre-scroll hook was found. If necessary, introduce a small general-purpose core hook and document it; avoid replacing the entire upstream router.
+2. Can a plugin reliably reveal destination ancestors *before* SPA scrolling? In the inspected upstream router, `prenav` occurs before page replacement and `nav` after the body swap **and scroll**. No dedicated post-swap/pre-scroll hook was found. If necessary, introduce a small general-purpose core hook and document it; avoid replacing the entire upstream router.
 3. Confirm folding resources are emitted for all relevant page types, including partial/virtual pages, and work with upstream transclusion markup and ID handling.
 
 **Not implemented / future:** Local Search adoption, Search result/preview integration, and copied-content/popover folding integration are still phase 005 work. The site already has community Search; lack of a local Search source file does not mean Search itself is missing. Do not represent those planned integrations as existing parity requirements.

@@ -1,20 +1,24 @@
+---
+publish: true
+created: 2026-11-06T08:25:32.659Z
+modified: 2026-12-01T03:46:22.093Z
+published: 2026-12-01T03:46:22.093Z
+---
 ## Overview
 
-Personal blog built with **Quartz v5**, deployed to **Cloudflare Workers**.
-
-> **Checkout note:** This document also describes the previous site setup. The current checkout is a Quartz 5.3.1 baseline, and some site-specific files and features mentioned below are not present yet. Check the actual files before relying on these details; deployment and external service settings have not been verified here.
+Personal blog built with **Quartz 5.3.1**, configured for **Cloudflare Workers**.
 
 - **Site generator**: Quartz v5; preserve compatibility with upstream and prefer supported extension points for site-specific changes.
 - **Content**: Obsidian plugin syncs vault with repo's `content/`. Lives in: `content/`.
-- **Config surface**: YAML plugin + layout configuration loaded by `quartz.ts`. The checkout currently has `quartz.config.default.yaml`; a site-specific `quartz.config.yaml` is not present.
+- **Config surface**: `quartz.config.yaml` extends `quartz.config.default.yaml` and configures plugins and layout.
 - **Rendering**: Preact components, rendered to string at build time (no hydration). Shared page structure lives in `quartz/components/`; the Quartz loader connects configured plugins and layout components.
 - **Content pipeline**: unified → remark (mdast) → rehype (hast) → JSX. Lives in: `quartz/processors/`.
 - **Styling / bundling**: SCSS sources live in `quartz/styles/`; the build also uses Lightning CSS.
 - **Theme**: the default Quartz configuration defines light and dark palettes. The previous site's local three-mode theme is not present in this checkout; the intended site theme still needs to be configured or implemented.
 - **Hosting**: Cloudflare Workers, **assets-only** (no `main`, no bindings). Lives in: `wrangler.jsonc`.
-- **Delivery**: Cloudflare **Workers Builds** on push → `npm run build` → `public/`. Lives in: `wrangler.jsonc`. NO PREVIEWS enabled.
-- **CI**: The checked-in GitHub Actions workflows are upstream-oriented; `.github/workflows/ci.yaml` targets `v5` and runs checks, tests, and a Quartz docs build. Site-specific CI remains to be established.
-- **Analytics**: Cloudflare Web Analytics, injected **at the edge** by a dashboard rule. Lives: ⚠️ outside this repo.
+- **Delivery**: `wrangler.jsonc` configures static assets from `public/`; Cloudflare build settings are managed in the dashboard.
+- **CI**: `.github/workflows/site-ci.yaml` checks, tests, and builds the site without deploying; upstream workflows remain separate.
+- **Analytics**: Cloudflare Web Analytics is managed outside the repository.
 - **Runtime**: Node ^22.22.2, ^24.15.0, or ≥26; npm ≥12.2.1 and <13, with npm 12.2.1 selected for builds. ESM + TypeScript. Lives in: `package.json`, `.node-version`.
 
 ---
@@ -29,9 +33,9 @@ Personal blog built with **Quartz v5**, deployed to **Cloudflare Workers**.
     - `[[...]]` — an **Obsidian internal link, for the user only** (clickable when the repo folder is opened/symlinked inside Obsidian). The LLM must never follow or resolve it.
 - ##### [LLM.md](file:///C:/Users/Taras/Documents/obsidian-vault/@system/projects/LLM.md)
   - the hub of LLM-targeted knowledge on meta-planning/executing in projects. LLM should always read this file. (flows/structure/templates/etc.) [[../../../../@system/projects/LLM|internal link for the user]] — user-only, LLM should ignore this link.
-- ##### [DEV\_RULES.md](__obsidian__/docs/DEV_RULES.md)
+- ##### [DEV_RULES.md](__obsidian__/docs/DEV_RULES.md)
   - to be read only before writing the code, there's no information that is helpful during planning phase.
-- ##### [DEV\_COMMANDS.md](__obsidian__/docs/DEV_COMMANDS.md)
+- ##### [DEV_COMMANDS.md](__obsidian__/docs/DEV_COMMANDS.md)
   - to be read only if LLM tinkers with tasks/commands/scripts
 
 ---
@@ -44,7 +48,8 @@ Personal blog built with **Quartz v5**, deployed to **Cloudflare Workers**.
 
 - **Runtime**: Node.js ^22.22.2, ^24.15.0, or ≥26, ESM (`"type": "module"`). Notes: declared in `engines`; Workers Builds must satisfy it.
 - **Language**: TypeScript. Notes: typechecked by `tsc --noEmit`, but **never compiled by tsc** — esbuild emits JS.
-- **Package manager**: npm ≥12.2.1 and <13, with npm 12.2.1 selected for builds; committed `package-lock.json` and native dependency patches. Notes: CI installs with `npm ci`; lockfile drift fails the build. For creating, updating, and verifying patches, read [dependency-patching.md](../artifacts/dependency-patching.md) (`__obsidian__/artifacts/dependency-patching.md` from repo root).
+- **Package manager**: npm ≥12.2.1 and <13; npm 12.2.1 is selected. Site CI is configured to install from `package-lock.json` with `npm ci`.
+- **Dependency patches**: The site-owned post-install patching flow lives in [`custom-features/dependency-patches/`](../../custom-features/dependency-patches/).
 - **Bundler**: esbuild. Notes: bundles page JavaScript and other build resources.
 - **CSS toolchain**: Quartz SCSS sources and Lightning CSS.
 - **Quality gates**: Prettier, `tsx --test`, `tsc --noEmit`. Notes: `npm run check`, `npm test`.
@@ -55,23 +60,23 @@ Personal blog built with **Quartz v5**, deployed to **Cloudflare Workers**.
 - **Authoring**: Markdown + YAML frontmatter, written in Obsidian. Notes: lives in `content/` (not vault).
 - **Content Sync**: `Quartz Syncer` obsidian plugin selectively syncs vault with `content/`
 - **Generator**: Quartz v5, with upstream compatibility as a goal.
-- **Site config**: YAML plugin + layout config. The checkout has `quartz.config.default.yaml`; establish site-specific configuration before treating its defaults as the site's choices.
+- **Site config**: `quartz.config.yaml` extends the upstream default and overrides site-specific settings.
 - **Content pipeline**: unified → `remark (mdast)` → `rehype (hast)` → JSX. Notes: all customisation enters as plugins/transformers.
 - **SSR**: `Preact` + `preact-render-to-string`. Notes: output is static HTML — there is no hydration.
 - **Client runtime**: `Preact` islands, SPA nav via `micromorph`. Notes: never re-render or call `window.location` manually.
 - **Markdown dialect**: Obsidian-flavored + GitHub-flavored. Notes: `[wikilinks]()`, callouts, tags, block refs, Mermaid, GFM tables.
-- **Code**: `Shiki (rehype-pretty-code)`. Notes: build time only; no math engine — the LaTeX plugin was removed.
+- **Code**: `Shiki (rehype-pretty-code)` for build-time syntax highlighting.
 - **Search**: `FlexSearch`. Notes: index built at compile time, queried in-browser.
 - **Images**: `sharp`. Notes: resizing and OG image generation.
-- **Fonts**: fully self-hosted woff2 in `quartz/static/fonts/`.
+- **Fonts**: site font files are checked in under `quartz/static/fonts/`; Quartz's theme and built-in Fonts settings use local fonts. Site-owned font styles live in `custom-features/styling/` and are imported through `quartz/styles/custom.scss`.
 
 **Delivery**
 
-- **Build trigger**: Cloudflare **Workers Builds** on push.
+- **Build trigger**: configured in the Cloudflare dashboard.
 - **Build output**: `public/` static files. Notes: gitignored, disposable.
 - **Hosting**: Cloudflare Workers **static assets** — no `main`, no bindings. Notes: nothing executes at the edge.
-- **Edge / DNS / TLS**: Cloudflare, custom domain `taras.life`. Notes: cert and DNS record dashboard-managed.
-- **Analytics**: Cloudflare Web Analytics was injected by a domain rule in the previous site setup; dashboard settings are outside this repo and have not been verified.
+- **Edge / DNS / TLS**: `wrangler.jsonc` specifies the `taras.life` custom domain; DNS and certificates are managed by Cloudflare.
+- **Analytics**: Cloudflare Web Analytics settings are outside this repository.
 
 ---
 
@@ -79,10 +84,10 @@ Personal blog built with **Quartz v5**, deployed to **Cloudflare Workers**.
 
 ### 02.1 Submodule Documentation (README.md)
 
-- Every logical module and package submodule should maintain a concise local `README.md` file.
-- Some modules may not have `README.md` - then LLM must inform the dev to create one.
-- When researching, planning, or preparing to modify a module, always read its local `README.md` first before reading individual code files.
-- Local `README.md` files provide high-level design rationale, submodule structure, domain quirks, future features and controversial decisions that are not immediately obvious from code alone.
+- Every site-owned logical module and package submodule should maintain a very concise local `README.md`. Create or update it when changes introduce a module or make its documentation inaccurate or incomplete; avoid indiscriminate documentation changes in upstream Quartz.
+- Before creating or rewriting a module README, read and use the README template referenced in `LLM.md`.
+- When researching, planning, or preparing to modify a module, always read its local `README.md` first before reading individual code files; report genuine missing module READMEs.
+- Document durable design rationale, structure, domain quirks, and important decisions that are not immediately obvious from code. Exclude temporary status, short-term plans, and verification results.
 
 ### 02.2 Reference Materials & Vendor Docs (docs/)
 

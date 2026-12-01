@@ -1,3 +1,9 @@
+---
+publish: true
+created: 2026-11-30T09:47:44.725Z
+modified: 2026-11-30T09:47:44.727Z
+published: 2026-11-30T09:47:44.727Z
+---
 # Native npm dependency patches
 
 ## Purpose and safeguards

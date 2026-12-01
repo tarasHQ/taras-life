@@ -1,3 +1,9 @@
+---
+publish: true
+created: 2026-11-30T09:47:44.777Z
+modified: 2026-11-30T09:47:44.777Z
+published: 2026-11-30T09:47:44.777Z
+---
 # Phase 004 — Implementation Possibilities
 
 ## Exploratory questions
@@ -26,7 +32,7 @@
 
 ## Draft possibilities
 
-### \[DISCOVERY] Source-backed published entries
+### [DISCOVERY] Source-backed published entries
 - **Description:** Derive the Explorer from published source pages, excluding generated lookalikes. Match original source-relative paths and retain each page's published slug.
 - **How To Do This:** Identify an existing source-only build boundary or correlate page data with trusted source identity; verify full and incremental builds. Keep navigation structure implicit in paths.
 - **Benefit:** The menu follows actual publishable content and avoids incorrect links or virtual entries masquerading as authored files.
@@ -35,7 +41,7 @@
   - Automatically including virtual sections would require a later deliberate change.
 - **Description In Simpler Terms:** List real entry files that will actually be published, and link to the URLs Quartz really emits.
 
-### \[METADATA] Predictable presentation defaults
+### [METADATA] Predictable presentation defaults
 - **Description:** Specify title and icon field handling, unknown icon behavior, and deterministic alphabetical sorting without allowing metadata to decide inclusion.
 - **How To Do This:** Verify the configured frontmatter transformer, then select explicit fallback and comparison rules compatible with the documented naming convention.
 - **Benefit:** Authors can anticipate menu labels, ordering, and icon behavior without maintaining navigation configuration.
@@ -44,7 +50,7 @@
   - A chosen sort and fallback policy may require a deliberate compatibility change later.
 - **Description In Simpler Terms:** Make labels, ordering, and missing or unrecognized icons behave consistently.
 
-### \[INTEGRATION] Internal component in the existing layout
+### [INTEGRATION] Internal component in the existing layout
 - **Description:** Register a focused internal component in the existing Quartz layout rather than maintaining a separate Explorer package.
 - **How To Do This:** Use an established internal registration path, attach component resources, remove obsolete community configuration and dependency where appropriate, and check responsive sidebar styles.
 - **Benefit:** One owner for the site's small navigation component, without carrying configurable tree machinery or its build packaging.
@@ -53,7 +59,7 @@
   - Independent reuse or separate release of the Explorer would become less convenient than a packaged plugin.
 - **Description In Simpler Terms:** Make the menu part of this site instead of installing a general-purpose tree menu.
 
-### \[ICONS] Local SVG definitions with page-scoped reuse
+### [ICONS] Local SVG definitions with page-scoped reuse
 - **Description:** Maintain only selected icon geometry and define each used icon once inside each page, with namespaced references and shared theme-aware styling.
 - **How To Do This:** Choose a locally maintainable geometry representation supported by the current build; test references, default reuse, theme inheritance, and applicable licenses.
 - **Benefit:** Icons arrive with the page and repeated default icons share geometry without an additional network request or library shipment.
@@ -62,7 +68,7 @@
   - Swapping in a whole icon library or updating all icons externally is less automatic.
 - **Description In Simpler Terms:** Put the small set of pictures the menu uses directly in the page, sharing repeated ones.
 
-### \[MOBILE] Accessible content-sized right-side menu
+### [MOBILE] Accessible content-sized right-side menu
 - **Description:** Retain the desktop list and add a compact right-side mobile trigger and content-sized menu constrained by the viewport.
 - **How To Do This:** Choose a suitable menu interaction pattern, integrate with the SPA lifecycle, reserve space for future controls, and refine keyboard, focus, scrolling and dismissal through practical tests.
 - **Benefit:** Mobile readers can navigate without a permanent full-width tree, while long labels and small screens remain usable.
@@ -71,7 +77,7 @@
   - A full-screen or fixed-width drawer would be less natural without revisiting the locked size direction.
 - **Description In Simpler Terms:** A small button opens a right-hand menu that fits its contents but never becomes unusable on a phone.
 
-### \[STATE] Deliberate current-location indication
+### [STATE] Deliberate current-location indication
 - **Description:** Choose between exact-page highlighting, top-level section highlighting, or no highlighting, without assuming a client-side hook is required.
 - **How To Do This:** Compare the useful location semantics and available slugs, then verify the chosen behavior through SPA and browser history navigation.
 - **Benefit:** A deliberately chosen indicator can orient readers without creating misleading navigation state.
@@ -80,7 +86,7 @@
   - A visual convention for exact pages or sections may bias readers' expectations if changed later.
 - **Description In Simpler Terms:** Decide whether the menu should mark where the reader is and, if so, what counts as their location.
 
-### \[CONTENT] Vault-owned generic entry pages
+### [CONTENT] Vault-owned generic entry pages
 - **Description:** Create the necessary entry pages at the appropriate source of truth, using generic Dataview navigation for deeper content.
 - **How To Do This:** Inventory intended public sections and vault ownership with the user, create matching entry pages where needed, and use the already verified Syncer workflow rather than building another navigation system.
 - **Benefit:** The menu and deeper browsing grow naturally with the vault while respecting sync ownership and avoiding duplicated navigation maps.
@@ -89,7 +95,7 @@
   - Generic listings postpone curated, visually refined per-section landing pages.
 - **Description In Simpler Terms:** Add simple landing pages in the vault so each section can list its contents automatically.
 
-### \[VERIFICATION] Focused build and browser checks
+### [VERIFICATION] Focused build and browser checks
 - **Description:** Test the small navigation contract and complement it with practical browser checks, rather than introducing a separate validation subsystem.
 - **How To Do This:** Exercise real versus synthetic inputs, naming, metadata, slugs, sorting, static SVG/markup and rebuild integration; check mobile, themes, history and repeated SPA interaction by browsing.
 - **Benefit:** Important regressions become visible early while browser-only behavior is checked where it actually runs.

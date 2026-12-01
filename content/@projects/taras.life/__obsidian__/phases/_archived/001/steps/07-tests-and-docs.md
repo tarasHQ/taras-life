@@ -1,17 +1,18 @@
 ---
 publish: true
-created: 2026-11-06T08:25:32.741Z
-modified: 2026-10-31T22:54:07.548Z
-published: 2026-10-31T22:54:07.548Z
+created: 2026-11-30T09:47:44.754Z
+modified: 2026-11-30T09:47:44.754Z
+published: 2026-11-30T09:47:44.754Z
 status: implemented
 state: condensed
 reviewedAtStep: "07"
 ---
 
+
 [← PLAN](../_plan_001.md)
 
 ## Description
-Made the rewrite defensible without a test suite: the two silent failure modes (thread-identity drift, a plugin that loads nothing but builds fine) are guarded by a manual audit command and a page-local build check; the O(n²) per-render scan was removed; the old plugin and temporary test notes were deleted; AGENTS/DEV\_COMMANDS now match reality. The plugin README was deliberately deferred to a separate task.
+Made the rewrite defensible without a test suite: the two silent failure modes (thread-identity drift, a plugin that loads nothing but builds fine) are guarded by a manual audit command and a page-local build check; the O(n²) per-render scan was removed; the old plugin and temporary test notes were deleted; AGENTS/DEV_COMMANDS now match reality. The plugin README was deliberately deferred to a separate task.
 
 ## High-Level
 
@@ -35,7 +36,7 @@ Made the rewrite defensible without a test suite: the two silent failure modes (
 - **Plugin suite in root `npm test`**: moot — no plugin suite exists.
 - **Old planning artifacts**: `PLAN.md`/`REMARK42.md` absent on disk; vault copies under `phases/001/artifacts/` are step-99 scope.
 
-## Implementation \[WRITTEN AT THE STEP |07|]
+## Implementation [WRITTEN AT THE STEP |07|]
 
 ### 01 - Making validation page-local, moving duplicates to audit
 - [x] `src/index.tsx`: component no longer uses `allFiles`; own-id validation throws naming the page (invalid id still aborts the build).
