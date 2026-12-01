@@ -1,0 +1,157 @@
+.fold-toggle {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  background: transparent;
+  color: var(--gray);
+  cursor: pointer;
+  font: inherit;
+  line-height: 1;
+  width: 1.5rem;
+  height: 1.5rem;
+  padding: 0;
+  vertical-align: middle;
+}
+
+/* Align heading controls with nearby list controls without shifting heading text. */
+.fold-toggle:not(.fold-toggle-list) {
+  margin-inline-start: -0.25rem; // specific value based on current padding/margin values
+  margin-inline-end: 0.25rem; // specific value based on current padding/margin values
+}
+
+.fold-toggle-list {
+  position: relative;
+  inset-inline-start: 0.25rem; // move bullet in list to the right to align with heading controls
+  z-index: 1;
+  margin-inline-start: -3rem;
+  margin-inline-end: 1.5rem;
+}
+
+/* Keep list bullets and fold guides on the same axis. */
+.fold-content-list > li {
+  // specific value (secondary goal is to match the task list checkbox axis for indentation lines)
+  // without avoid doing our own checkbox styles as we did with bullet points
+  --fold-list-axis: -0.8rem;
+  position: relative;
+  list-style-type: none;
+}
+
+/* Obsidian's empty bullet hook is decoration; the site draws its own aligned dot. */
+:is(.fold-content-list > li, .fold-list-item) > span.list-bullet:empty {
+  display: none;
+}
+
+.fold-content-list
+  > li
+  > :is(p, h1, h2, h3, h4, h5, h6):is(:first-child, .list-bullet:first-child + *) {
+  position: relative;
+}
+
+.fold-content-list
+  > li:not(
+    :has(
+      > input[type="checkbox"],
+      > p > input[type="checkbox"],
+      > :is(p, h1, h2, h3, h4, h5, h6):is(:first-child, .list-bullet:first-child + *)
+    )
+  )::before,
+.fold-content-list
+  > li:not(:has(> input[type="checkbox"], > p > input[type="checkbox"]))
+  > :is(p, h1, h2, h3, h4, h5, h6):is(:first-child, .list-bullet:first-child + *)::before {
+  content: "";
+  position: absolute;
+  inset-inline-start: calc(var(--fold-list-axis) - 0.2rem);
+  inset-block-start: calc(0.5lh - 0.2rem);
+  width: 0.4rem;
+  height: 0.4rem;
+  border-radius: 50%;
+  background: var(--lightgray);
+}
+
+.fold-list-content {
+  position: relative;
+}
+
+.fold-list-guide {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: calc(var(--fold-list-axis, -0.75rem) - 0.375rem);
+  width: 0.75rem;
+  cursor: pointer;
+}
+
+.fold-list-guide::before {
+  content: "";
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: calc(50% - 1px);
+  border-inline-start: 1px solid var(--fold-guide-color, var(--lightgray));
+}
+
+.fold-list-guide:hover::before {
+  border-color: var(--secondary);
+}
+
+.fold-list-item-block {
+  position: relative;
+}
+
+.fold-list-item-block > .fold-toggle-list {
+  position: absolute;
+  inset-inline-start: calc(-3rem + var(--fold-list-control-shift));
+  margin: 0;
+}
+
+.fold-toggle svg {
+  display: block;
+  width: 1.5rem;
+  height: 1.5rem;
+  transition: transform 180ms ease;
+}
+
+.fold-toggle[aria-expanded="false"] {
+  color: var(--secondary);
+}
+
+.fold-toggle[aria-expanded="false"] svg {
+  transform: rotate(-90deg);
+}
+
+/* Keep controls discoverable on touch and mixed-input devices. */
+@media (hover: hover) and (not (any-pointer: coarse)) {
+  .fold-toggle[aria-expanded="true"] svg {
+    opacity: 0;
+  }
+
+  :is(h1, h2, h3, h4, h5, h6, p):hover > .fold-toggle[aria-expanded="true"] svg,
+  .fold-list-item:hover:not(:has(> .fold-list-content:hover))
+    > .fold-toggle[aria-expanded="true"]
+    svg,
+  .fold-toggle[aria-expanded="true"]:focus-visible svg {
+    opacity: 1;
+  }
+}
+
+.fold-toggle:focus-visible {
+  outline: 2px solid var(--secondary);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fold-toggle svg {
+    transition: none;
+  }
+}
+
+@media print {
+  .fold-content[hidden="until-found"] {
+    content-visibility: visible;
+  }
+
+  .fold-toggle,
+  .fold-list-guide {
+    display: none;
+  }
+}

@@ -28,6 +28,8 @@
 		- https://blog.sobigrice.com/
 		- https://devbook.zip/ - on quartz
 			- https://github.com/grafanaKibana/devbook.zip
+	- From recently active github forks
+		- https://svartz.dev/
 
 ## TIPS
 - **Look at the website through the eyes of first-time visitor**

@@ -9,10 +9,13 @@ import { siteFontPreloads } from "./custom-features/styling/siteFontPreloads"
 import { cloudflareHeaders } from "./custom-features/cloudflare/cloudflareHeaders"
 import { siteAppHeadLinks } from "./custom-features/site-metadata/siteAppHeadLinks"
 import { siteObsidianComments } from "./custom-features/obsidian-comments/siteObsidianComments"
+import { siteFolding } from "./custom-features/folding/siteFolding"
+import { siteFoldingResources } from "./custom-features/folding/siteFoldingResources"
 import { getPluginOrigin } from "./quartz/util/diagnostics"
 
 frameRegistry.register(SiteSidebarFrame.name, SiteSidebarFrame, "site-sidebar")
 componentRegistry.register("site-sidebar-resources", siteSidebarResources, "site-sidebar")
+componentRegistry.register("site-folding-resources", siteFoldingResources, "site-folding")
 componentRegistry.register(
   "fix-scroll-restoration-resources",
   fixScrollRestorationResources,
@@ -27,7 +30,7 @@ if (obsidianPluginIndex === -1) {
   throw new Error("Site Obsidian comments require the Obsidian-flavored Markdown plugin")
 }
 config.plugins.transformers.splice(obsidianPluginIndex + 1, 0, siteObsidianComments())
-config.plugins.transformers.push(siteFontPreloads(), siteAppHeadLinks())
+config.plugins.transformers.push(siteFolding(), siteFontPreloads(), siteAppHeadLinks())
 config.plugins.emitters.push(cloudflareHeaders())
 export default config
 const configuredLayout = await loadQuartzLayout()

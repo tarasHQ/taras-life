@@ -12,6 +12,7 @@ declare module "micromorph" {
 // dom custom event
 interface CustomEventMap {
   prenav: CustomEvent<{}>
+  beforefragmentscroll: CustomEvent<{ target: HTMLElement }> // CUSTOM CHANGE
   nav: CustomEvent<{ url: FullSlug }>
   themechange: CustomEvent<{ theme: "light" | "dark" }>
   readermodechange: CustomEvent<{ mode: "on" | "off" }>

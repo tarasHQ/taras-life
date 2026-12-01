@@ -39,6 +39,13 @@ function notifyNav(url: FullSlug) {
   const event: CustomEventMap["nav"] = new CustomEvent("nav", { detail: { url } })
   document.dispatchEvent(event)
 }
+// CUSTOM CHANGE START
+/** Lets page features prepare a fragment target before the router scrolls to it. */
+function scrollToFragment(target: HTMLElement, options?: ScrollIntoViewOptions) {
+  document.dispatchEvent(new CustomEvent("beforefragmentscroll", { detail: { target } }))
+  target.scrollIntoView(options)
+}
+// CUSTOM CHANGE END
 
 const cleanupFns: Set<(...args: any[]) => void> = new Set()
 window.addCleanup = (fn) => cleanupFns.add(fn)
@@ -119,7 +126,8 @@ function restoreScroll() {
   }
   const hash = window.location.hash
   const el = hash ? document.getElementById(decodeURIComponent(hash.substring(1))) : null
-  if (el) el.scrollIntoView({ behavior: "instant" })
+  if (el)
+    scrollToFragment(el, { behavior: "instant" }) // CUSTOM CHANGE
   else window.scrollTo({ top: 0, behavior: "instant" })
 }
 
@@ -201,7 +209,7 @@ async function _navigate(url: URL, isBack: boolean = false) {
     restoreScroll()
   } else if (url.hash) {
     const el = document.getElementById(decodeURIComponent(url.hash.substring(1)))
-    el?.scrollIntoView()
+    if (el) scrollToFragment(el) // CUSTOM CHANGE
   } else {
     window.scrollTo({ top: 0 })
   }
@@ -252,7 +260,7 @@ function createRouter() {
         saveScroll()
         pushEntry(url)
         const el = document.getElementById(decodeURIComponent(url.hash.substring(1)))
-        el?.scrollIntoView()
+        if (el) scrollToFragment(el) // CUSTOM CHANGE
         return
       }
 

@@ -48,6 +48,10 @@ configuration:
     enableRSS: false
 
 plugins:
+  - source: "@quartz-community/github-flavored-markdown"
+    options:
+      linkHeadings: false # heading foldings require double tap with these on
+
   - source: "@quartz-community/obsidian-flavored-markdown"
     options:
       # Explicitly disable foldings to avoid defaults.
