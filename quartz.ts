@@ -1,10 +1,21 @@
 import { loadQuartzConfig, loadQuartzLayout } from "./quartz/plugins/loader/config-loader"
+import { frameRegistry } from "./quartz/components/frames/registry"
+import { componentRegistry } from "./quartz/components/registry"
+import { SiteSidebarFrame } from "./custom-features/sidebar/SiteSidebarFrame"
+import { siteSidebarResources } from "./custom-features/sidebar/siteSidebarResources"
+import { SiteExplorer } from "./custom-features/explorer/SiteExplorer"
 import { siteFontPreloads } from "./custom-features/styling/siteFontPreloads"
 import { cloudflareHeaders } from "./custom-features/cloudflare/cloudflareHeaders"
 import { siteAppHeadLinks } from "./custom-features/site-metadata/siteAppHeadLinks"
+
+frameRegistry.register(SiteSidebarFrame.name, SiteSidebarFrame, "site-sidebar")
+componentRegistry.register("site-sidebar-resources", siteSidebarResources, "site-sidebar")
 
 const config = await loadQuartzConfig()
 config.plugins.transformers.push(siteFontPreloads(), siteAppHeadLinks())
 config.plugins.emitters.push(cloudflareHeaders())
 export default config
-export const layout = await loadQuartzLayout()
+const configuredLayout = await loadQuartzLayout()
+export const layout = await loadQuartzLayout({
+  defaults: { left: [...(configuredLayout.defaults.left ?? []), SiteExplorer] },
+})

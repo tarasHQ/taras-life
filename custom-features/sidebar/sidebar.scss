@@ -1,0 +1,171 @@
+.page[data-frame="site-sidebar"] > #quartz-body .left.sidebar > .left-sidebar-top,
+.page[data-frame="site-sidebar"] > #quartz-body .left.sidebar > .left-sidebar-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+  min-height: 0;
+}
+
+.page[data-frame="site-sidebar"] > #quartz-body .left.sidebar > .left-sidebar-panel {
+  flex: 1 1 auto;
+}
+
+.left-sidebar-backdrop,
+.left-sidebar-controls {
+  display: none;
+}
+
+@keyframes sidebar-controls-enter {
+  from {
+    transform: translateX(calc(100% + max(1rem, env(safe-area-inset-right))));
+    opacity: 0;
+  }
+
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+/* Keep this breakpoint aligned with Quartz's mobile layout and SiteSidebarController. */
+@media all and (max-width: 800px) {
+  .page[data-frame="site-sidebar"] > #quartz-body > .sidebar.left {
+    --left-sidebar-transition-duration: 0s;
+    position: sticky;
+    top: 0;
+    height: auto;
+    margin-inline: -1rem;
+    padding: 0.25rem 1rem;
+    background: var(--site-gradient-bottom);
+    overflow: visible;
+    z-index: 10;
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .page[data-frame="site-sidebar"] > #quartz-body > .sidebar.left.has-mobile-transition {
+    --left-sidebar-transition-duration: 0.15s;
+  }
+
+  .page[data-frame="site-sidebar"] > #quartz-body > .sidebar.left > .left-sidebar-top {
+    width: 100%;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+  }
+
+  .left-sidebar-top .search > .search-button {
+    scroll-margin-top: -4rem;
+  }
+
+  .page[data-frame="site-sidebar"] > #quartz-body > .sidebar.left > .left-sidebar-panel {
+    position: fixed;
+    inset: 0;
+    z-index: 20;
+    box-sizing: border-box;
+    width: 100%;
+    height: 100vh;
+    height: 100dvh;
+    padding: 1.5rem 1rem calc(5rem + env(safe-area-inset-bottom));
+    overflow-y: auto;
+    background: color-mix(in srgb, var(--site-gradient-bottom) 60%, transparent);
+    transform: translateX(100%);
+    visibility: hidden;
+    transition:
+      transform var(--left-sidebar-transition-duration) ease,
+      visibility 0s linear var(--left-sidebar-transition-duration);
+  }
+
+  .left-sidebar-panel > * {
+    flex-shrink: 0;
+  }
+
+  .page[data-frame="site-sidebar"]
+    > #quartz-body
+    > .sidebar.left.sidebar-ready.is-mobile-open
+    > .left-sidebar-panel {
+    transform: translateX(0);
+    visibility: visible;
+    transition-delay: 0s;
+  }
+
+  .left-sidebar-backdrop {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 19;
+    background: color-mix(in srgb, var(--site-gradient-bottom) 35%, transparent);
+    backdrop-filter: blur(6px);
+    opacity: 0;
+    visibility: hidden;
+    transition:
+      opacity var(--left-sidebar-transition-duration) ease,
+      visibility 0s linear var(--left-sidebar-transition-duration);
+  }
+
+  .is-mobile-open > .left-sidebar-backdrop {
+    opacity: 1;
+    visibility: visible;
+    transition-delay: 0s;
+  }
+
+  .sidebar-ready > .left-sidebar-controls {
+    display: block;
+    position: fixed;
+    z-index: 21;
+    right: max(1rem, env(safe-area-inset-right));
+    bottom: max(1rem, env(safe-area-inset-bottom));
+    animation: sidebar-controls-enter 0.25s ease-out;
+  }
+
+  .left-sidebar-toggle {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 3rem;
+    height: 3rem;
+    border: 1px solid var(--lightgray);
+    border-radius: 50%;
+    background: var(--light);
+    color: var(--dark);
+    cursor: pointer;
+  }
+
+  .left-sidebar-toggle-line {
+    position: absolute;
+    width: 1.4rem;
+    height: 1.4rem;
+  }
+
+  .has-mobile-transition .left-sidebar-toggle-line {
+    transition: transform 0.2s ease;
+  }
+
+  .left-sidebar-toggle-line.top {
+    transform: translateY(-25%);
+  }
+
+  .left-sidebar-toggle-line.bottom {
+    transform: translateY(25%);
+  }
+
+  .is-mobile-open .left-sidebar-toggle-line.top {
+    transform: rotate(45deg) scaleX(1.237);
+  }
+
+  .is-mobile-open .left-sidebar-toggle-line.middle {
+    transform: scaleX(0);
+  }
+
+  .is-mobile-open .left-sidebar-toggle-line.bottom {
+    transform: rotate(-45deg) scaleX(1.237);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .has-mobile-transition .left-sidebar-toggle-line {
+      transition: none;
+    }
+  }
+}

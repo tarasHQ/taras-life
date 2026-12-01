@@ -53,6 +53,20 @@ plugins:
       foldHeadings: true
       foldLists: true
 
+  # The site frame renders the header slot as the sidebar's top region.
+  - source: "@quartz-community/page-title"
+    layout:
+      position: header
+  - source: "@quartz-community/search"
+    layout:
+      position: header
+  - source: "@quartz-community/darkmode"
+    layout:
+      position: header
+  - source: "@quartz-community/spacer"
+    layout:
+      position: header
+
   # Temporarily disabled to avoid generating OG images on rebuilds during active development.
   - source: "@quartz-community/og-image"
     enabled: false
@@ -79,6 +93,7 @@ plugins:
     enabled: false
   # Folder pages are disabled, so folder names should expand instead of navigating.
   - source: "@quartz-community/explorer"
+    enabled: false
     options:
       folderClickBehavior: collapse
   - source: "@quartz-community/canvas-page"
@@ -96,8 +111,12 @@ plugins:
 
 layout:
   byPageType:
+    content:
+      template: site-sidebar
+    bases:
+      template: site-sidebar
     "404":
-      template: default
+      template: site-sidebar
       # Remove the inherited slot clears so the normal navigation is available.
       positions: null
       exclude:
