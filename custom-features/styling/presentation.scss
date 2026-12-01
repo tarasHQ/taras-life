@@ -21,34 +21,21 @@
   --site-heading-6: #b085c9;
 }
 
-// The transparent body exposes the one-viewport wash over the matching page background.
+// Paint the first two viewport heights, then continue with the matching bottom color.
 html {
-  background-color: var(--site-gradient-bottom);
+  background: var(--site-gradient-bottom)
+    linear-gradient(to bottom, var(--site-gradient-top), var(--site-gradient-bottom)) top / 100%
+    200vh no-repeat;
 }
 
+// Override Quartz's body background so the page gradient remains visible.
 body {
-  position: relative;
   background-color: transparent;
-}
-
-body::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 200vh;
-  z-index: -1;
-  background: linear-gradient(to bottom, var(--site-gradient-top), var(--site-gradient-bottom));
 }
 
 @media print {
   html {
-    background-color: var(--light);
-  }
-
-  body::before {
-    display: none;
+    background: var(--light);
   }
 }
 

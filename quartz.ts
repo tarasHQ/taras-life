@@ -3,6 +3,7 @@ import { frameRegistry } from "./quartz/components/frames/registry"
 import { componentRegistry } from "./quartz/components/registry"
 import { SiteSidebarFrame } from "./custom-features/sidebar/SiteSidebarFrame"
 import { siteSidebarResources } from "./custom-features/sidebar/siteSidebarResources"
+import { fixScrollRestorationResources } from "./custom-features/fix-scroll-restoration/fixScrollRestorationResources"
 import { SiteExplorer } from "./custom-features/explorer/SiteExplorer"
 import { siteFontPreloads } from "./custom-features/styling/siteFontPreloads"
 import { cloudflareHeaders } from "./custom-features/cloudflare/cloudflareHeaders"
@@ -10,6 +11,11 @@ import { siteAppHeadLinks } from "./custom-features/site-metadata/siteAppHeadLin
 
 frameRegistry.register(SiteSidebarFrame.name, SiteSidebarFrame, "site-sidebar")
 componentRegistry.register("site-sidebar-resources", siteSidebarResources, "site-sidebar")
+componentRegistry.register(
+  "fix-scroll-restoration-resources",
+  fixScrollRestorationResources,
+  "fix-scroll-restoration",
+)
 
 const config = await loadQuartzConfig()
 config.plugins.transformers.push(siteFontPreloads(), siteAppHeadLinks())
