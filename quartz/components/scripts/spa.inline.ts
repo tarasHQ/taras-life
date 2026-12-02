@@ -211,7 +211,7 @@ async function _navigate(url: URL, isBack: boolean = false) {
     const el = document.getElementById(decodeURIComponent(url.hash.substring(1)))
     if (el) scrollToFragment(el) // CUSTOM CHANGE
   } else {
-    window.scrollTo({ top: 0 })
+    window.scrollTo({ top: 0, behavior: "instant" }) // CUSTOM CHANGE
   }
 
   // now, patch head, re-executing scripts
