@@ -84,9 +84,15 @@ test("site frame keeps sidebar regions separate and renders the remaining page s
 
   assert.match(html, /class="left sidebar" data-sidebar-mode="static"/)
   assert.match(html, /class="left-sidebar-top"><span>Top control<\/span><\/div>/)
-  assert.match(html, /class="left-sidebar-panel"><span>Panel navigation<\/span><\/div>/)
+  assert.match(
+    html,
+    /class="left-sidebar-panel" id="site-sidebar-panel"><span>Panel navigation<\/span><\/div>/,
+  )
   assert.match(html, /class="left-sidebar-backdrop"/)
-  assert.match(html, /class="left-sidebar-toggle" aria-label="Toggle navigation"/)
+  assert.match(
+    html,
+    /class="site-floating-button left-sidebar-toggle" aria-label="Toggle navigation"/,
+  )
   assert.equal((html.match(/id="site-icon-sidebar-menu"/g) ?? []).length, 1)
   assert.equal((html.match(/id="site-icon-sidebar-close"/g) ?? []).length, 1)
   assert.equal((html.match(/href="#site-icon-sidebar-toggle-line"/g) ?? []).length, 3)
@@ -94,7 +100,9 @@ test("site frame keeps sidebar regions separate and renders the remaining page s
   assert.match(html, /class="left-sidebar-toggle-line middle"/)
   assert.match(html, /class="left-sidebar-toggle-line bottom"/)
   assert.match(html, /class="popover-hint"><span>Article title<\/span><\/div>/)
-  assert.match(html, /<article>Article body<\/article>/)
+  assert.match(html, /<article>Article body<\/article><hr data-article-end/)
+  assert.match(html, /href="#site-icon-scroll-up"/)
+  assert.match(html, /href="#site-icon-scroll-down"/)
   assert.match(html, /class="page-footer"><span>After article<\/span><\/div>/)
   assert.match(html, /class="right sidebar" data-sidebar-mode="scroll"><span>Right widget/)
   assert.match(html, /<footer>Footer content<\/footer>/)
@@ -117,5 +125,8 @@ test("site frame provides mobile controls even when the panel has no components"
 
   assert.match(html, /class="left-sidebar-panel"/)
   assert.match(html, /class="left-sidebar-backdrop"/)
-  assert.match(html, /class="left-sidebar-toggle" aria-label="Toggle navigation"/)
+  assert.match(
+    html,
+    /class="site-floating-button left-sidebar-toggle" aria-label="Toggle navigation"/,
+  )
 })

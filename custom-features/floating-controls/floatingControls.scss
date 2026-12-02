@@ -1,0 +1,124 @@
+.site-floating-controls {
+  position: fixed;
+  z-index: 11;
+  right: max(1rem, env(safe-area-inset-right));
+  bottom: max(1rem, env(safe-area-inset-bottom));
+  width: 3rem;
+  height: 6.5rem;
+  pointer-events: none;
+}
+
+.site-floating-button {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 3rem;
+  height: 3rem;
+  border: 1px solid var(--lightgray);
+  border-radius: 50%;
+  background: var(--light);
+  color: var(--dark);
+  cursor: pointer;
+  pointer-events: auto;
+}
+
+@supports (backdrop-filter: blur(1px)) and (background: color-mix(in srgb, white 25%, transparent)) {
+  .site-floating-button {
+    background: color-mix(in srgb, var(--light) 25%, transparent);
+    backdrop-filter: blur(4px);
+  }
+}
+
+.site-floating-button svg {
+  width: 1.4rem;
+  height: 1.4rem;
+}
+
+.site-floating-up {
+  right: 0;
+  bottom: 3.5rem;
+}
+
+.site-floating-down {
+  right: 0;
+  bottom: 0;
+  transition:
+    transform 0.25s ease,
+    opacity 0.15s ease,
+    visibility 0s;
+}
+
+.left-sidebar-toggle {
+  right: 0;
+  bottom: 0;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateY(calc(100% + max(1rem, env(safe-area-inset-bottom))));
+  transition:
+    transform 0.25s ease,
+    opacity 0.25s ease,
+    visibility 0s linear 0.25s;
+}
+
+/* Keep this breakpoint aligned with the sidebar controller and styles. */
+@media all and (max-width: 800px) {
+  .site-floating-controls.sidebar-ready .site-floating-down {
+    transform: translateX(-3.5rem);
+  }
+
+  .site-floating-controls.sidebar-ready .left-sidebar-toggle {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: translateY(0);
+    transition-delay: 0s;
+  }
+
+  .site-floating-up {
+    transition:
+      opacity 0.15s ease,
+      visibility 0s;
+  }
+
+  .site-floating-controls.is-mobile-open .site-floating-up,
+  .site-floating-controls.is-mobile-open .site-floating-down {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition:
+      opacity 0.15s ease,
+      visibility 0s linear 0.15s;
+  }
+
+  .left-sidebar-toggle-line {
+    position: absolute;
+  }
+
+  .left-sidebar-toggle-line {
+    transition: transform 0.2s ease;
+  }
+
+  .left-sidebar-toggle-line.top {
+    transform: translateY(-25%);
+  }
+  .left-sidebar-toggle-line.bottom {
+    transform: translateY(25%);
+  }
+  .is-mobile-open .left-sidebar-toggle-line.top {
+    transform: rotate(45deg) scaleX(1.237);
+  }
+  .is-mobile-open .left-sidebar-toggle-line.middle {
+    transform: scaleX(0);
+  }
+  .is-mobile-open .left-sidebar-toggle-line.bottom {
+    transform: rotate(-45deg) scaleX(1.237);
+  }
+}
+
+/* Initial placement and page navigation must not animate the controls. */
+.site-floating-controls:not(.layout-transitions-ready) .site-floating-button,
+.site-floating-controls:not(.layout-transitions-ready) .left-sidebar-toggle-line {
+  transition: none;
+}

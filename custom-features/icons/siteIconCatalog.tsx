@@ -1,5 +1,15 @@
 /** Defines the site's registered icon shapes and their self-contained drawing styles. */
-import { ChevronDown, FolderClosed, House, Map, Notebook, Stone, Workflow } from "@lucide/icons"
+import {
+  ChevronDown,
+  ChevronsDown,
+  ChevronsUp,
+  FolderClosed,
+  House,
+  Map,
+  Notebook,
+  Stone,
+  Workflow,
+} from "@lucide/icons"
 import { h } from "preact"
 import type { JSX } from "preact"
 
@@ -20,6 +30,8 @@ export const siteIconCatalog = {
   "folder-closed": lucideSiteIcon(FolderClosed),
   house: lucideSiteIcon(House),
   "fold-chevron": lucideSiteIcon(ChevronDown),
+  "scroll-up": lucideSiteIcon(ChevronsUp),
+  "scroll-down": lucideSiteIcon(ChevronsDown),
   "sidebar-toggle-line": {
     viewBox: "0 0 24 24",
     content: () => (

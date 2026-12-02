@@ -3,6 +3,7 @@ import { frameRegistry } from "./quartz/components/frames/registry"
 import { componentRegistry } from "./quartz/components/registry"
 import { SiteSidebarFrame } from "./custom-features/sidebar/SiteSidebarFrame"
 import { siteSidebarResources } from "./custom-features/sidebar/siteSidebarResources"
+import { siteFloatingControlsResources } from "./custom-features/floating-controls/siteFloatingControlsResources"
 import { fixScrollRestorationResources } from "./custom-features/fix-scroll-restoration/fixScrollRestorationResources"
 import { SiteExplorer } from "./custom-features/explorer/SiteExplorer"
 import { siteFontPreloads } from "./custom-features/styling/siteFontPreloads"
@@ -15,6 +16,11 @@ import { getPluginOrigin } from "./quartz/util/diagnostics"
 
 frameRegistry.register(SiteSidebarFrame.name, SiteSidebarFrame, "site-sidebar")
 componentRegistry.register("site-sidebar-resources", siteSidebarResources, "site-sidebar")
+componentRegistry.register(
+  "site-floating-controls-resources",
+  siteFloatingControlsResources,
+  "site-floating-controls",
+)
 componentRegistry.register("site-folding-resources", siteFoldingResources, "site-folding")
 componentRegistry.register(
   "fix-scroll-restoration-resources",

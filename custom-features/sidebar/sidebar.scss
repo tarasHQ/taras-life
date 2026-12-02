@@ -10,21 +10,8 @@
   flex: 1 1 auto;
 }
 
-.left-sidebar-backdrop,
-.left-sidebar-controls {
+.left-sidebar-backdrop {
   display: none;
-}
-
-@keyframes sidebar-controls-enter {
-  from {
-    transform: translateX(calc(100% + max(1rem, env(safe-area-inset-right))));
-    opacity: 0;
-  }
-
-  to {
-    transform: translateX(0);
-    opacity: 1;
-  }
 }
 
 /* Keep this breakpoint aligned with Quartz's mobile layout and SiteSidebarController. */
@@ -108,64 +95,5 @@
     opacity: 1;
     visibility: visible;
     transition-delay: 0s;
-  }
-
-  .sidebar-ready > .left-sidebar-controls {
-    display: block;
-    position: fixed;
-    z-index: 21;
-    right: max(1rem, env(safe-area-inset-right));
-    bottom: max(1rem, env(safe-area-inset-bottom));
-    animation: sidebar-controls-enter 0.25s ease-out;
-  }
-
-  .left-sidebar-toggle {
-    position: relative;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 3rem;
-    height: 3rem;
-    border: 1px solid var(--lightgray);
-    border-radius: 50%;
-    background: var(--light);
-    color: var(--dark);
-    cursor: pointer;
-  }
-
-  .left-sidebar-toggle-line {
-    position: absolute;
-    width: 1.4rem;
-    height: 1.4rem;
-  }
-
-  .has-mobile-transition .left-sidebar-toggle-line {
-    transition: transform 0.2s ease;
-  }
-
-  .left-sidebar-toggle-line.top {
-    transform: translateY(-25%);
-  }
-
-  .left-sidebar-toggle-line.bottom {
-    transform: translateY(25%);
-  }
-
-  .is-mobile-open .left-sidebar-toggle-line.top {
-    transform: rotate(45deg) scaleX(1.237);
-  }
-
-  .is-mobile-open .left-sidebar-toggle-line.middle {
-    transform: scaleX(0);
-  }
-
-  .is-mobile-open .left-sidebar-toggle-line.bottom {
-    transform: rotate(-45deg) scaleX(1.237);
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .has-mobile-transition .left-sidebar-toggle-line {
-      transition: none;
-    }
   }
 }

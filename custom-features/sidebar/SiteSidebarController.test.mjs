@@ -13,7 +13,14 @@ function sidebarFixture() {
     add: (name) => values.add(name),
     remove: (name) => values.delete(name),
     contains: (name) => values.has(name),
-    toggle: (name) => (values.has(name) ? values.delete(name) : values.add(name)),
+    toggle: (name) => {
+      if (values.has(name)) {
+        values.delete(name)
+        return false
+      }
+      values.add(name)
+      return true
+    },
   }
   let searchActive = false
   let panelPresent = true
@@ -26,19 +33,54 @@ function sidebarFixture() {
       return null
     },
   }
-  const control = Object.assign(button, { closest: () => sidebar })
+  const attributes = new Map()
+  const control = Object.assign(button, {
+    setAttribute: (name, value) => attributes.set(name, value),
+  })
+  const controlStates = new Set()
+  const controls = {
+    classList: {
+      add: (name) => controlStates.add(name),
+      remove: (name) => controlStates.delete(name),
+      toggle: (name, enabled) => (enabled ? controlStates.add(name) : controlStates.delete(name)),
+    },
+  }
+  let nextFrame = 0
+  const frames = new Map()
+  const view = {
+    matchMedia: () => media,
+    requestAnimationFrame: (callback) => {
+      const id = ++nextFrame
+      frames.set(id, callback)
+      return id
+    },
+    cancelAnimationFrame: (id) => frames.delete(id),
+  }
   const documentStub = Object.assign(doc, {
-    querySelector: () => (controlPresent ? control : null),
+    querySelector: (selector) => {
+      if (selector === ".left-sidebar-toggle") return controlPresent ? control : null
+      if (selector === ".site-floating-controls") return controls
+      if (selector === ".left.sidebar") return sidebar
+      return null
+    },
   })
   return {
     doc,
     button,
     media,
     classList,
+    attributes,
+    controlStates,
     search: (active) => (searchActive = active),
     panel: (present) => (panelPresent = present),
     control: (present) => (controlPresent = present),
-    setup: () => setupSiteSidebar(documentStub, { matchMedia: () => media }),
+    frame: () => {
+      const pending = [...frames.values()]
+      frames.clear()
+      pending.forEach((callback) => callback())
+    },
+    pendingFrames: () => frames.size,
+    setup: () => setupSiteSidebar(documentStub, view),
   }
 }
 
@@ -55,6 +97,8 @@ test("sidebar toggles, respects Search, and resets on navigation, resize, and cl
   assert.equal(fixture.classList.contains("sidebar-ready"), true)
   fixture.button.dispatchEvent(new Event("click"))
   assert.equal(fixture.classList.contains("is-mobile-open"), true)
+  assert.equal(fixture.attributes.get("aria-expanded"), "true")
+  assert.equal(fixture.controlStates.has("is-mobile-open"), true)
   assert.equal(fixture.classList.contains("has-mobile-transition"), true)
 
   fixture.search(true)
@@ -63,6 +107,8 @@ test("sidebar toggles, respects Search, and resets on navigation, resize, and cl
   fixture.search(false)
   escapeSidebar(fixture.doc)
   assert.equal(fixture.classList.contains("is-mobile-open"), false)
+  assert.equal(fixture.attributes.get("aria-expanded"), "false")
+  assert.equal(fixture.controlStates.has("is-mobile-open"), false)
 
   fixture.button.dispatchEvent(new Event("click"))
   fixture.doc.dispatchEvent(new Event("prenav"))
@@ -88,6 +134,29 @@ test("sidebar toggles, respects Search, and resets on navigation, resize, and cl
   const cleanupAgain = fixture.setup()
   fixture.button.dispatchEvent(new Event("click"))
   assert.equal(fixture.classList.contains("is-mobile-open"), true)
+  cleanupAgain()
+})
+
+test("layout transitions wait for setup and are disabled before navigation", () => {
+  const fixture = sidebarFixture()
+  const cleanup = fixture.setup()
+  assert.equal(fixture.controlStates.has("layout-transitions-ready"), false)
+  fixture.frame()
+  assert.equal(fixture.controlStates.has("layout-transitions-ready"), false)
+  fixture.frame()
+  assert.equal(fixture.controlStates.has("layout-transitions-ready"), true)
+
+  fixture.doc.dispatchEvent(new Event("prenav"))
+  assert.equal(fixture.controlStates.has("layout-transitions-ready"), false)
+  cleanup()
+
+  const cleanupAgain = fixture.setup()
+  fixture.frame()
+  assert.equal(fixture.pendingFrames(), 1)
+  fixture.doc.dispatchEvent(new Event("prenav"))
+  assert.equal(fixture.pendingFrames(), 0)
+  fixture.frame()
+  assert.equal(fixture.controlStates.has("layout-transitions-ready"), false)
   cleanupAgain()
 })
 
