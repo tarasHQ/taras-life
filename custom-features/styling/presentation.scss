@@ -2,6 +2,7 @@
 :root {
   --site-gradient-top: #fdfbf6;
   --site-gradient-bottom: #f0e7d7;
+  --site-header-background: var(--site-gradient-bottom);
   --site-heading-1: #a63d2f;
   --site-heading-2: #b56a1e;
   --site-heading-3: #8a6d1f;
@@ -11,8 +12,9 @@
 }
 
 :root[saved-theme="dark"] {
-  --site-gradient-top: #221d18;
-  --site-gradient-bottom: #100e0b;
+  --site-gradient-top: #181411;
+  --site-gradient-bottom: #0b0a08;
+  --site-header-background: #000000;
   --site-heading-1: #e8836f;
   --site-heading-2: #d99a4e;
   --site-heading-3: #c9b458;
@@ -30,6 +32,7 @@ html {
 
 // Override Quartz's body background so the page gradient remains visible.
 body {
+  min-height: 100vh; // to have transparent bg for browser controls on iOS Safari browser
   background-color: transparent;
 }
 

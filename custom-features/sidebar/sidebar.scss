@@ -22,9 +22,9 @@
     top: 0;
     height: auto;
     margin-inline: -1rem;
-    padding: 0.25rem 1rem;
-    background: var(--site-gradient-bottom);
+    padding: 0;
     overflow: visible;
+    pointer-events: none;
     z-index: 10;
     align-items: stretch;
     flex-direction: column;
@@ -35,7 +35,18 @@
   }
 
   .page[data-frame="site-sidebar"] > #quartz-body > .sidebar.left > .left-sidebar-top {
+    --site-header-fade-height: 5px;
+    box-sizing: border-box;
     width: 100%;
+    padding: 0.25rem 1rem;
+    background: linear-gradient(
+      to bottom,
+      var(--site-header-background) calc(100% - var(--site-header-fade-height)),
+      transparent
+    );
+    pointer-events: auto;
+    transform: var(--site-header-transform, none);
+    transition: transform 0.4s ease;
     flex-direction: row;
     align-items: center;
     justify-content: space-between;
@@ -56,6 +67,7 @@
     height: 100dvh;
     padding: 1.5rem 1rem calc(5rem + env(safe-area-inset-bottom));
     overflow-y: auto;
+    pointer-events: auto;
     background: color-mix(in srgb, var(--site-gradient-bottom) 60%, transparent);
     transform: translateX(100%);
     visibility: hidden;
