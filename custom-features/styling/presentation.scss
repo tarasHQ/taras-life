@@ -23,6 +23,11 @@
   --site-heading-6: #b085c9;
 }
 
+html,
+body {
+  touch-action: pan-x pan-y; // disable pinch-zoom/double-tap-zoom on iOS safari
+}
+
 // Paint the first two viewport heights, then continue with the matching bottom color.
 html {
   background: var(--site-gradient-bottom)

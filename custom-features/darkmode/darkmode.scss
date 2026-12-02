@@ -1,0 +1,51 @@
+.site-darkmode {
+  position: relative;
+  width: 25px;
+  height: 32px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--darkgray);
+  cursor: pointer;
+}
+
+.site-darkmode svg {
+  position: absolute;
+  top: 3.5px;
+  left: 0;
+  width: 25px;
+  height: 25px;
+  transition:
+    opacity 0.2s ease,
+    transform 0.2s ease;
+}
+
+.site-darkmode-moon {
+  opacity: 0;
+  transform: rotate(-45deg) scale(0.65);
+}
+
+:root[saved-theme="dark"] {
+  color-scheme: dark;
+}
+
+:root[saved-theme="light"] {
+  color-scheme: light;
+}
+
+:root[saved-theme="dark"] .site-darkmode-sun {
+  opacity: 0;
+  transform: rotate(45deg) scale(0.65);
+}
+
+:root[saved-theme="dark"] .site-darkmode-moon {
+  opacity: 1;
+  transform: rotate(0) scale(1);
+}
+
+/* Reverse only the toolbar containing the toggle, not Search's own layout. */
+@media all and (max-width: 800px) {
+  .left-sidebar-top .flex-component:has(> div > .site-darkmode) {
+    flex-direction: row-reverse !important;
+  }
+}

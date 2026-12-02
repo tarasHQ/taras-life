@@ -36,14 +36,11 @@
 
   .page[data-frame="site-sidebar"] > #quartz-body > .sidebar.left > .left-sidebar-top {
     --site-header-fade-height: 5px;
+    position: relative;
     box-sizing: border-box;
     width: 100%;
     padding: 0.25rem 1rem;
-    background: linear-gradient(
-      to bottom,
-      var(--site-header-background) calc(100% - var(--site-header-fade-height)),
-      transparent
-    );
+    background: var(--site-header-background);
     pointer-events: auto;
     transform: var(--site-header-transform, none);
     transition: transform 0.4s ease;
@@ -51,6 +48,18 @@
     align-items: center;
     justify-content: space-between;
     gap: 0.75rem;
+
+    // Fade out the bottom of the header
+    &::after {
+      content: "";
+      position: absolute;
+      top: 100%;
+      left: 0;
+      width: 100%;
+      height: var(--site-header-fade-height);
+      background: linear-gradient(to bottom, var(--site-header-background), transparent);
+      pointer-events: none;
+    }
   }
 
   .left-sidebar-top .search > .search-button {

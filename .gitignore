@@ -14,6 +14,7 @@ quartz/cli/tui/dist/
 
 tmp/
 .axon/
+**/debug.log
 
 # Keep these private paths out of for now. 
 /content/_private

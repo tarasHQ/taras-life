@@ -6,8 +6,10 @@ import {
   FolderClosed,
   House,
   Map,
+  Moon,
   Notebook,
   Stone,
+  Sun,
   Workflow,
 } from "@lucide/icons"
 import { h } from "preact"
@@ -23,15 +25,18 @@ type SiteIconDefinition = {
 
 /** The complete site-wide subset included in the page sprite. */
 export const siteIconCatalog = {
-  stone: lucideSiteIcon(Stone),
-  workflow: lucideSiteIcon(Workflow),
-  notebook: lucideSiteIcon(Notebook),
-  map: lucideSiteIcon(Map),
-  "folder-closed": lucideSiteIcon(FolderClosed),
-  house: lucideSiteIcon(House),
-  "fold-chevron": lucideSiteIcon(ChevronDown),
-  "scroll-up": lucideSiteIcon(ChevronsUp),
-  "scroll-down": lucideSiteIcon(ChevronsDown),
+  stone: lucideSiteIcon(Stone), // sidebar custom folder icon
+  workflow: lucideSiteIcon(Workflow), // sidebar custom folder icon
+  notebook: lucideSiteIcon(Notebook), // sidebar custom folder icon
+  map: lucideSiteIcon(Map), // sidebar custom folder icon
+  "folder-closed": lucideSiteIcon(FolderClosed), // sidebar default folder icon
+  house: lucideSiteIcon(House), // sidebar home page icon
+  sun: lucideSiteIcon(Sun), // darkmode toggle
+  moon: lucideSiteIcon(Moon), // darkmode toggle
+  "fold-chevron": lucideSiteIcon(ChevronDown), // article's folding chevron
+  "scroll-up": lucideSiteIcon(ChevronsUp), // floating controls
+  "scroll-down": lucideSiteIcon(ChevronsDown), // floating controls
+  // floating control's menu line (3 horizontal ones) for morphing
   "sidebar-toggle-line": {
     viewBox: "0 0 24 24",
     content: () => (
@@ -44,20 +49,7 @@ export const siteIconCatalog = {
       />
     ),
   },
-  "sidebar-menu": {
-    viewBox: "0 0 24 24",
-    content: () => (
-      <g
-        fill="none"
-        stroke="currentColor"
-        stroke-width="2"
-        stroke-linecap="round"
-        stroke-linejoin="round"
-      >
-        <path d="M4 6h16M4 12h16M4 18h16" />
-      </g>
-    ),
-  },
+  // floating control's close X for morphing
   "sidebar-close": {
     viewBox: "0 0 24 24",
     content: () => (

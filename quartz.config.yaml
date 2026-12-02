@@ -65,15 +65,16 @@ plugins:
   - source: "@quartz-community/search"
     layout:
       position: header
-  - source: "@quartz-community/darkmode"
-    layout:
-      position: header
   - source: "@quartz-community/spacer"
     layout:
       position: header
 
   # Temporarily disabled to avoid generating OG images on rebuilds during active development.
   - source: "@quartz-community/og-image"
+    enabled: false
+
+  # Using custom toggle implementation for more control
+  - source: "@quartz-community/darkmode"
     enabled: false
 
   - source: "@quartz-community/footer"
@@ -113,6 +114,9 @@ plugins:
     enabled: false
   - source: "@quartz-community/citations"
     enabled: false
+  # Disabled to not be PIA with search indexing. I'm not using it + have excluded _private/
+  - source: "@quartz-community/unlisted-pages"
+    enabled: true
 
 layout:
   byPageType:
