@@ -72,9 +72,13 @@ GROUP BY true
 **READY**
 Finalize the phase — meta-reflection on what worked, long-term knowledge extracted so plan info can safely die-off, frontmatter set, phase archived.
 
+### ◉ 81 - EXTRA - Instant Page Scroll Reset
+**IMPLEMENTED**
+%%Changed Quartz's new-page scroll reset to be instant, preventing a visible upward scroll when navigating from a scrolled page. Back/Forward restoration, heading links, and search's scroll-to-match remain separate.%%
+
 ### ◉ [80 - EXTRA - Floating Controls](./steps/80-extra-floating-controls.md)
 **IMPLEMENTED**
-Separated the floating controls from the sidebar and added responsive menu, scroll-to-top, and two-stage article-end/page-bottom buttons.
+%%Separated the floating controls from the sidebar and added responsive menu, scroll-to-top, and two-stage article-end/page-bottom buttons.%%
 
 === INSERT STEPS HERE ===
 
