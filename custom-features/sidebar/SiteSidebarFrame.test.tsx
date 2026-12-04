@@ -93,6 +93,8 @@ test("site frame keeps sidebar regions separate and renders the remaining page s
     html,
     /class="site-floating-button left-sidebar-toggle" aria-label="Toggle navigation"/,
   )
+  assert.match(html, /<\/aside>.*class="site-search-overlay" hidden/)
+  assert.equal((html.match(/class="site-search-overlay"/g) ?? []).length, 1)
   assert.equal((html.match(/id="site-icon-sidebar-menu"/g) ?? []).length, 1)
   assert.equal((html.match(/id="site-icon-sidebar-close"/g) ?? []).length, 1)
   assert.equal((html.match(/href="#site-icon-sidebar-toggle-line"/g) ?? []).length, 3)

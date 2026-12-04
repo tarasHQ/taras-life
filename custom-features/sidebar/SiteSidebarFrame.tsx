@@ -2,6 +2,7 @@
 import type { PageFrame } from "../../quartz/components/frames/types"
 import { SiteFloatingControls } from "../floating-controls/SiteFloatingControls"
 import { SiteIconSprite } from "../icons/SiteIconSprite"
+import { SiteSearchWindow } from "../search/SiteSearchWindow"
 
 /** Uses the header slot for sidebar controls and the left slot for panel content. */
 export const SiteSidebarFrame: PageFrame = {
@@ -34,6 +35,7 @@ export const SiteSidebarFrame: PageFrame = {
           <div class="left-sidebar-backdrop" />
         </aside>
         <SiteFloatingControls />
+        <SiteSearchWindow />
         <main class="center">
           <div class="page-header">
             <div class="popover-hint">

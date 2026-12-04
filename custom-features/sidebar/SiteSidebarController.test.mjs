@@ -29,7 +29,6 @@ function sidebarFixture() {
     classList,
     querySelector: (selector) => {
       if (selector === ".left-sidebar-panel") return panelPresent ? {} : null
-      if (selector === ".search-container.active") return searchActive ? {} : null
       return null
     },
   }
@@ -58,6 +57,7 @@ function sidebarFixture() {
   }
   const documentStub = Object.assign(doc, {
     querySelector: (selector) => {
+      if (selector === ".site-search-overlay:not([hidden])") return searchActive ? {} : null
       if (selector === ".left-sidebar-toggle") return controlPresent ? control : null
       if (selector === ".site-floating-controls") return controls
       if (selector === ".left.sidebar") return sidebar

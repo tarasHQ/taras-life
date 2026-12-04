@@ -62,9 +62,6 @@ plugins:
   - source: "@quartz-community/page-title"
     layout:
       position: header
-  - source: "@quartz-community/search"
-    layout:
-      position: header
   - source: "@quartz-community/spacer"
     layout:
       position: header
@@ -75,6 +72,9 @@ plugins:
 
   # Using custom toggle implementation for more control
   - source: "@quartz-community/darkmode"
+    enabled: false
+  # Using custom search implementation
+  - source: "@quartz-community/search"
     enabled: false
 
   - source: "@quartz-community/footer"

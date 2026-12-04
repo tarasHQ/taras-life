@@ -38,7 +38,7 @@ export function setupSiteSidebar(doc: Document = document, view: Window = window
     }
   }
   const onKey = (event: KeyboardEvent) => {
-    if (event.key === "Escape" && !sidebar.querySelector(".search-container.active")) close()
+    if (event.key === "Escape" && !doc.querySelector(".site-search-overlay:not([hidden])")) close()
   }
   const onWidth = () => {
     if (!mobile.matches) reset()

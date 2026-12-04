@@ -11,6 +11,8 @@ import { fixScrollRestorationResources } from "./custom-features/fix-scroll-rest
 import { SiteExplorer } from "./custom-features/explorer/SiteExplorer"
 import { siteFontPreloads } from "./custom-features/styling/siteFontPreloads"
 import { cloudflareHeaders } from "./custom-features/cloudflare/cloudflareHeaders"
+import { siteSearchIndex } from "./custom-features/search/siteSearchIndex"
+import { SiteSearchButton } from "./custom-features/search/SiteSearchButton"
 import { siteAppHeadLinks } from "./custom-features/site-metadata/siteAppHeadLinks"
 import { siteObsidianComments } from "./custom-features/obsidian-comments/siteObsidianComments"
 import { siteFolding } from "./custom-features/folding/siteFolding"
@@ -41,22 +43,18 @@ if (obsidianPluginIndex === -1) {
 }
 config.plugins.transformers.splice(obsidianPluginIndex + 1, 0, siteObsidianComments())
 config.plugins.transformers.push(siteFolding(), siteFontPreloads(), siteAppHeadLinks())
-config.plugins.emitters.push(cloudflareHeaders())
+config.plugins.emitters.push(cloudflareHeaders(), siteSearchIndex())
 export default config
 const configuredLayout = await loadQuartzLayout()
 const header = configuredLayout.defaults.header ?? []
-const toolbar = header.filter((component) => component.name === "Flex")
-if (toolbar.length !== 1) {
-  throw new Error("Site darkmode requires exactly one configured header toolbar")
-}
 const siteToolbar = Flex({
-  components: [{ Component: toolbar[0], grow: true }, { Component: SiteDarkmode }],
+  components: [{ Component: SiteSearchButton, grow: true }, { Component: SiteDarkmode }],
   direction: "row",
   gap: "0.5rem",
 })
 export const layout = await loadQuartzLayout({
   defaults: {
-    header: header.map((component) => (component === toolbar[0] ? siteToolbar : component)),
+    header: [...header.slice(0, 1), siteToolbar, ...header.slice(1)],
     left: [...(configuredLayout.defaults.left ?? []), SiteExplorer],
   },
 })
