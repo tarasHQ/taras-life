@@ -160,6 +160,19 @@ Verified order per navigation: `prenav` dispatched → cleanup callbacks flushed
 ================================================================
 
 ## Accessibility
+%%I don't want to half-ass it. And I don't know if there'll be any readers at all and whether this  project will gain any traction. For that reason, I will not work on the accessibility at all. If there will be need - I will do it properly with feedback from people that are actually use it. %%
 - Don't add a11y scaffolding on your own initiative — no new `aria-*`, `role`, focus management, or live-region announcements beyond what a feature needs to function.
 - Don't remove pre-existing a11y attributes from vendored or carried-over markup; they are load-bearing for someone.
 - Prefer native semantics (`<button>`, `<nav>`, `<a>`) over hand-rolled ARIA.
+- Don't use reduced motion
+
+================================================================
+
+## Tests
+- You never "just write tests". If you need/should write tests - you always go through the discussion with user. 
+	- What each tests is needed for?
+	- What it protect against?
+	- Is the issue real or we're doing tests against impossible edge-cases?
+	- Is the test actually valuable, or we're proving what is obvious? 
+
+================================================================

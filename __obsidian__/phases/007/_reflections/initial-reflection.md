@@ -12,7 +12,7 @@ isIntegrated: false
 ### OPEN ISSUES
 - **Top priority — exact passage feasibility:** Diagnostics show a promising path, but do not establish reliable mapping for all content. Investigate repeated or identical context, text split across formatting, Pagefind's text normalization and query semantics, and processed-versus-rendered content before committing to an indexing approach.
 - **Search-file caching:** Check Pagefind's generated filenames and whether appropriate rules can be added to `custom-features/cloudflare/_headers` to avoid unnecessary downloads. Distinguish hash-addressed index files from stable-named entry metadata, JavaScript, and WebAssembly; verify cache behavior and updates across deployments before assigning immutable caching.
-- **Indexing:** What should be indexed, and should it come from generated `public/` HTML or an in-memory representation? Decide how transcluded content is indexed and navigated when assessing the index's complexity.
+- **Indexing:** Content search will use Quartz's rendered HTML. Decide which content to include and whether to index generated `public/` files or capture rendered HTML before it is written. Determine how the separate page index obtains its metadata, and how transcluded content is indexed and navigated.
 - **Page search:** Use a separate page index alongside the content index. Determine how to support title, filename, and path matching—including partial terms across path components—and establish page-ranking rules and content-result ordering.
 - **Queries and highlighting:** Test Pagefind's defaults for exact phrases, unquoted words, and irrelevant common-word highlighting; explore whether mixed queries such as `the anima "inside"` are supported.
 - **Index size and files:** Check which features still need Quartz's existing index and measure search downloads. Pagefind's `max_fragments` limits fragment files per language, not all search files. Prefer a modest cap, initially considering 10 or 30 rather than thousands; choose after assessing file-count and download trade-offs.
@@ -62,6 +62,7 @@ isIntegrated: false
 ## Decisions So Far
 
 - Build site-owned Search using Pagefind; fuzzy search is not a requirement.
+- Use Quartz's rendered HTML as the input for the content search index. Whether to read the emitted files or capture rendered HTML earlier remains open; the separate page index's input remains to be designed.
 - Use one combined search for pages and content, rather than separate search modes. Show page results simply with slightly distinct styling; show content results with context around the match.
 - Simple text results are sufficient for now; rich previews are not a priority.
 - Discuss quoted phrases, unquoted words, and mixed queries; their precise matching and highlighting rules remain open.
@@ -141,7 +142,7 @@ isIntegrated: false
 
 ### Resume from here
 
-1. Investigate the indexing architecture for **two separate indexes**: content from rendered HTML versus an earlier/in-memory route, and page title/filename/path data. Consider supported Quartz extension points, build ordering, production builds, and local preview/watch updates.
+1. Investigate the indexing architecture for **two separate indexes**: content from rendered HTML (emitted files versus capturing rendered HTML before writing) and page title/filename/path data. Consider supported Quartz extension points, build ordering, production builds, and local preview/watch updates.
 2. Determine how article selection, generated/unlisted pages and transclusions affect the inputs; don't assume everything emitted to `public/` should be searchable.
 3. Keep exact-passage mapping as a priority feasibility gate: test cross-formatting text, duplicate contexts, normalized variants, and selected occurrences across SPA navigation if needed. Preserve the safe fallback when an exact passage cannot be located.
 4. Audit the existing Quartz index's real consumers and measure download/file-count effects, then choose fragment and caching policies. Keep findings separate from final decisions; the formal phase plan has not yet been written.

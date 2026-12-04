@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Passage identification diagnostic</title>
+    <style>
+      body { font: 16px/1.5 system-ui, sans-serif; margin: 2rem auto; max-width: 60rem; padding: 0 1rem; }
+      pre { background: #eee; overflow: auto; padding: 1rem; white-space: pre-wrap; overflow-wrap: anywhere; }
+      section { border-top: 1px solid #ccc; margin-top: 1rem; }
+    </style>
+  </head>
+  <body>
+    <h1>Passage identification diagnostic</h1>
+    <p>This isolated fixture tests Pagefind results against rendered HTML text. The hidden test content is intentional.</p>
+    <button id="run" type="button">Run diagnostic</button>
+    <pre id="report">Press Run diagnostic after starting the Pagefind server.</pre>
+
+    <article id="fixture" data-pagefind-body>
+      <section id="repeated">
+        <h2>Repeated phrase</h2>
+        <p id="repeated-first">The silver lantern guides the traveler at dawn.</p>
+        <p id="repeated-second">The silver lantern guides the traveler at dusk.</p>
+      </section>
+      <section id="identical">
+        <h2>Identical context</h2>
+        <p id="identical-first">Before the quiet river bends beyond the trees.</p>
+        <p id="identical-second">Before the quiet river bends beyond the trees.</p>
+      </section>
+      <section id="formatting">
+        <h2>Inline formatting</h2>
+        <p id="format-bold">Follow the <strong>golden thread</strong> carefully.</p>
+        <p id="format-link">Follow the <a href="#format-link">woven path</a> carefully.</p>
+        <p id="format-strike">Observe the <del>fading shadow</del> carefully.</p>
+        <p id="format-highlight">Observe the <mark>hidden signal</mark> carefully.</p>
+      </section>
+      <section id="structures">
+        <h2>Table and list</h2>
+        <table><tbody><tr><td id="table-match">The copper compass points north.</td></tr></tbody></table>
+        <ul><li id="list-match">The paper vessel crosses water.</li></ul>
+      </section>
+      <section id="fold-section">
+        <h2>Fold-shaped hidden content</h2>
+        <div class="fold-content" hidden>
+          <p>Outer hidden region.</p>
+          <div class="fold-content" hidden>
+            <p id="hidden-match">The violet orchard rests quietly.</p>
+          </div>
+        </div>
+      </section>
+    </article>
+
+    <script type="module">
+      const cases = [
+        { label: "Repeated phrase under one section", phrase: "silver lantern", expectedIds: ["repeated-first", "repeated-second"] },
+        { label: "Identical surrounding text", phrase: "quiet river", expectedIds: ["identical-first", "identical-second"] },
+        { label: "Phrase crossing bold boundary", phrase: "the golden thread", expectedIds: ["format-bold"] },
+        { label: "Phrase crossing link boundary", phrase: "the woven path", expectedIds: ["format-link"] },
+        { label: "Phrase crossing strikethrough boundary", phrase: "the fading shadow", expectedIds: ["format-strike"] },
+        { label: "Phrase crossing highlight boundary", phrase: "the hidden signal", expectedIds: ["format-highlight"] },
+        { label: "Table cell", phrase: "copper compass", expectedIds: ["table-match"] },
+        { label: "List item", phrase: "paper vessel", expectedIds: ["list-match"] },
+        { label: "Nested hidden content", phrase: "violet orchard", expectedIds: ["hidden-match"] },
+      ];
+
+      /** Flatten the article's text nodes while retaining each character's original DOM position. */
+      function collectText(root) {
+        const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+        let text = "";
+        const positions = [];
+        while (walker.nextNode()) {
+          const node = walker.currentNode;
+          for (let offset = 0; offset < node.data.length; offset += 1) {
+            const character = node.data[offset];
+            if (/\s/.test(character)) {
+              if (text.endsWith(" ")) continue;
+              text += " ";
+            } else {
+              text += character;
+            }
+            positions.push({ node, offset });
+          }
+        }
+        return { text, positions };
+      }
+
+      /** Find literal phrases across text nodes and report which fixture element contains each start. */
+      function findDomMatches(root, phrase) {
+        const { text, positions } = collectText(root);
+        const matches = [];
+        const haystack = text.toLowerCase();
+        const needle = phrase.toLowerCase();
+        let from = 0;
+        while (from < haystack.length) {
+          const start = haystack.indexOf(needle, from);
+          if (start === -1) break;
+          const first = positions[start];
+          const last = positions[start + needle.length - 1];
+          const range = document.createRange();
+          range.setStart(first.node, first.offset);
+          range.setEnd(last.node, last.offset + 1);
+          const element = first.node.parentElement?.closest("[id]");
+          matches.push({ elementId: element?.id ?? null, selectedText: range.toString() });
+          from = start + 1;
+        }
+        return matches;
+      }
+
+      /** Validate the fragment fields used at the Pagefind boundary. */
+      function validateFragment(fragment) {
+        if (!fragment || typeof fragment.content !== "string" || !Array.isArray(fragment.locations) || !Array.isArray(fragment.anchors)) {
+          throw new Error("Pagefind returned an unsupported fragment shape.");
+        }
+        if (!fragment.locations.every((location) => Number.isSafeInteger(location) && location >= 0)) {
+          throw new Error("Pagefind returned invalid word locations.");
+        }
+        if (!fragment.anchors.every((anchor) => anchor && typeof anchor.id === "string" && typeof anchor.element === "string" && Number.isSafeInteger(anchor.location) && anchor.location >= 0)) {
+          throw new Error("Pagefind returned invalid anchors.");
+        }
+        return fragment;
+      }
+
+      /** Group adjacent reported word positions without interpreting or reproducing query semantics. */
+      function groupLocations(locations) {
+        const groups = [];
+        for (const location of [...new Set(locations)].sort((left, right) => left - right)) {
+          const previous = groups.at(-1);
+          if (previous && previous.at(-1) + 1 === location) {
+            previous.push(location);
+          } else {
+            groups.push([location]);
+          }
+        }
+        return groups;
+      }
+
+      /** Attempt a strict word-for-word mapping within an ID-bearing fixture block, refusing mismatches. */
+      function mapReportedLocations(root, fragment, locations) {
+        const indexedWords = fragment.content.match(/\S+/g) ?? [];
+        const firstLocation = locations[0];
+        const lastLocation = locations.at(-1);
+        const blockElements = new Set(["p", "li", "td", "th", "h1", "h2", "h3", "h4", "h5", "h6"]);
+        const candidates = fragment.anchors
+          .filter((anchor) => blockElements.has(anchor.element) && anchor.location <= firstLocation)
+          .sort((left, right) => right.location - left.location);
+        const anchor = candidates[0];
+        const observation = { locations, indexedMatchWords: locations.map((location) => indexedWords[location] ?? null), anchorId: anchor?.id ?? null };
+        if (!anchor) {
+          return { ...observation, status: "unmapped", reason: "No suitable preceding block anchor." };
+        }
+        const target = document.getElementById(anchor.id);
+        if (!target || !root.contains(target) || target.localName !== anchor.element) {
+          return { ...observation, status: "unmapped", reason: "Anchor does not identify the expected fixture element." };
+        }
+        const boundaries = fragment.anchors
+          .map((entry) => entry.location)
+          .filter((location) => location > anchor.location);
+        const blockEnd = Math.min(indexedWords.length, ...boundaries);
+        if (lastLocation >= blockEnd || lastLocation >= indexedWords.length) {
+          return { ...observation, status: "unmapped", reason: "Reported word group crosses the inferred anchor boundary." };
+        }
+        const dom = collectText(target);
+        const domWords = [...dom.text.matchAll(/\S+/g)];
+        const blockWords = indexedWords.slice(anchor.location, blockEnd);
+        if (blockWords.length !== domWords.length || !blockWords.every((word, index) => word === domWords[index][0])) {
+          return {
+            ...observation,
+            status: "unmapped",
+            reason: "Indexed block words and DOM block words differ; no positional guess was made.",
+            indexedBlock: blockWords.join(" "),
+            domBlock: domWords.map((word) => word[0]).join(" "),
+          };
+        }
+        const firstWord = domWords[firstLocation - anchor.location];
+        const lastWord = domWords[lastLocation - anchor.location];
+        const firstPosition = dom.positions[firstWord.index];
+        const lastPosition = dom.positions[lastWord.index + lastWord[0].length - 1];
+        const range = document.createRange();
+        range.setStart(firstPosition.node, firstPosition.offset);
+        range.setEnd(lastPosition.node, lastPosition.offset + 1);
+        let hiddenAncestors = 0;
+        for (let parent = target.parentElement; parent && root.contains(parent); parent = parent.parentElement) {
+          if (parent.hasAttribute("hidden")) hiddenAncestors += 1;
+        }
+        return {
+          ...observation,
+          status: "mapped",
+          selectedText: range.toString(),
+          crossesTextNodes: firstPosition.node !== lastPosition.node,
+          hiddenAncestors,
+        };
+      }
+
+      /** Run both query forms and attempt anchor-scoped DOM ranges from Pagefind's own locations. */
+      async function runDiagnostic() {
+        const report = document.querySelector("#report");
+        const button = document.querySelector("#run");
+        const fixture = document.querySelector("#fixture");
+        button.disabled = true;
+        report.textContent = "Running diagnostic…";
+        try {
+          const pagefind = await import("./pagefind/pagefind.js");
+          const observations = [];
+          for (const testCase of cases) {
+            const queries = [];
+            for (const query of [`"${testCase.phrase}"`, testCase.phrase]) {
+              const search = await pagefind.search(query);
+              if (!search || !Array.isArray(search.results)) {
+                throw new Error("Pagefind returned an unsupported search response.");
+              }
+              if (search.results.length > 1) {
+                throw new Error("This diagnostic expects one indexed page. Rebuild the isolated fixture index before continuing.");
+              }
+              const result = search.results[0];
+              if (result && typeof result.data !== "function") {
+                throw new Error("Pagefind returned a result without a data loader.");
+              }
+              const data = result ? validateFragment(await result.data()) : null;
+              queries.push({
+                query,
+                pagefindPageCount: search.results.length,
+                pagefindWordLocations: data?.locations ?? [],
+                mappings: data ? groupLocations(data.locations).map((locations) => mapReportedLocations(fixture, data, locations)) : [],
+              });
+            }
+            observations.push({
+              case: testCase.label,
+              expectedLiteralDomIds: testCase.expectedIds,
+              literalDomMatches: findDomMatches(fixture, testCase.phrase),
+              queries,
+            });
+          }
+          report.textContent = JSON.stringify({
+            fixture: "hand-written HTML; not Quartz output",
+            mapping: "Strict anchor-scoped word comparison; literal scan is separate. No scrolling or fold opening is performed.",
+            observations,
+          }, null, 2);
+        } catch (error) {
+          report.textContent = `Diagnostic failed: ${error instanceof Error ? error.stack : String(error)}\nCheck that Pagefind built the index and that this page is being served from the fixture directory.`;
+        } finally {
+          button.disabled = false;
+        }
+      }
+
+      document.querySelector("#run").addEventListener("click", runDiagnostic);
+    </script>
+  </body>
+</html>
