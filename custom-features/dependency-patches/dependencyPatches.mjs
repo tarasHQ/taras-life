@@ -4,7 +4,10 @@ import { fileURLToPath } from "node:url"
 import { obsidianAvifEmbeds } from "./patches/obsidianAvifEmbeds.mjs"
 import { obsidianCollapseIndicators } from "./patches/obsidianCollapseIndicators.mjs"
 
-export const dependencyPatches = [obsidianAvifEmbeds, obsidianCollapseIndicators]
+export const dependencyPatches = [
+  //obsidianAvifEmbeds, // disabled because it's fixed now, keeping just in case for now
+  obsidianCollapseIndicators,
+]
 
 /** Returns a fully patched string, or rejects unexpected and partially patched content. */
 export function applyDependencyPatch(source, patch) {

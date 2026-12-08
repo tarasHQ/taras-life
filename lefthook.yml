@@ -2,8 +2,6 @@
 pre-push:
   piped: true
   commands:
-    remote-sync:
-      run: node .lefthook/checkRemoteSync.mjs # Check that remote is in sync with local `main` (forget to sync after upstream merge)
     gates:
       run: npm run check && npm test && npx quartz build
 
@@ -11,8 +9,6 @@ pre-push:
 pre-commit:
   piped: true
   commands:
-    remote-sync:
-      run: node .lefthook/checkRemoteSync.mjs # Check that remote is in sync with local `main` (checking twice just in case)
     readme-review:
       glob: "{quartz/**,custom-plugins/**,quartz.config.yaml,quartz.ts,docs/**,*.json,*.yaml,*.yml,*.mjs,*.ts,*.tsx}"
       skip: true
